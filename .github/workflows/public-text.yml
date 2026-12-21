@@ -16,11 +16,7 @@ permissions:
 
 jobs:
   check:
-    # Reports from people outside the project are not checked.
-    if: >-
-      github.actor != 'dependabot[bot]' && (github.event_name == 'pull_request' ||
-      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'),
-      (github.event.comment || github.event.issue).author_association))
+    if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
