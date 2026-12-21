@@ -1,0 +1,23 @@
+{
+  "version": "2.4.72",
+  "main": [
+    "apache"
+  ],
+  "inputs": [
+    {
+      "name": "apache",
+      "version": "2.4.72",
+      "url": "https://www.apachelounge.com/download/VS18/binaries/httpd-2.4.72-261209-Win64-VS18.zip",
+      "sha256": "12940ba85884332b3cbf6c0e3b03dd74819087df6bc42032b4105b7d847c61a2"
+    }
+  ],
+  "used": [
+    "apache"
+  ],
+  "components": {
+    "apache": {
+      "version": "2.4.72",
+      "licence": "Apache-2.0"
+    }
+  }
+}

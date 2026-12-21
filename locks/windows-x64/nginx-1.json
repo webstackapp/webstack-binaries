@@ -1,0 +1,23 @@
+{
+  "version": "1.31.11",
+  "main": [
+    "nginx"
+  ],
+  "inputs": [
+    {
+      "name": "nginx",
+      "version": "1.31.11",
+      "url": "https://nginx.org/download/nginx-1.31.11.zip",
+      "sha256": "1913c83d49159b2624106da6337095d34d835056ce585b91dd3aa76178f16538"
+    }
+  ],
+  "used": [
+    "nginx"
+  ],
+  "components": {
+    "nginx": {
+      "version": "1.31.11",
+      "licence": "BSD-2-Clause"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "version": "1.31.11",
+  "main": [
+    "nginx"
+  ],
+  "inputs": [
+    {
+      "name": "ca-certificates",
+      "version": "2026-12-03",
+      "url": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac",
+      "sha256": "e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac",
+      "licence": "MPL-2.0"
+    },
+    {
+      "name": "nginx",
+      "version": "1.31.11",
+      "url": "https://ghcr.io/v2/homebrew/core/nginx/blobs/sha256:00cb7cc0086a1d318740b84020207177dc7c2a92783422732c535a9869c153ec",
+      "sha256": "00cb7cc0086a1d318740b84020207177dc7c2a92783422732c535a9869c153ec",
+      "licence": "BSD-2-Clause"
+    },
+    {
+      "name": "openssl@4",
+      "version": "4.1.1",
+      "url": "https://ghcr.io/v2/homebrew/core/openssl/4/blobs/sha256:5113ce59c9aa7434c1bc3fd30e0c6d8d37454e345d1dba5fbe2d0492a88fc8b9",
+      "sha256": "5113ce59c9aa7434c1bc3fd30e0c6d8d37454e345d1dba5fbe2d0492a88fc8b9",
+      "licence": "Apache-2.0"
+    },
+    {
+      "name": "pcre2",
+      "version": "10.50",
+      "url": "https://ghcr.io/v2/homebrew/core/pcre2/blobs/sha256:5b3afb3d71d965685599d42dbebd99fdef88dcbd21a016589bbdb1bbfec9e6d0",
+      "sha256": "5b3afb3d71d965685599d42dbebd99fdef88dcbd21a016589bbdb1bbfec9e6d0",
+      "licence": "BSD-3-Clause"
+    }
+  ],
+  "used": [
+    "nginx",
+    "openssl@4",
+    "pcre2"
+  ],
+  "components": {
+    "nginx": {
+      "version": "1.31.11",
+      "licence": "BSD-2-Clause"
+    },
+    "openssl@4": {
+      "version": "4.1.1",
+      "licence": "Apache-2.0"
+    },
+    "pcre2": {
+      "version": "10.50",
+      "licence": "BSD-3-Clause"
+    }
+  }
+}

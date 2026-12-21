@@ -1,0 +1,23 @@
+{
+  "version": "2.11.9",
+  "main": [
+    "caddy"
+  ],
+  "inputs": [
+    {
+      "name": "caddy",
+      "version": "2.11.9",
+      "url": "https://github.com/caddyserver/caddy/releases/download/v2.11.9/caddy_2.11.9_windows_amd64.zip",
+      "sha256": "ad93112d335ee687100c4c9f11bced16ca590377976b7fe7883882b9e797e472"
+    }
+  ],
+  "used": [
+    "caddy"
+  ],
+  "components": {
+    "caddy": {
+      "version": "2.11.9",
+      "licence": "Apache-2.0"
+    }
+  }
+}

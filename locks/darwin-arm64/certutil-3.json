@@ -1,0 +1,36 @@
+{
+  "version": "3.135",
+  "main": [
+    "nss"
+  ],
+  "inputs": [
+    {
+      "name": "nspr",
+      "version": "4.41",
+      "url": "https://ghcr.io/v2/homebrew/core/nspr/blobs/sha256:2623e1272ea3b2ecf96f1cf678fedde3c5d91cb46a7a51c544dea3c7db581a57",
+      "sha256": "2623e1272ea3b2ecf96f1cf678fedde3c5d91cb46a7a51c544dea3c7db581a57",
+      "licence": "MPL-2.0"
+    },
+    {
+      "name": "nss",
+      "version": "3.135",
+      "url": "https://ghcr.io/v2/homebrew/core/nss/blobs/sha256:b6ab72a82645f5efce3dbdda1ae4c811995e38ce39ccaaa92517d084471524c5",
+      "sha256": "b6ab72a82645f5efce3dbdda1ae4c811995e38ce39ccaaa92517d084471524c5",
+      "licence": "MPL-2.0"
+    }
+  ],
+  "used": [
+    "nspr",
+    "nss"
+  ],
+  "components": {
+    "nspr": {
+      "version": "4.41",
+      "licence": "MPL-2.0"
+    },
+    "nss": {
+      "version": "3.135",
+      "licence": "MPL-2.0"
+    }
+  }
+}

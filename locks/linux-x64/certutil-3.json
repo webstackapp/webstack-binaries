@@ -1,0 +1,225 @@
+{
+  "version": "3.98",
+  "main": [
+    "libnss3-tools"
+  ],
+  "inputs": [
+    {
+      "name": "gcc-12-base",
+      "version": "12.3.0-1ubuntu1~22.04.5",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12-base_12.3.0-1ubuntu1~22.04.5_amd64.deb",
+      "sha256": "9635868a03bc5bf8bd575f0b4563ea2e1203a2e325c30cfe8abe6eef1c9dcd7a",
+      "source": "gcc-12",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0.orig.tar.gz",
+          "sha256": "62b0fc89b6d41f9df2470d0fb4995f6ff5885f910518a2c6a44a6888ea5a9ea1"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0-1ubuntu1~22.04.5.debian.tar.xz",
+          "sha256": "e5546d52d169d77e5238ad0ca52b89c21a37dec7d82f937995ebe6e48c8b9331"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0-1ubuntu1~22.04.5.dsc",
+          "sha256": "b8bc4f46ece0c6b97a74e2cec54f11c4afdcd79c15cc13e60d7755467b8251b3"
+        }
+      ]
+    },
+    {
+      "name": "libc6",
+      "version": "2.35-0ubuntu3.19",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/libc6_2.35-0ubuntu3.19_amd64.deb",
+      "sha256": "9ee418dd0a499842f5b59f9698c49ed7a94e2e10b0ca6110563a6ab7a0f9e44a",
+      "source": "glibc",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35.orig.tar.xz",
+          "sha256": "5123732f6b67ccd319305efd399971d58592122bcc2a6518a1bd2510dd0cf52e"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35.orig.tar.xz.asc",
+          "sha256": "853aaaf17d7366817e814057a467625ee7c0b26240e8b878db0f33c389c7bcb6"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35-0ubuntu3.19.debian.tar.xz",
+          "sha256": "2bfce7e90af197568ee0e176ab08bb0df5696a2b7c5927cae655ea3da4682d3e"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35-0ubuntu3.19.dsc",
+          "sha256": "6d92cce9e459cc392e37506c1d686a757150daf80ee60e2471b32ffe9ab79b4e"
+        }
+      ]
+    },
+    {
+      "name": "libcrypt1",
+      "version": "1:4.4.27-1",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxcrypt/libcrypt1_4.4.27-1_amd64.deb",
+      "sha256": "3fa566e9f861a08736cbc5a97562d9d6e4f0c00450fbeafcb6d7583423b04a98",
+      "source": "libxcrypt",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxcrypt/libxcrypt_4.4.27-1.dsc",
+          "sha256": "1ffc1194e44330552a28d42a84c6b638b4939f0172d2bc84f58055406546edf9"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxcrypt/libxcrypt_4.4.27.orig.tar.xz",
+          "sha256": "cc0762a751224a5cb45329fb731f25016a8d8292749d8b4010f4b68144db6961"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxcrypt/libxcrypt_4.4.27-1.debian.tar.xz",
+          "sha256": "92565f123e1e3bd5ebc53bc6b50dda46dc30e952fd02bb5b081bf9c113b733e8"
+        }
+      ]
+    },
+    {
+      "name": "libgcc-s1",
+      "version": "12.3.0-1ubuntu1~22.04.5",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/libgcc-s1_12.3.0-1ubuntu1~22.04.5_amd64.deb",
+      "sha256": "16e4a9793366f7167d7ffcb48045a65e976b4107a6393900d5a9bcdee97509b6",
+      "source": "gcc-12",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0.orig.tar.gz",
+          "sha256": "62b0fc89b6d41f9df2470d0fb4995f6ff5885f910518a2c6a44a6888ea5a9ea1"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0-1ubuntu1~22.04.5.debian.tar.xz",
+          "sha256": "e5546d52d169d77e5238ad0ca52b89c21a37dec7d82f937995ebe6e48c8b9331"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0-1ubuntu1~22.04.5.dsc",
+          "sha256": "b8bc4f46ece0c6b97a74e2cec54f11c4afdcd79c15cc13e60d7755467b8251b3"
+        }
+      ]
+    },
+    {
+      "name": "libnspr4",
+      "version": "2:4.35-0ubuntu0.22.04.1",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/nspr/libnspr4_4.35-0ubuntu0.22.04.1_amd64.deb",
+      "sha256": "b3c96e4a61675c87f8d9655109346748847d859abc95f20493159d06b5aa30ef",
+      "source": "nspr",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/nspr/nspr_4.35.orig.tar.gz",
+          "sha256": "7ea3297ea5969b5d25a5dd8d47f2443cda88e9ee746301f6e1e1426f8a6abc8f"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/nspr/nspr_4.35-0ubuntu0.22.04.1.debian.tar.xz",
+          "sha256": "ca95603d43cdef386939b16bcdeecc43084c484afd7a7fec0cbb76aef6115ab1"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/nspr/nspr_4.35-0ubuntu0.22.04.1.dsc",
+          "sha256": "5f08dc54402d4344c1645d065850d601dc63922358f5b5acafc35d57a42a7287"
+        }
+      ]
+    },
+    {
+      "name": "libnss3",
+      "version": "2:3.98-0ubuntu0.22.04.5",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/nss/libnss3_3.98-0ubuntu0.22.04.5_amd64.deb",
+      "sha256": "75f3879ab9969a930b5bf4b9229345d57e2ebe310ad8ce58c9d91393d823b236",
+      "source": "nss",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/nss/nss_3.98.orig.tar.gz",
+          "sha256": "f549cc33d35c0601674bfacf7c6ad683c187595eb4125b423238d3e9aa4209ce"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/nss/nss_3.98-0ubuntu0.22.04.5.debian.tar.xz",
+          "sha256": "478a701d771141d8529232cea72344e1d47a37c875a998e8544ae26fc8cc3b78"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/nss/nss_3.98-0ubuntu0.22.04.5.dsc",
+          "sha256": "0eb8720621d107ae7f11ab5b7e32313a92e5c3cb5842439b5ae83d48491d147d"
+        }
+      ]
+    },
+    {
+      "name": "libnss3-tools",
+      "version": "2:3.98-0ubuntu0.22.04.5",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/universe/n/nss/libnss3-tools_3.98-0ubuntu0.22.04.5_amd64.deb",
+      "sha256": "7df3d46f262f5a719599917139de023a3f82e5a1a8887cda2c36435cafe5158e",
+      "source": "nss",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/nss/nss_3.98.orig.tar.gz",
+          "sha256": "f549cc33d35c0601674bfacf7c6ad683c187595eb4125b423238d3e9aa4209ce"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/nss/nss_3.98-0ubuntu0.22.04.5.debian.tar.xz",
+          "sha256": "478a701d771141d8529232cea72344e1d47a37c875a998e8544ae26fc8cc3b78"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/nss/nss_3.98-0ubuntu0.22.04.5.dsc",
+          "sha256": "0eb8720621d107ae7f11ab5b7e32313a92e5c3cb5842439b5ae83d48491d147d"
+        }
+      ]
+    },
+    {
+      "name": "libsqlite3-0",
+      "version": "3.37.2-2ubuntu0.10",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/libsqlite3-0_3.37.2-2ubuntu0.10_amd64.deb",
+      "sha256": "8212df39c047b017e8dc72f7980527087c7e74de83fb9b56093d768058ed2f9a",
+      "source": "sqlite3",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.37.2.orig-www.tar.xz",
+          "sha256": "63dbd1c7abab37ec5beed22dae75bac048efead0f19aa5cad49b4bd690335ebd"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.37.2.orig.tar.xz",
+          "sha256": "3157723da779963f7887f29de12289a4890f0c18eb17b570aa2c8d2c96d31d6f"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.37.2-2ubuntu0.10.debian.tar.xz",
+          "sha256": "d041fd1de029af014943e6d7184df3ed31f4003fe40b844e0e8e4e4afc9c156d"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.37.2-2ubuntu0.10.dsc",
+          "sha256": "7d636353770a2dd75be19e4b9a3084275fac5e100ce49b21013c3fc7e36bd329"
+        }
+      ]
+    },
+    {
+      "name": "zlib1g",
+      "version": "1:1.2.11.dfsg-2ubuntu9.2",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/z/zlib/zlib1g_1.2.11.dfsg-2ubuntu9.2_amd64.deb",
+      "sha256": "9dc17e51a1be2d9ed63b7b84ef0e4e29c5abe6f1bc62cb03e7181483cce8a2f2",
+      "source": "zlib",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/z/zlib/zlib_1.2.11.dfsg.orig.tar.gz",
+          "sha256": "80c481411a4fe8463aeb8270149a0e80bb9eaf7da44132b6e16f2b5af01bc899"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/z/zlib/zlib_1.2.11.dfsg-2ubuntu9.2.debian.tar.xz",
+          "sha256": "5678d0b3d1e609297e5a3dedfcb3474bab1cafe82c0c29aec2cef01e49a88d39"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/z/zlib/zlib_1.2.11.dfsg-2ubuntu9.2.dsc",
+          "sha256": "ac50a5e5803c128eaef7eceda71fa13ffab3ed1e949008be244d8754d9c59e47"
+        }
+      ]
+    }
+  ],
+  "used": [
+    "libnspr4",
+    "libnss3",
+    "libnss3-tools",
+    "libsqlite3-0"
+  ],
+  "components": {
+    "nspr": {
+      "version": "2:4.35-0ubuntu0.22.04.1",
+      "licence": "MPL-2.0"
+    },
+    "nss": {
+      "version": "2:3.98-0ubuntu0.22.04.5",
+      "licence": "MPL-2.0"
+    },
+    "sqlite3": {
+      "version": "3.37.2-2ubuntu0.10",
+      "licence": "blessing"
+    }
+  }
+}

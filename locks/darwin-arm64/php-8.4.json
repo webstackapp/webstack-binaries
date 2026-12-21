@@ -1,0 +1,626 @@
+{
+  "version": "8.4.29",
+  "main": [
+    "php@8.4",
+    "igbinary@8.4",
+    "msgpack@8.4",
+    "phpredis@8.4",
+    "xdebug@8.4"
+  ],
+  "inputs": [
+    {
+      "name": "aom",
+      "version": "3.15.3",
+      "url": "https://ghcr.io/v2/homebrew/core/aom/blobs/sha256:39acbc6e2fc0c0e02623a314fc1247153288cd4c30d8945e45e4629da963f784",
+      "sha256": "39acbc6e2fc0c0e02623a314fc1247153288cd4c30d8945e45e4629da963f784",
+      "licence": "BSD-2-Clause"
+    },
+    {
+      "name": "apr",
+      "version": "1.7.6",
+      "url": "https://ghcr.io/v2/homebrew/core/apr/blobs/sha256:58a68eee9f289319c41100b42bddbaa265366c093e0c0f83e4295c7a535d7395",
+      "sha256": "58a68eee9f289319c41100b42bddbaa265366c093e0c0f83e4295c7a535d7395",
+      "licence": "Apache-2.0"
+    },
+    {
+      "name": "apr-util",
+      "version": "1.6.6",
+      "url": "https://ghcr.io/v2/homebrew/core/apr-util/blobs/sha256:f62ab082561dd6956e950bf71b4057645c27dfb2e0c2bc36335e103932a1668b",
+      "sha256": "f62ab082561dd6956e950bf71b4057645c27dfb2e0c2bc36335e103932a1668b",
+      "licence": "Apache-2.0"
+    },
+    {
+      "name": "argon2",
+      "version": "20190702_1",
+      "url": "https://ghcr.io/v2/homebrew/core/argon2/blobs/sha256:4fe5808e09d5c48eac1991bb19bca51ac39517ae46d8e9f696580dc004c0bd08",
+      "sha256": "4fe5808e09d5c48eac1991bb19bca51ac39517ae46d8e9f696580dc004c0bd08",
+      "licence": "CC0-1.0 OR Apache-2.0"
+    },
+    {
+      "name": "autoconf",
+      "version": "2.73",
+      "url": "https://ghcr.io/v2/homebrew/core/autoconf/blobs/sha256:bc785e044f4bec3efa3e9875f154905dad8a249e6e57d2a3ab0250eebdc866e8",
+      "sha256": "bc785e044f4bec3efa3e9875f154905dad8a249e6e57d2a3ab0250eebdc866e8",
+      "licence": "GPL-3.0-or-later AND (GPL-3.0-or-later WITH Autoconf-exception-3.0)"
+    },
+    {
+      "name": "brotli",
+      "version": "1.2.1",
+      "url": "https://ghcr.io/v2/homebrew/core/brotli/blobs/sha256:7b92f3978056e44ac3f4bb6f5fc1ec31278a6b5972706236e8988e7c255cb3d4",
+      "sha256": "7b92f3978056e44ac3f4bb6f5fc1ec31278a6b5972706236e8988e7c255cb3d4",
+      "licence": "MIT"
+    },
+    {
+      "name": "ca-certificates",
+      "version": "2026-12-03",
+      "url": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac",
+      "sha256": "e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac",
+      "licence": "MPL-2.0"
+    },
+    {
+      "name": "capstone",
+      "version": "5.0.9",
+      "url": "https://ghcr.io/v2/homebrew/core/capstone/blobs/sha256:a6fbf1343829afa5521e8fdba9f0d05246cad3c8caf4833af6d826baaf0db795",
+      "sha256": "a6fbf1343829afa5521e8fdba9f0d05246cad3c8caf4833af6d826baaf0db795",
+      "licence": "BSD-3-Clause"
+    },
+    {
+      "name": "curl",
+      "version": "8.24.0",
+      "url": "https://ghcr.io/v2/homebrew/core/curl/blobs/sha256:2a71236b6923700c42a788452b6d585c628f434b182b73b1f6a0f71c39615025",
+      "sha256": "2a71236b6923700c42a788452b6d585c628f434b182b73b1f6a0f71c39615025",
+      "licence": "curl"
+    },
+    {
+      "name": "dav1d",
+      "version": "1.5.5",
+      "url": "https://ghcr.io/v2/homebrew/core/dav1d/blobs/sha256:fb6c682102acf636d05f80ce535e9dbc3963d3940051c27fb1c51dd526b4a125",
+      "sha256": "fb6c682102acf636d05f80ce535e9dbc3963d3940051c27fb1c51dd526b4a125",
+      "licence": "BSD-2-Clause"
+    },
+    {
+      "name": "fontconfig",
+      "version": "2.18.4",
+      "url": "https://ghcr.io/v2/homebrew/core/fontconfig/blobs/sha256:cec32d9ebf57d27a1c7e7b306d6fa3fdbbaeccfeec06d14ab5a6d46662b1820b",
+      "sha256": "cec32d9ebf57d27a1c7e7b306d6fa3fdbbaeccfeec06d14ab5a6d46662b1820b",
+      "licence": "HPND-sell-variant AND Unicode-3.0 AND MIT-Modern-Variant AND MIT AND LicenseRef-Homebrew-public-domain"
+    },
+    {
+      "name": "freetds",
+      "version": "1.6.5",
+      "url": "https://ghcr.io/v2/homebrew/core/freetds/blobs/sha256:6f07ba6fc5efd7bc34603a09566052d9803f4f6a9c6f14d82e27929e47092316",
+      "sha256": "6f07ba6fc5efd7bc34603a09566052d9803f4f6a9c6f14d82e27929e47092316",
+      "licence": "GPL-2.0-or-later"
+    },
+    {
+      "name": "freetype",
+      "version": "2.15.0",
+      "url": "https://ghcr.io/v2/homebrew/core/freetype/blobs/sha256:74ee3577ff475f019e379070f89dca205e9d90742fe18623722ea455482a4d05",
+      "sha256": "74ee3577ff475f019e379070f89dca205e9d90742fe18623722ea455482a4d05",
+      "licence": "FTL"
+    },
+    {
+      "name": "gd",
+      "version": "2.3.3_6",
+      "url": "https://ghcr.io/v2/homebrew/core/gd/blobs/sha256:c4e22a92d28f3b8a49c10e29cf04f5a9b4b4932691ec4326021bc149ac0dae4c",
+      "sha256": "c4e22a92d28f3b8a49c10e29cf04f5a9b4b4932691ec4326021bc149ac0dae4c",
+      "licence": "GD"
+    },
+    {
+      "name": "gettext",
+      "version": "1.0",
+      "url": "https://ghcr.io/v2/homebrew/core/gettext/blobs/sha256:98a116d35792ccd730360ffc8c0d8fc5799b2282b96bb7696192c573f064a331",
+      "sha256": "98a116d35792ccd730360ffc8c0d8fc5799b2282b96bb7696192c573f064a331",
+      "licence": "GPL-3.0-or-later AND LGPL-2.1-or-later"
+    },
+    {
+      "name": "giflib",
+      "version": "6.1.3",
+      "url": "https://ghcr.io/v2/homebrew/core/giflib/blobs/sha256:cfd0ce71b021f10c57fe01270b77703a82c56032afd078a48d7ad48c603ae0de",
+      "sha256": "cfd0ce71b021f10c57fe01270b77703a82c56032afd078a48d7ad48c603ae0de",
+      "licence": "MIT"
+    },
+    {
+      "name": "gmp",
+      "version": "6.3.0",
+      "url": "https://ghcr.io/v2/homebrew/core/gmp/blobs/sha256:b30bf31c50c294e0981d2a7cb4c149e9c43f50f3cf4f7f552c3dcf9da66b95b5",
+      "sha256": "b30bf31c50c294e0981d2a7cb4c149e9c43f50f3cf4f7f552c3dcf9da66b95b5",
+      "licence": "LGPL-3.0-or-later OR GPL-2.0-or-later"
+    },
+    {
+      "name": "icu4c@79",
+      "version": "79.1",
+      "url": "https://ghcr.io/v2/homebrew/core/icu4c/79/blobs/sha256:7d05da26db392a008abe89706adcf8b089e08d3431535ac95a5c984ceda88153",
+      "sha256": "7d05da26db392a008abe89706adcf8b089e08d3431535ac95a5c984ceda88153",
+      "licence": "Unicode-3.0"
+    },
+    {
+      "name": "igbinary@8.4",
+      "version": "3.2.16",
+      "url": "https://ghcr.io/v2/shivammathur/extensions/igbinary/8.4/blobs/sha256:bebf3c2fc2361ae2770c91bc0e925f9bdf5b21c4a6b3ed4ed802e7b56ff1393a",
+      "sha256": "bebf3c2fc2361ae2770c91bc0e925f9bdf5b21c4a6b3ed4ed802e7b56ff1393a",
+      "licence": "BSD-3-Clause"
+    },
+    {
+      "name": "jpeg-turbo",
+      "version": "3.2.2",
+      "url": "https://ghcr.io/v2/homebrew/core/jpeg-turbo/blobs/sha256:547c7e2f314deaf41889c8f331770dc8a988a0e02f00d6f8884face966d0c1c3",
+      "sha256": "547c7e2f314deaf41889c8f331770dc8a988a0e02f00d6f8884face966d0c1c3",
+      "licence": "IJG AND Zlib AND BSD-3-Clause"
+    },
+    {
+      "name": "json-c",
+      "version": "0.19",
+      "url": "https://ghcr.io/v2/homebrew/core/json-c/blobs/sha256:5624048dbb067f1a6d3784081029c3d738edeefd57188ce6724bb93d01aa53aa",
+      "sha256": "5624048dbb067f1a6d3784081029c3d738edeefd57188ce6724bb93d01aa53aa",
+      "licence": "MIT"
+    },
+    {
+      "name": "krb5",
+      "version": "1.22.5",
+      "url": "https://ghcr.io/v2/homebrew/core/krb5/blobs/sha256:3fb39dbbe0b81886b612c6db38fec7f8bef7c6b4dab84eb81411282d650f4af2",
+      "sha256": "3fb39dbbe0b81886b612c6db38fec7f8bef7c6b4dab84eb81411282d650f4af2",
+      "licence": "BSD-2-Clause AND BSD-2-Clause-first-lines AND BSD-3-Clause AND BSD-4-Clause AND Brian-Gladman-2-Clause AND CMU-Mach-nodoc AND FSFULLRWD AND HPND AND HPND-export2-US AND HPND-export-US AND HPND-export-US-acknowledgement AND HPND-export-US-modify AND ISC AND MIT AND MIT-CMU AND OLDAP-2.8 AND OpenVision AND (BSD-2-Clause OR GPL-2.0-or-later)"
+    },
+    {
+      "name": "libavif",
+      "version": "1.4.2",
+      "url": "https://ghcr.io/v2/homebrew/core/libavif/blobs/sha256:0d1a9ce6320d9ddacb3e7ca31bb2ef3216529755ab1df24eac833fec27b25c95",
+      "sha256": "0d1a9ce6320d9ddacb3e7ca31bb2ef3216529755ab1df24eac833fec27b25c95",
+      "licence": "BSD-2-Clause"
+    },
+    {
+      "name": "liblzf",
+      "version": "3.6",
+      "url": "https://ghcr.io/v2/homebrew/core/liblzf/blobs/sha256:7c85befbd00a98a67ac1cc0b265f220bec476aef8f011b9fda2ee5aea9cd29b5",
+      "sha256": "7c85befbd00a98a67ac1cc0b265f220bec476aef8f011b9fda2ee5aea9cd29b5",
+      "licence": "BSD-2-Clause AND (BSD-2-Clause OR GPL-2.0-or-later)"
+    },
+    {
+      "name": "libnghttp2",
+      "version": "1.72.0",
+      "url": "https://ghcr.io/v2/homebrew/core/libnghttp2/blobs/sha256:066d2dc9a61119231661882d4ea63be12aa91ce75337c833e64e3486ffc4b0d4",
+      "sha256": "066d2dc9a61119231661882d4ea63be12aa91ce75337c833e64e3486ffc4b0d4",
+      "licence": "MIT"
+    },
+    {
+      "name": "libnghttp3",
+      "version": "1.20.0",
+      "url": "https://ghcr.io/v2/homebrew/core/libnghttp3/blobs/sha256:f2fe70154545c6324dcc2b42b6ae0247a63158b4fd0b66f05dd7f2a5d7deb33c",
+      "sha256": "f2fe70154545c6324dcc2b42b6ae0247a63158b4fd0b66f05dd7f2a5d7deb33c",
+      "licence": "MIT"
+    },
+    {
+      "name": "libngtcp2",
+      "version": "1.27.0",
+      "url": "https://ghcr.io/v2/homebrew/core/libngtcp2/blobs/sha256:d142dc20bf977d5549c7872ae310273823840a34c7f8a049b3d1bd9e35ea752a",
+      "sha256": "d142dc20bf977d5549c7872ae310273823840a34c7f8a049b3d1bd9e35ea752a",
+      "licence": "MIT"
+    },
+    {
+      "name": "libpng",
+      "version": "1.6.59",
+      "url": "https://ghcr.io/v2/homebrew/core/libpng/blobs/sha256:6461c4dde6a693b559c531357b32126bd649ab67f53db5a5b70c25a5c12de4f1",
+      "sha256": "6461c4dde6a693b559c531357b32126bd649ab67f53db5a5b70c25a5c12de4f1",
+      "licence": "libpng-2.0"
+    },
+    {
+      "name": "libpq",
+      "version": "19.0",
+      "url": "https://ghcr.io/v2/homebrew/core/libpq/blobs/sha256:0f7195c10825b1d24cb826d54419e387eb80a403d21d25637f465c0ad5f11f88",
+      "sha256": "0f7195c10825b1d24cb826d54419e387eb80a403d21d25637f465c0ad5f11f88",
+      "licence": "PostgreSQL"
+    },
+    {
+      "name": "libpsl",
+      "version": "0.23.3",
+      "url": "https://ghcr.io/v2/homebrew/core/libpsl/blobs/sha256:392f0aceca4e4febcb583688fa4bb701853e4a41a3d11446b0deac5231c32a53",
+      "sha256": "392f0aceca4e4febcb583688fa4bb701853e4a41a3d11446b0deac5231c32a53",
+      "licence": "MIT"
+    },
+    {
+      "name": "libsodium",
+      "version": "1.0.22",
+      "url": "https://ghcr.io/v2/homebrew/core/libsodium/blobs/sha256:b231db8b0f993cb764b57560b69f484efe059ec87e47887505aa2d5872cc5a01",
+      "sha256": "b231db8b0f993cb764b57560b69f484efe059ec87e47887505aa2d5872cc5a01",
+      "licence": "ISC"
+    },
+    {
+      "name": "libssh2",
+      "version": "1.11.1_7",
+      "url": "https://ghcr.io/v2/homebrew/core/libssh2/blobs/sha256:e0cd7666188510728b2e133ddfab7357437f4df5c347dfbe12cc89d8c06bd2ee",
+      "sha256": "e0cd7666188510728b2e133ddfab7357437f4df5c347dfbe12cc89d8c06bd2ee",
+      "licence": "BSD-3-Clause"
+    },
+    {
+      "name": "libtiff",
+      "version": "4.7.2",
+      "url": "https://ghcr.io/v2/homebrew/core/libtiff/blobs/sha256:e971adc15ce3387a9c68a10ff1cf431755faf0e86b9d3a6daf668efc2f6f31d8",
+      "sha256": "e971adc15ce3387a9c68a10ff1cf431755faf0e86b9d3a6daf668efc2f6f31d8",
+      "licence": "libtiff"
+    },
+    {
+      "name": "libtool",
+      "version": "2.6.2",
+      "url": "https://ghcr.io/v2/homebrew/core/libtool/blobs/sha256:86f6495e08630095d0a0a4a8be76d8ba0350985a55ec13fb43a73f5473d2a410",
+      "sha256": "86f6495e08630095d0a0a4a8be76d8ba0350985a55ec13fb43a73f5473d2a410",
+      "licence": "GPL-2.0-or-later"
+    },
+    {
+      "name": "libunistring",
+      "version": "1.5",
+      "url": "https://ghcr.io/v2/homebrew/core/libunistring/blobs/sha256:5001abe192babcfaf0f97ad322e2e59958d0d991de3da9f2e941b24924b8a2b8",
+      "sha256": "5001abe192babcfaf0f97ad322e2e59958d0d991de3da9f2e941b24924b8a2b8",
+      "licence": "GPL-2.0-or-later OR LGPL-3.0-or-later"
+    },
+    {
+      "name": "libvmaf",
+      "version": "3.2.1",
+      "url": "https://ghcr.io/v2/homebrew/core/libvmaf/blobs/sha256:d3cf35724639ceb6d9d92ee25a7fa4953f7ff952dc4be90aa83eb006910248b4",
+      "sha256": "d3cf35724639ceb6d9d92ee25a7fa4953f7ff952dc4be90aa83eb006910248b4",
+      "licence": "BSD-2-Clause-Patent"
+    },
+    {
+      "name": "libzip",
+      "version": "1.12.1",
+      "url": "https://ghcr.io/v2/homebrew/core/libzip/blobs/sha256:cb823dd0266ec50ea17789d93c11ef1bcdaec9c1c7f6aa6e8cc9f8e48e0da58b",
+      "sha256": "cb823dd0266ec50ea17789d93c11ef1bcdaec9c1c7f6aa6e8cc9f8e48e0da58b",
+      "licence": "BSD-3-Clause"
+    },
+    {
+      "name": "lz4",
+      "version": "1.11.1",
+      "url": "https://ghcr.io/v2/homebrew/core/lz4/blobs/sha256:69c0c38e660f81b36bbd165a77d7619d2b8b6b175bf670a4840aaaaddd86a520",
+      "sha256": "69c0c38e660f81b36bbd165a77d7619d2b8b6b175bf670a4840aaaaddd86a520",
+      "licence": "BSD-2-Clause"
+    },
+    {
+      "name": "m4",
+      "version": "1.4.21",
+      "url": "https://ghcr.io/v2/homebrew/core/m4/blobs/sha256:80f871ba39104ef553d5a15e2c70639c69dd4fb76568842f5dc1ef451918c6a8",
+      "sha256": "80f871ba39104ef553d5a15e2c70639c69dd4fb76568842f5dc1ef451918c6a8",
+      "licence": "GPL-3.0-or-later"
+    },
+    {
+      "name": "msgpack@8.4",
+      "version": "3.0.1",
+      "url": "https://ghcr.io/v2/shivammathur/extensions/msgpack/8.4/blobs/sha256:34d5b87b69d85acd20e86d1c20c8c169db1ade3b72517950fab50c9aaf0a4859",
+      "sha256": "34d5b87b69d85acd20e86d1c20c8c169db1ade3b72517950fab50c9aaf0a4859",
+      "licence": "BSD-3-Clause"
+    },
+    {
+      "name": "net-snmp",
+      "version": "5.9.5.2_2",
+      "url": "https://ghcr.io/v2/homebrew/core/net-snmp/blobs/sha256:a26da42979d7ed30a33cca21c09b1b0482a273f496796b65a60b029cd923ff5b",
+      "sha256": "a26da42979d7ed30a33cca21c09b1b0482a273f496796b65a60b029cd923ff5b",
+      "licence": "MIT-CMU AND MIT AND BSD-3-Clause"
+    },
+    {
+      "name": "oniguruma",
+      "version": "6.9.10",
+      "url": "https://ghcr.io/v2/homebrew/core/oniguruma/blobs/sha256:7d6ab71fff646664b91e8ff91744696ec775357787dbc1a28e45d52759662e8d",
+      "sha256": "7d6ab71fff646664b91e8ff91744696ec775357787dbc1a28e45d52759662e8d",
+      "licence": "BSD-2-Clause"
+    },
+    {
+      "name": "openldap",
+      "version": "2.7.2",
+      "url": "https://ghcr.io/v2/homebrew/core/openldap/blobs/sha256:f0fcf9aaced28ea804f4caa12aef13966f22b74d51963f98bc757b29dce1cfdd",
+      "sha256": "f0fcf9aaced28ea804f4caa12aef13966f22b74d51963f98bc757b29dce1cfdd",
+      "licence": "OLDAP-2.8"
+    },
+    {
+      "name": "openssl@4",
+      "version": "4.1.1",
+      "url": "https://ghcr.io/v2/homebrew/core/openssl/4/blobs/sha256:5113ce59c9aa7434c1bc3fd30e0c6d8d37454e345d1dba5fbe2d0492a88fc8b9",
+      "sha256": "5113ce59c9aa7434c1bc3fd30e0c6d8d37454e345d1dba5fbe2d0492a88fc8b9",
+      "licence": "Apache-2.0"
+    },
+    {
+      "name": "pcre2",
+      "version": "10.50",
+      "url": "https://ghcr.io/v2/homebrew/core/pcre2/blobs/sha256:5b3afb3d71d965685599d42dbebd99fdef88dcbd21a016589bbdb1bbfec9e6d0",
+      "sha256": "5b3afb3d71d965685599d42dbebd99fdef88dcbd21a016589bbdb1bbfec9e6d0",
+      "licence": "BSD-3-Clause"
+    },
+    {
+      "name": "php@8.4",
+      "version": "8.4.29",
+      "url": "https://ghcr.io/v2/shivammathur/php/php/8.4/blobs/sha256:6c5ac378ee0dbabd56e02fcb91e008658ff57a5196d48732ff5eff16cc4775cc",
+      "sha256": "6c5ac378ee0dbabd56e02fcb91e008658ff57a5196d48732ff5eff16cc4775cc",
+      "licence": "PHP-3.01 AND Zend-2.0 AND BSL-1.0 AND MIT AND Apache-1.0 AND Apache-2.0 AND bcrypt-Solar-Designer AND BSD-2-Clause-Darwin AND BSD-2-Clause AND BSD-3-Clause AND BSD-4-Clause-UC AND ISC AND LGPL-2.1-only AND LGPL-2.1-or-later AND OLDAP-2.8 AND TCL AND Zlib"
+    },
+    {
+      "name": "phpredis@8.4",
+      "version": "6.3.0",
+      "url": "https://ghcr.io/v2/shivammathur/extensions/phpredis/8.4/blobs/sha256:a64f0dff3f0dff43be4ba500cc6890a4fc6d27d38d7ff601aa04645104b0b455",
+      "sha256": "a64f0dff3f0dff43be4ba500cc6890a4fc6d27d38d7ff601aa04645104b0b455",
+      "licence": "PHP-3.01"
+    },
+    {
+      "name": "readline",
+      "version": "8.3.6",
+      "url": "https://ghcr.io/v2/homebrew/core/readline/blobs/sha256:461763fa21c050a59e5bbceedf67dcacf24e4aa4604490d73f0c9fa0f40e7fe5",
+      "sha256": "461763fa21c050a59e5bbceedf67dcacf24e4aa4604490d73f0c9fa0f40e7fe5",
+      "licence": "GPL-3.0-or-later"
+    },
+    {
+      "name": "sqlite",
+      "version": "3.55.0",
+      "url": "https://ghcr.io/v2/homebrew/core/sqlite/blobs/sha256:886d8e4d904b3620857849082953f230e2851320c973516fa1e3343738c18b81",
+      "sha256": "886d8e4d904b3620857849082953f230e2851320c973516fa1e3343738c18b81",
+      "licence": "blessing"
+    },
+    {
+      "name": "tidy-html5",
+      "version": "5.8.0",
+      "url": "https://ghcr.io/v2/homebrew/core/tidy-html5/blobs/sha256:570d2482168cd8be11bb433f743f934bf7797a952863cd282230111b5de15a73",
+      "sha256": "570d2482168cd8be11bb433f743f934bf7797a952863cd282230111b5de15a73",
+      "licence": "Zlib"
+    },
+    {
+      "name": "unixodbc",
+      "version": "2.3.14",
+      "url": "https://ghcr.io/v2/homebrew/core/unixodbc/blobs/sha256:e1522105d20545743c713e90c17bf6393d7a829ec01137ec0d6942bbc04ea2d2",
+      "sha256": "e1522105d20545743c713e90c17bf6393d7a829ec01137ec0d6942bbc04ea2d2",
+      "licence": "LGPL-2.1-or-later AND GPL-2.0-or-later"
+    },
+    {
+      "name": "webp",
+      "version": "1.6.0",
+      "url": "https://ghcr.io/v2/homebrew/core/webp/blobs/sha256:3f5c1ccc592312b2170bc1ea673f902aa65fc479aa9a4c308ff0b1b1a35315fe",
+      "sha256": "3f5c1ccc592312b2170bc1ea673f902aa65fc479aa9a4c308ff0b1b1a35315fe",
+      "licence": "BSD-3-Clause"
+    },
+    {
+      "name": "xdebug@8.4",
+      "version": "3.5.3",
+      "url": "https://ghcr.io/v2/shivammathur/extensions/xdebug/8.4/blobs/sha256:0dc005409573588d666ec974bce752a0a117732252f7d3c05dcb491e7b0a7fc0",
+      "sha256": "0dc005409573588d666ec974bce752a0a117732252f7d3c05dcb491e7b0a7fc0",
+      "licence": "PHP-3.0"
+    },
+    {
+      "name": "xz",
+      "version": "5.8.5",
+      "url": "https://ghcr.io/v2/homebrew/core/xz/blobs/sha256:b0519a63e2489668884ccf7260a35a8357f65c72b44659ef993f424bcdd428bd",
+      "sha256": "b0519a63e2489668884ccf7260a35a8357f65c72b44659ef993f424bcdd428bd",
+      "licence": "0BSD AND GPL-2.0-or-later"
+    },
+    {
+      "name": "zstd",
+      "version": "1.6.0",
+      "url": "https://ghcr.io/v2/homebrew/core/zstd/blobs/sha256:7c49194de54641895c5c965446472552d4619e30170eb8fd9d10eef223919730",
+      "sha256": "7c49194de54641895c5c965446472552d4619e30170eb8fd9d10eef223919730",
+      "licence": "(BSD-3-Clause OR GPL-2.0-only) AND BSD-2-Clause AND MIT"
+    }
+  ],
+  "used": [
+    "aom",
+    "argon2",
+    "brotli",
+    "ca-certificates",
+    "curl",
+    "dav1d",
+    "fontconfig",
+    "freetds",
+    "freetype",
+    "gd",
+    "gettext",
+    "gmp",
+    "icu4c@79",
+    "igbinary@8.4",
+    "jpeg-turbo",
+    "krb5",
+    "libavif",
+    "libnghttp2",
+    "libnghttp3",
+    "libngtcp2",
+    "libpng",
+    "libpq",
+    "libpsl",
+    "libsodium",
+    "libssh2",
+    "libtiff",
+    "libtool",
+    "libvmaf",
+    "libzip",
+    "lz4",
+    "msgpack@8.4",
+    "net-snmp",
+    "oniguruma",
+    "openldap",
+    "openssl@4",
+    "pcre2",
+    "php@8.4",
+    "phpredis@8.4",
+    "sqlite",
+    "tidy-html5",
+    "unixodbc",
+    "webp",
+    "xdebug@8.4",
+    "xz",
+    "zstd"
+  ],
+  "components": {
+    "aom": {
+      "version": "3.15.3",
+      "licence": "BSD-2-Clause"
+    },
+    "argon2": {
+      "version": "20190702_1",
+      "licence": "Apache-2.0"
+    },
+    "brotli": {
+      "version": "1.2.1",
+      "licence": "MIT"
+    },
+    "ca-certificates": {
+      "version": "2026-12-03",
+      "licence": "MPL-2.0"
+    },
+    "curl": {
+      "version": "8.24.0",
+      "licence": "curl"
+    },
+    "dav1d": {
+      "version": "1.5.5",
+      "licence": "BSD-2-Clause"
+    },
+    "fontconfig": {
+      "version": "2.18.4",
+      "licence": "MIT"
+    },
+    "freetds": {
+      "version": "1.6.5",
+      "licence": "LGPL-2.0-or-later"
+    },
+    "freetype": {
+      "version": "2.15.0",
+      "licence": "FTL"
+    },
+    "gd": {
+      "version": "2.3.3_6",
+      "licence": "GD"
+    },
+    "gettext": {
+      "version": "1.0",
+      "licence": "LGPL-2.1-or-later"
+    },
+    "gmp": {
+      "version": "6.3.0",
+      "licence": "LGPL-3.0-or-later OR GPL-2.0-or-later"
+    },
+    "icu4c@79": {
+      "version": "79.1",
+      "licence": "Unicode-3.0"
+    },
+    "igbinary@8.4": {
+      "version": "3.2.16",
+      "licence": "BSD-3-Clause"
+    },
+    "jpeg-turbo": {
+      "version": "3.2.2",
+      "licence": "IJG AND Zlib AND BSD-3-Clause"
+    },
+    "krb5": {
+      "version": "1.22.5",
+      "licence": "MIT"
+    },
+    "libavif": {
+      "version": "1.4.2",
+      "licence": "BSD-2-Clause"
+    },
+    "libnghttp2": {
+      "version": "1.72.0",
+      "licence": "MIT"
+    },
+    "libnghttp3": {
+      "version": "1.20.0",
+      "licence": "MIT"
+    },
+    "libngtcp2": {
+      "version": "1.27.0",
+      "licence": "MIT"
+    },
+    "libpng": {
+      "version": "1.6.59",
+      "licence": "libpng-2.0"
+    },
+    "libpq": {
+      "version": "19.0",
+      "licence": "PostgreSQL"
+    },
+    "libpsl": {
+      "version": "0.23.3",
+      "licence": "MIT"
+    },
+    "libsodium": {
+      "version": "1.0.22",
+      "licence": "ISC"
+    },
+    "libssh2": {
+      "version": "1.11.1_7",
+      "licence": "BSD-3-Clause"
+    },
+    "libtiff": {
+      "version": "4.7.2",
+      "licence": "libtiff"
+    },
+    "libtool": {
+      "version": "2.6.2",
+      "licence": "LGPL-2.0-or-later"
+    },
+    "libvmaf": {
+      "version": "3.2.1",
+      "licence": "BSD-2-Clause-Patent"
+    },
+    "libzip": {
+      "version": "1.12.1",
+      "licence": "BSD-3-Clause"
+    },
+    "lz4": {
+      "version": "1.11.1",
+      "licence": "BSD-2-Clause"
+    },
+    "msgpack@8.4": {
+      "version": "3.0.1",
+      "licence": "BSD-3-Clause"
+    },
+    "net-snmp": {
+      "version": "5.9.5.2_2",
+      "licence": "MIT-CMU AND MIT AND BSD-3-Clause"
+    },
+    "oniguruma": {
+      "version": "6.9.10",
+      "licence": "BSD-2-Clause"
+    },
+    "openldap": {
+      "version": "2.7.2",
+      "licence": "OLDAP-2.8"
+    },
+    "openssl@4": {
+      "version": "4.1.1",
+      "licence": "Apache-2.0"
+    },
+    "pcre2": {
+      "version": "10.50",
+      "licence": "BSD-3-Clause"
+    },
+    "php@8.4": {
+      "version": "8.4.29",
+      "licence": "PHP-3.01 AND Zend-2.0"
+    },
+    "phpredis@8.4": {
+      "version": "6.3.0",
+      "licence": "PHP-3.01"
+    },
+    "sqlite": {
+      "version": "3.55.0",
+      "licence": "blessing"
+    },
+    "tidy-html5": {
+      "version": "5.8.0",
+      "licence": "Zlib"
+    },
+    "unixodbc": {
+      "version": "2.3.14",
+      "licence": "LGPL-2.1-or-later"
+    },
+    "webp": {
+      "version": "1.6.0",
+      "licence": "BSD-3-Clause"
+    },
+    "xdebug@8.4": {
+      "version": "3.5.3",
+      "licence": "Xdebug-1.03"
+    },
+    "xz": {
+      "version": "5.8.5",
+      "licence": "0BSD"
+    },
+    "zstd": {
+      "version": "1.6.0",
+      "licence": "BSD-3-Clause"
+    }
+  }
+}

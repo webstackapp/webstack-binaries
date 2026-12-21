@@ -1,0 +1,1460 @@
+# Licences
+
+The newest build of each package and the parts in it. The licences are SPDX
+expressions. For `vendor`, the app downloads the file of the vendor.
+
+## caddy 2.11.9-1, darwin-arm64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| caddy | 2.11.9 | Apache-2.0 |
+
+## certutil 3.135-1, darwin-arm64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/certutil-3.135-1/sources-certutil-3.135-1-darwin-arm64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| nspr | 4.41 | MPL-2.0 |
+| nss | 3.135 | MPL-2.0 |
+
+## nginx 1.31.11-1, darwin-arm64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/nginx-1.31.11-1/sources-nginx-1.31.11-1-darwin-arm64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| nginx | 1.31.11 | BSD-2-Clause |
+| openssl@4 | 4.1.1 | Apache-2.0 |
+| pcre2 | 10.50 | BSD-3-Clause |
+
+## php 8.5.14-1, darwin-arm64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.5.14-1/sources-php-8.5.14-1-darwin-arm64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| aom | 3.15.3 | BSD-2-Clause |
+| argon2 | 20190702_1 | Apache-2.0 |
+| brotli | 1.2.1 | MIT |
+| ca-certificates | 2026-12-03 | MPL-2.0 |
+| capstone | 5.0.9 | BSD-3-Clause |
+| curl | 8.24.0 | curl |
+| dav1d | 1.5.5 | BSD-2-Clause |
+| fontconfig | 2.18.4 | MIT |
+| freetds | 1.6.5 | LGPL-2.0-or-later |
+| freetype | 2.15.0 | FTL |
+| gd | 2.3.3_6 | GD |
+| gettext | 1.0 | LGPL-2.1-or-later |
+| gmp | 6.3.0 | LGPL-3.0-or-later OR GPL-2.0-or-later |
+| icu4c@79 | 79.1 | Unicode-3.0 |
+| igbinary@8.5 | 3.2.16_1 | BSD-3-Clause |
+| jpeg-turbo | 3.2.2 | IJG AND Zlib AND BSD-3-Clause |
+| krb5 | 1.22.5 | MIT |
+| libavif | 1.4.2 | BSD-2-Clause |
+| libnghttp2 | 1.72.0 | MIT |
+| libnghttp3 | 1.20.0 | MIT |
+| libngtcp2 | 1.27.0 | MIT |
+| libpng | 1.6.59 | libpng-2.0 |
+| libpq | 19.0 | PostgreSQL |
+| libpsl | 0.23.3 | MIT |
+| libsodium | 1.0.22 | ISC |
+| libssh2 | 1.11.1_7 | BSD-3-Clause |
+| libtiff | 4.7.2 | libtiff |
+| libtool | 2.6.2 | LGPL-2.0-or-later |
+| libvmaf | 3.2.1 | BSD-2-Clause-Patent |
+| libzip | 1.12.1 | BSD-3-Clause |
+| lz4 | 1.11.1 | BSD-2-Clause |
+| msgpack@8.5 | 3.0.1 | BSD-3-Clause |
+| net-snmp | 5.9.5.2_2 | MIT-CMU AND MIT AND BSD-3-Clause |
+| oniguruma | 6.9.10 | BSD-2-Clause |
+| openldap | 2.7.2 | OLDAP-2.8 |
+| openssl@4 | 4.1.1 | Apache-2.0 |
+| pcre2 | 10.50 | BSD-3-Clause |
+| php@8.5 | 8.5.14 | PHP-3.01 AND Zend-2.0 |
+| phpredis@8.5 | 6.3.0 | PHP-3.01 |
+| sqlite | 3.55.0 | blessing |
+| tidy-html5 | 5.8.0 | Zlib |
+| unixodbc | 2.3.14 | LGPL-2.1-or-later |
+| webp | 1.6.0 | BSD-3-Clause |
+| xdebug@8.5 | 3.5.3 | Xdebug-1.03 |
+| xz | 5.8.5 | 0BSD |
+| zstd | 1.6.0 | BSD-3-Clause |
+
+## php 8.4.29-1, darwin-arm64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.4.29-1/sources-php-8.4.29-1-darwin-arm64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| aom | 3.15.3 | BSD-2-Clause |
+| argon2 | 20190702_1 | Apache-2.0 |
+| brotli | 1.2.1 | MIT |
+| ca-certificates | 2026-12-03 | MPL-2.0 |
+| curl | 8.24.0 | curl |
+| dav1d | 1.5.5 | BSD-2-Clause |
+| fontconfig | 2.18.4 | MIT |
+| freetds | 1.6.5 | LGPL-2.0-or-later |
+| freetype | 2.15.0 | FTL |
+| gd | 2.3.3_6 | GD |
+| gettext | 1.0 | LGPL-2.1-or-later |
+| gmp | 6.3.0 | LGPL-3.0-or-later OR GPL-2.0-or-later |
+| icu4c@79 | 79.1 | Unicode-3.0 |
+| igbinary@8.4 | 3.2.16 | BSD-3-Clause |
+| jpeg-turbo | 3.2.2 | IJG AND Zlib AND BSD-3-Clause |
+| krb5 | 1.22.5 | MIT |
+| libavif | 1.4.2 | BSD-2-Clause |
+| libnghttp2 | 1.72.0 | MIT |
+| libnghttp3 | 1.20.0 | MIT |
+| libngtcp2 | 1.27.0 | MIT |
+| libpng | 1.6.59 | libpng-2.0 |
+| libpq | 19.0 | PostgreSQL |
+| libpsl | 0.23.3 | MIT |
+| libsodium | 1.0.22 | ISC |
+| libssh2 | 1.11.1_7 | BSD-3-Clause |
+| libtiff | 4.7.2 | libtiff |
+| libtool | 2.6.2 | LGPL-2.0-or-later |
+| libvmaf | 3.2.1 | BSD-2-Clause-Patent |
+| libzip | 1.12.1 | BSD-3-Clause |
+| lz4 | 1.11.1 | BSD-2-Clause |
+| msgpack@8.4 | 3.0.1 | BSD-3-Clause |
+| net-snmp | 5.9.5.2_2 | MIT-CMU AND MIT AND BSD-3-Clause |
+| oniguruma | 6.9.10 | BSD-2-Clause |
+| openldap | 2.7.2 | OLDAP-2.8 |
+| openssl@4 | 4.1.1 | Apache-2.0 |
+| pcre2 | 10.50 | BSD-3-Clause |
+| php@8.4 | 8.4.29 | PHP-3.01 AND Zend-2.0 |
+| phpredis@8.4 | 6.3.0 | PHP-3.01 |
+| sqlite | 3.55.0 | blessing |
+| tidy-html5 | 5.8.0 | Zlib |
+| unixodbc | 2.3.14 | LGPL-2.1-or-later |
+| webp | 1.6.0 | BSD-3-Clause |
+| xdebug@8.4 | 3.5.3 | Xdebug-1.03 |
+| xz | 5.8.5 | 0BSD |
+| zstd | 1.6.0 | BSD-3-Clause |
+
+## php 8.3.38-1, darwin-arm64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.3.38-1/sources-php-8.3.38-1-darwin-arm64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| aom | 3.15.3 | BSD-2-Clause |
+| argon2 | 20190702_1 | Apache-2.0 |
+| aspell | 0.60.8.3_1 | LGPL-2.1-only |
+| brotli | 1.2.1 | MIT |
+| ca-certificates | 2026-12-03 | MPL-2.0 |
+| curl | 8.24.0 | curl |
+| dav1d | 1.5.5 | BSD-2-Clause |
+| fontconfig | 2.18.4 | MIT |
+| freetds | 1.6.5 | LGPL-2.0-or-later |
+| freetype | 2.15.0 | FTL |
+| gd | 2.3.3_6 | GD |
+| gettext | 1.0 | LGPL-2.1-or-later |
+| gmp | 6.3.0 | LGPL-3.0-or-later OR GPL-2.0-or-later |
+| icu4c@79 | 79.1 | Unicode-3.0 |
+| igbinary@8.3 | 3.2.16 | BSD-3-Clause |
+| jpeg-turbo | 3.2.2 | IJG AND Zlib AND BSD-3-Clause |
+| krb5 | 1.22.5 | MIT |
+| libavif | 1.4.2 | BSD-2-Clause |
+| libnghttp2 | 1.72.0 | MIT |
+| libnghttp3 | 1.20.0 | MIT |
+| libngtcp2 | 1.27.0 | MIT |
+| libpng | 1.6.59 | libpng-2.0 |
+| libpq | 19.0 | PostgreSQL |
+| libpsl | 0.23.3 | MIT |
+| libsodium | 1.0.22 | ISC |
+| libssh2 | 1.11.1_7 | BSD-3-Clause |
+| libtiff | 4.7.2 | libtiff |
+| libtool | 2.6.2 | LGPL-2.0-or-later |
+| libvmaf | 3.2.1 | BSD-2-Clause-Patent |
+| libzip | 1.12.1 | BSD-3-Clause |
+| lz4 | 1.11.1 | BSD-2-Clause |
+| msgpack@8.3 | 3.0.1 | BSD-3-Clause |
+| oniguruma | 6.9.10 | BSD-2-Clause |
+| openldap | 2.7.2 | OLDAP-2.8 |
+| openssl@4 | 4.1.1 | Apache-2.0 |
+| pcre2 | 10.50 | BSD-3-Clause |
+| php@8.3 | 8.3.38 | PHP-3.01 AND Zend-2.0 |
+| phpredis@8.3 | 6.3.0 | PHP-3.01 |
+| sqlite | 3.55.0 | blessing |
+| tidy-html5 | 5.8.0 | Zlib |
+| unixodbc | 2.3.14 | LGPL-2.1-or-later |
+| webp | 1.6.0 | BSD-3-Clause |
+| xdebug@8.3 | 3.5.3 | Xdebug-1.03 |
+| xz | 5.8.5 | 0BSD |
+| zstd | 1.6.0 | BSD-3-Clause |
+
+## php 8.2.37-1, darwin-arm64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.2.37-1/sources-php-8.2.37-1-darwin-arm64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| aom | 3.15.3 | BSD-2-Clause |
+| argon2 | 20190702_1 | Apache-2.0 |
+| aspell | 0.60.8.3_1 | LGPL-2.1-only |
+| brotli | 1.2.1 | MIT |
+| ca-certificates | 2026-12-03 | MPL-2.0 |
+| curl | 8.24.0 | curl |
+| dav1d | 1.5.5 | BSD-2-Clause |
+| fontconfig | 2.18.4 | MIT |
+| freetds | 1.6.5 | LGPL-2.0-or-later |
+| freetype | 2.15.0 | FTL |
+| gd | 2.3.3_6 | GD |
+| gettext | 1.0 | LGPL-2.1-or-later |
+| gmp | 6.3.0 | LGPL-3.0-or-later OR GPL-2.0-or-later |
+| icu4c@79 | 79.1 | Unicode-3.0 |
+| igbinary@8.2 | 3.2.16 | BSD-3-Clause |
+| jpeg-turbo | 3.2.2 | IJG AND Zlib AND BSD-3-Clause |
+| krb5 | 1.22.5 | MIT |
+| libavif | 1.4.2 | BSD-2-Clause |
+| libnghttp2 | 1.72.0 | MIT |
+| libnghttp3 | 1.20.0 | MIT |
+| libngtcp2 | 1.27.0 | MIT |
+| libpng | 1.6.59 | libpng-2.0 |
+| libpq | 19.0 | PostgreSQL |
+| libpsl | 0.23.3 | MIT |
+| libsodium | 1.0.22 | ISC |
+| libssh2 | 1.11.1_7 | BSD-3-Clause |
+| libtiff | 4.7.2 | libtiff |
+| libtool | 2.6.2 | LGPL-2.0-or-later |
+| libvmaf | 3.2.1 | BSD-2-Clause-Patent |
+| libzip | 1.12.1 | BSD-3-Clause |
+| lz4 | 1.11.1 | BSD-2-Clause |
+| msgpack@8.2 | 3.0.1 | BSD-3-Clause |
+| oniguruma | 6.9.10 | BSD-2-Clause |
+| openldap | 2.7.2 | OLDAP-2.8 |
+| openssl@4 | 4.1.1 | Apache-2.0 |
+| pcre2 | 10.50 | BSD-3-Clause |
+| php@8.2 | 8.2.37 | PHP-3.01 AND Zend-2.0 |
+| phpredis@8.2 | 6.3.0 | PHP-3.01 |
+| sqlite | 3.55.0 | blessing |
+| tidy-html5 | 5.8.0 | Zlib |
+| unixodbc | 2.3.14 | LGPL-2.1-or-later |
+| webp | 1.6.0 | BSD-3-Clause |
+| xdebug@8.2 | 3.5.3 | Xdebug-1.03 |
+| xz | 5.8.5 | 0BSD |
+| zstd | 1.6.0 | BSD-3-Clause |
+
+## php 8.1.34-1, darwin-arm64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.1.34-1/sources-php-8.1.34-1-darwin-arm64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| aom | 3.15.3 | BSD-2-Clause |
+| argon2 | 20190702_1 | Apache-2.0 |
+| aspell | 0.60.8.3_1 | LGPL-2.1-only |
+| brotli | 1.2.1 | MIT |
+| ca-certificates | 2026-12-03 | MPL-2.0 |
+| curl | 8.24.0 | curl |
+| dav1d | 1.5.5 | BSD-2-Clause |
+| fontconfig | 2.18.4 | MIT |
+| freetds | 1.6.5 | LGPL-2.0-or-later |
+| freetype | 2.15.0 | FTL |
+| gd | 2.3.3_6 | GD |
+| gettext | 1.0 | LGPL-2.1-or-later |
+| gmp | 6.3.0 | LGPL-3.0-or-later OR GPL-2.0-or-later |
+| icu4c@79 | 79.1 | Unicode-3.0 |
+| igbinary@8.1 | 3.2.16 | BSD-3-Clause |
+| jpeg-turbo | 3.2.2 | IJG AND Zlib AND BSD-3-Clause |
+| krb5 | 1.22.5 | MIT |
+| libavif | 1.4.2 | BSD-2-Clause |
+| libnghttp2 | 1.72.0 | MIT |
+| libnghttp3 | 1.20.0 | MIT |
+| libngtcp2 | 1.27.0 | MIT |
+| libpng | 1.6.59 | libpng-2.0 |
+| libpq | 19.0 | PostgreSQL |
+| libpsl | 0.23.3 | MIT |
+| libsodium | 1.0.22 | ISC |
+| libssh2 | 1.11.1_7 | BSD-3-Clause |
+| libtiff | 4.7.2 | libtiff |
+| libtool | 2.6.2 | LGPL-2.0-or-later |
+| libvmaf | 3.2.1 | BSD-2-Clause-Patent |
+| libzip | 1.12.1 | BSD-3-Clause |
+| lz4 | 1.11.1 | BSD-2-Clause |
+| msgpack@8.1 | 3.0.1 | BSD-3-Clause |
+| oniguruma | 6.9.10 | BSD-2-Clause |
+| openldap | 2.7.2 | OLDAP-2.8 |
+| openssl@4 | 4.1.1 | Apache-2.0 |
+| pcre2 | 10.50 | BSD-3-Clause |
+| php@8.1 | 8.1.34_7 | PHP-3.01 AND Zend-2.0 |
+| phpredis@8.1 | 6.3.0 | PHP-3.01 |
+| sqlite | 3.55.0 | blessing |
+| tidy-html5 | 5.8.0 | Zlib |
+| unixodbc | 2.3.14 | LGPL-2.1-or-later |
+| webp | 1.6.0 | BSD-3-Clause |
+| xdebug@8.1 | 3.5.3 | Xdebug-1.03 |
+| xz | 5.8.5 | 0BSD |
+| zstd | 1.6.0 | BSD-3-Clause |
+
+## php 8.0.30-1, darwin-arm64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.0.30-1/sources-php-8.0.30-1-darwin-arm64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| aom | 3.15.3 | BSD-2-Clause |
+| argon2 | 20190702_1 | Apache-2.0 |
+| aspell | 0.60.8.3_1 | LGPL-2.1-only |
+| brotli | 1.2.1 | MIT |
+| ca-certificates | 2026-12-03 | MPL-2.0 |
+| curl | 8.24.0 | curl |
+| dav1d | 1.5.5 | BSD-2-Clause |
+| fontconfig | 2.18.4 | MIT |
+| freetds | 1.6.5 | LGPL-2.0-or-later |
+| freetype | 2.15.0 | FTL |
+| gd | 2.3.3_6 | GD |
+| gettext | 1.0 | LGPL-2.1-or-later |
+| gmp | 6.3.0 | LGPL-3.0-or-later OR GPL-2.0-or-later |
+| icu4c@79 | 79.1 | Unicode-3.0 |
+| igbinary@8.0 | 3.2.16 | BSD-3-Clause |
+| jpeg-turbo | 3.2.2 | IJG AND Zlib AND BSD-3-Clause |
+| krb5 | 1.22.5 | MIT |
+| libavif | 1.4.2 | BSD-2-Clause |
+| libnghttp2 | 1.72.0 | MIT |
+| libnghttp3 | 1.20.0 | MIT |
+| libngtcp2 | 1.27.0 | MIT |
+| libpng | 1.6.59 | libpng-2.0 |
+| libpq | 19.0 | PostgreSQL |
+| libpsl | 0.23.3 | MIT |
+| libsodium | 1.0.22 | ISC |
+| libssh2 | 1.11.1_7 | BSD-3-Clause |
+| libtiff | 4.7.2 | libtiff |
+| libtool | 2.6.2 | LGPL-2.0-or-later |
+| libvmaf | 3.2.1 | BSD-2-Clause-Patent |
+| libzip | 1.12.1 | BSD-3-Clause |
+| lz4 | 1.11.1 | BSD-2-Clause |
+| msgpack@8.0 | 3.0.1 | BSD-3-Clause |
+| oniguruma | 6.9.10 | BSD-2-Clause |
+| openldap | 2.7.2 | OLDAP-2.8 |
+| openssl@4 | 4.1.1 | Apache-2.0 |
+| pcre2 | 10.50 | BSD-3-Clause |
+| php@8.0 | 8.0.30_16 | PHP-3.01 AND Zend-2.0 |
+| phpredis@8.0 | 6.3.0 | PHP-3.01 |
+| sqlite | 3.55.0 | blessing |
+| tidy-html5 | 5.8.0 | Zlib |
+| unixodbc | 2.3.14 | LGPL-2.1-or-later |
+| webp | 1.6.0 | BSD-3-Clause |
+| xdebug@8.0 | 3.5.3 | Xdebug-1.03 |
+| xz | 5.8.5 | 0BSD |
+| zstd | 1.6.0 | BSD-3-Clause |
+
+## php 7.4.33-1, darwin-arm64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.4.33-1/sources-php-7.4.33-1-darwin-arm64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| aom | 3.15.3 | BSD-2-Clause |
+| argon2 | 20190702_1 | Apache-2.0 |
+| aspell | 0.60.8.3_1 | LGPL-2.1-only |
+| brotli | 1.2.1 | MIT |
+| ca-certificates | 2026-12-03 | MPL-2.0 |
+| curl | 8.24.0 | curl |
+| dav1d | 1.5.5 | BSD-2-Clause |
+| fontconfig | 2.18.4 | MIT |
+| freetds | 1.6.5 | LGPL-2.0-or-later |
+| freetype | 2.15.0 | FTL |
+| gd | 2.3.3_6 | GD |
+| gettext | 1.0 | LGPL-2.1-or-later |
+| gmp | 6.3.0 | LGPL-3.0-or-later OR GPL-2.0-or-later |
+| icu4c@79 | 79.1 | Unicode-3.0 |
+| igbinary@7.4 | 3.2.16 | BSD-3-Clause |
+| jpeg-turbo | 3.2.2 | IJG AND Zlib AND BSD-3-Clause |
+| krb5 | 1.22.5 | MIT |
+| libavif | 1.4.2 | BSD-2-Clause |
+| libffi | 3.8.3 | MIT |
+| libnghttp2 | 1.72.0 | MIT |
+| libnghttp3 | 1.20.0 | MIT |
+| libngtcp2 | 1.27.0 | MIT |
+| libpng | 1.6.59 | libpng-2.0 |
+| libpq | 19.0 | PostgreSQL |
+| libpsl | 0.23.3 | MIT |
+| libsodium | 1.0.22 | ISC |
+| libssh2 | 1.11.1_7 | BSD-3-Clause |
+| libtiff | 4.7.2 | libtiff |
+| libtool | 2.6.2 | LGPL-2.0-or-later |
+| libvmaf | 3.2.1 | BSD-2-Clause-Patent |
+| libzip | 1.12.1 | BSD-3-Clause |
+| lz4 | 1.11.1 | BSD-2-Clause |
+| msgpack@7.4 | 3.0.1 | BSD-3-Clause |
+| oniguruma | 6.9.10 | BSD-2-Clause |
+| openldap | 2.7.2 | OLDAP-2.8 |
+| openssl@4 | 4.1.1 | Apache-2.0 |
+| pcre2 | 10.50 | BSD-3-Clause |
+| php@7.4 | 7.4.33_19 | PHP-3.01 AND Zend-2.0 |
+| phpredis@7.4 | 6.3.0 | PHP-3.01 |
+| sqlite | 3.55.0 | blessing |
+| tidy-html5 | 5.8.0 | Zlib |
+| unixodbc | 2.3.14 | LGPL-2.1-or-later |
+| webp | 1.6.0 | BSD-3-Clause |
+| xdebug@7.4 | 3.1.6 | Xdebug-1.03 |
+| xz | 5.8.5 | 0BSD |
+| zstd | 1.6.0 | BSD-3-Clause |
+
+## php 7.3.33-1, darwin-arm64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.3.33-1/sources-php-7.3.33-1-darwin-arm64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| aom | 3.15.3 | BSD-2-Clause |
+| argon2 | 20190702_1 | Apache-2.0 |
+| aspell | 0.60.8.3_1 | LGPL-2.1-only |
+| brotli | 1.2.1 | MIT |
+| ca-certificates | 2026-12-03 | MPL-2.0 |
+| curl | 8.24.0 | curl |
+| dav1d | 1.5.5 | BSD-2-Clause |
+| fontconfig | 2.18.4 | MIT |
+| freetds | 1.6.5 | LGPL-2.0-or-later |
+| freetype | 2.15.0 | FTL |
+| gd | 2.3.3_6 | GD |
+| gettext | 1.0 | LGPL-2.1-or-later |
+| gmp | 6.3.0 | LGPL-3.0-or-later OR GPL-2.0-or-later |
+| icu4c@79 | 79.1 | Unicode-3.0 |
+| igbinary@7.3 | 3.2.16 | BSD-3-Clause |
+| jpeg | 10 | IJG |
+| jpeg-turbo | 3.2.2 | IJG AND Zlib AND BSD-3-Clause |
+| krb5 | 1.22.5 | MIT |
+| libavif | 1.4.2 | BSD-2-Clause |
+| libnghttp2 | 1.72.0 | MIT |
+| libnghttp3 | 1.20.0 | MIT |
+| libngtcp2 | 1.27.0 | MIT |
+| libpng | 1.6.59 | libpng-2.0 |
+| libpq | 19.0 | PostgreSQL |
+| libpsl | 0.23.3 | MIT |
+| libsodium | 1.0.22 | ISC |
+| libssh2 | 1.11.1_7 | BSD-3-Clause |
+| libtiff | 4.7.2 | libtiff |
+| libtool | 2.6.2 | LGPL-2.0-or-later |
+| libvmaf | 3.2.1 | BSD-2-Clause-Patent |
+| libx11 | 1.8.14 | MIT |
+| libxau | 1.0.12 | MIT |
+| libxcb | 1.17.0 | MIT |
+| libxdmcp | 1.1.5 | MIT |
+| libxpm | 3.5.20 | MIT |
+| libzip | 1.12.1 | BSD-3-Clause |
+| lz4 | 1.11.1 | BSD-2-Clause |
+| msgpack@7.3 | 3.0.1 | BSD-3-Clause |
+| openldap | 2.7.2 | OLDAP-2.8 |
+| openssl@4 | 4.1.1 | Apache-2.0 |
+| pcre2 | 10.50 | BSD-3-Clause |
+| php@7.3 | 7.3.33_20 | PHP-3.01 AND Zend-2.0 |
+| phpredis@7.3 | 6.1.0 | PHP-3.01 |
+| sqlite | 3.55.0 | blessing |
+| tidy-html5 | 5.8.0 | Zlib |
+| unixodbc | 2.3.14 | LGPL-2.1-or-later |
+| webp | 1.6.0 | BSD-3-Clause |
+| xdebug@7.3 | 3.1.6 | Xdebug-1.03 |
+| xz | 5.8.5 | 0BSD |
+| zstd | 1.6.0 | BSD-3-Clause |
+
+## php 7.2.34-1, darwin-arm64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.2.34-1/sources-php-7.2.34-1-darwin-arm64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| aom | 3.15.3 | BSD-2-Clause |
+| argon2 | 20190702_1 | Apache-2.0 |
+| aspell | 0.60.8.3_1 | LGPL-2.1-only |
+| brotli | 1.2.1 | MIT |
+| ca-certificates | 2026-12-03 | MPL-2.0 |
+| curl | 8.24.0 | curl |
+| dav1d | 1.5.5 | BSD-2-Clause |
+| fontconfig | 2.18.4 | MIT |
+| freetds | 1.6.5 | LGPL-2.0-or-later |
+| freetype | 2.15.0 | FTL |
+| gd | 2.3.3_6 | GD |
+| gettext | 1.0 | LGPL-2.1-or-later |
+| gmp | 6.3.0 | LGPL-3.0-or-later OR GPL-2.0-or-later |
+| icu4c@79 | 79.1 | Unicode-3.0 |
+| igbinary@7.2 | 3.2.16 | BSD-3-Clause |
+| jpeg | 10 | IJG |
+| jpeg-turbo | 3.2.2 | IJG AND Zlib AND BSD-3-Clause |
+| krb5 | 1.22.5 | MIT |
+| libavif | 1.4.2 | BSD-2-Clause |
+| libnghttp2 | 1.72.0 | MIT |
+| libnghttp3 | 1.20.0 | MIT |
+| libngtcp2 | 1.27.0 | MIT |
+| libpng | 1.6.59 | libpng-2.0 |
+| libpq | 19.0 | PostgreSQL |
+| libpsl | 0.23.3 | MIT |
+| libsodium | 1.0.22 | ISC |
+| libssh2 | 1.11.1_7 | BSD-3-Clause |
+| libtiff | 4.7.2 | libtiff |
+| libtool | 2.6.2 | LGPL-2.0-or-later |
+| libvmaf | 3.2.1 | BSD-2-Clause-Patent |
+| libx11 | 1.8.14 | MIT |
+| libxau | 1.0.12 | MIT |
+| libxcb | 1.17.0 | MIT |
+| libxdmcp | 1.1.5 | MIT |
+| libxpm | 3.5.20 | MIT |
+| libzip | 1.12.1 | BSD-3-Clause |
+| lz4 | 1.11.1 | BSD-2-Clause |
+| msgpack@7.2 | 3.0.1 | BSD-3-Clause |
+| openldap | 2.7.2 | OLDAP-2.8 |
+| openssl@4 | 4.1.1 | Apache-2.0 |
+| php@7.2 | 7.2.34_21 | PHP-3.01 AND Zend-2.0 |
+| phpredis@7.2 | 6.0.2 | PHP-3.01 |
+| sqlite | 3.55.0 | blessing |
+| tidy-html5 | 5.8.0 | Zlib |
+| unixodbc | 2.3.14 | LGPL-2.1-or-later |
+| webp | 1.6.0 | BSD-3-Clause |
+| xdebug@7.2 | 3.1.6 | Xdebug-1.03 |
+| xz | 5.8.5 | 0BSD |
+| zstd | 1.6.0 | BSD-3-Clause |
+
+## php 7.0.33-1, darwin-arm64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.0.33-1/sources-php-7.0.33-1-darwin-arm64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| aom | 3.15.3 | BSD-2-Clause |
+| aspell | 0.60.8.3_1 | LGPL-2.1-only |
+| brotli | 1.2.1 | MIT |
+| ca-certificates | 2026-12-03 | MPL-2.0 |
+| curl | 8.24.0 | curl |
+| dav1d | 1.5.5 | BSD-2-Clause |
+| fontconfig | 2.18.4 | MIT |
+| freetds | 1.6.5 | LGPL-2.0-or-later |
+| freetype | 2.15.0 | FTL |
+| gd | 2.3.3_6 | GD |
+| gettext | 1.0 | LGPL-2.1-or-later |
+| gmp | 6.3.0 | LGPL-3.0-or-later OR GPL-2.0-or-later |
+| icu4c@79 | 79.1 | Unicode-3.0 |
+| igbinary@7.0 | 3.2.16 | BSD-3-Clause |
+| jpeg | 10 | IJG |
+| jpeg-turbo | 3.2.2 | IJG AND Zlib AND BSD-3-Clause |
+| krb5 | 1.22.5 | MIT |
+| libavif | 1.4.2 | BSD-2-Clause |
+| libnghttp2 | 1.72.0 | MIT |
+| libnghttp3 | 1.20.0 | MIT |
+| libngtcp2 | 1.27.0 | MIT |
+| libpng | 1.6.59 | libpng-2.0 |
+| libpq | 19.0 | PostgreSQL |
+| libpsl | 0.23.3 | MIT |
+| libssh2 | 1.11.1_7 | BSD-3-Clause |
+| libtiff | 4.7.2 | libtiff |
+| libtool | 2.6.2 | LGPL-2.0-or-later |
+| libvmaf | 3.2.1 | BSD-2-Clause-Patent |
+| libx11 | 1.8.14 | MIT |
+| libxau | 1.0.12 | MIT |
+| libxcb | 1.17.0 | MIT |
+| libxdmcp | 1.1.5 | MIT |
+| libxpm | 3.5.20 | MIT |
+| libzip | 1.12.1 | BSD-3-Clause |
+| lz4 | 1.11.1 | BSD-2-Clause |
+| msgpack@7.0 | 3.0.1 | BSD-3-Clause |
+| openldap | 2.7.2 | OLDAP-2.8 |
+| openssl@4 | 4.1.1 | Apache-2.0 |
+| php@7.0 | 7.0.33_22 | PHP-3.01 AND Zend-2.0 |
+| phpredis@7.0 | 5.3.7_1 | PHP-3.01 |
+| sqlite | 3.55.0 | blessing |
+| tidy-html5 | 5.8.0 | Zlib |
+| unixodbc | 2.3.14 | LGPL-2.1-or-later |
+| webp | 1.6.0 | BSD-3-Clause |
+| xdebug@7.0 | 2.9.0 | Xdebug-1.03 |
+| xz | 5.8.5 | 0BSD |
+| zstd | 1.6.0 | BSD-3-Clause |
+
+## apache 2.4.52-1, linux-x64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/apache-2.4.52-1/sources-apache-2.4.52-1-linux-x64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| apache2 | 2.4.52-1ubuntu4.29 | Apache-2.0 |
+| apr | 1.7.0-8ubuntu0.22.04.2 | Apache-2.0 |
+| apr-util | 1.6.1-5ubuntu4.22.04.3 | Apache-2.0 |
+| brotli | 1.0.9-2ubuntu0.1 | MIT |
+| expat | 2.4.7-1ubuntu0.13 | MIT |
+| libxcrypt | 1:4.4.27-1 | LGPL-2.1-or-later |
+| nghttp2 | 1.43.0-1ubuntu0.5 | MIT |
+| openssl | 3.0.2-0ubuntu1.31 | Apache-2.0 |
+| pcre3 | 2:8.39-13ubuntu0.22.04.1 | BSD-3-Clause |
+| util-linux | 2.37.2-4ubuntu3.6 | BSD-3-Clause |
+| zlib | 1:1.2.11.dfsg-2ubuntu9.2 | Zlib |
+
+## caddy 2.11.9-1, linux-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| caddy | 2.11.9 | Apache-2.0 |
+
+## certutil 3.98-1, linux-x64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/certutil-3.98-1/sources-certutil-3.98-1-linux-x64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| nspr | 2:4.35-0ubuntu0.22.04.1 | MPL-2.0 |
+| nss | 2:3.98-0ubuntu0.22.04.5 | MPL-2.0 |
+| sqlite3 | 3.37.2-2ubuntu0.10 | blessing |
+
+## nginx 1.31.11-1, linux-x64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/nginx-1.31.11-1/sources-nginx-1.31.11-1-linux-x64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| libiconv | 1.18 | LGPL-2.1-only |
+| libxcrypt | 4.5.2 | LGPL-2.1-or-later |
+| libzlib | 1.3.2 | Zlib |
+| nginx | 1.31.11 | BSD-2-Clause |
+| openssl | 3.6.5 | Apache-2.0 |
+| pcre2 | 10.49 | BSD-3-Clause |
+
+## php 8.5.13-1, linux-x64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.5.13-1/sources-php-8.5.13-1-linux-x64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| abseil | 0~20210324.2-2ubuntu0.3 | Apache-2.0 |
+| acl | 2.3.1-1 | LGPL-2.1-or-later |
+| aom | 3.3.0-1ubuntu0.1 | BSD-2-Clause |
+| apparmor | 3.0.4-2ubuntu2.5 | LGPL-2.1-or-later |
+| argon2 | 0~20171227-0.3 | Apache-2.0 |
+| brotli | 1.0.9-2ubuntu0.1 | MIT |
+| bzip2 | 1.0.8-5ubuntu0.1 | bzip2-1.0.6 |
+| curl | 7.81.0-1ubuntu1.32 | curl |
+| cyrus-sasl2 | 2.1.27+dfsg2-3ubuntu1.4 | BSD-3-Clause-Attribution |
+| dav1d | 0.9.2-1ubuntu0.1 | BSD-2-Clause |
+| e2fsprogs | 1.46.5-2ubuntu1.2 | MIT |
+| expat | 2.4.7-1ubuntu0.13 | MIT |
+| fontconfig | 2.13.1-4.2ubuntu5 | MIT |
+| freetype | 2.11.1+dfsg-1ubuntu0.4 | FTL |
+| gcc-12 | 12.3.0-1ubuntu1~22.04.5 | GPL-3.0-or-later WITH GCC-exception-3.1 |
+| gmp | 2:6.2.1+dfsg-3ubuntu1 | LGPL-3.0-or-later |
+| gnutls28 | 3.7.3-4ubuntu1.9 | LGPL-2.1-or-later |
+| icu | 70.1-2ubuntu1.2 | ICU |
+| keyutils | 1.6.1-2ubuntu3 | LGPL-2.1-or-later |
+| krb5 | 1.19.2-2ubuntu0.13 | MIT |
+| libavif | 0.9.3-3 | BSD-2-Clause |
+| libbsd | 0.11.5-1 | BSD-3-Clause |
+| libcap2 | 1:2.44-1ubuntu0.22.04.3 | BSD-3-Clause |
+| libedit | 3.1-20210910-1build1 | BSD-3-Clause |
+| libffi | 3.4.2-4 | MIT |
+| libgav1 | 0.17.0-1build1 | Apache-2.0 |
+| libgcrypt20 | 1.9.4-3ubuntu3.3 | LGPL-2.1-or-later |
+| libgd2 | 2.3.3-13+ubuntu22.04.1+deb.sury.org+1 | GD |
+| libgpg-error | 1.43-3 | LGPL-2.1-or-later |
+| libidn2 | 2.3.2-2build1 | LGPL-3.0-or-later |
+| libjpeg-turbo | 2.1.2-0ubuntu1 | IJG AND BSD-3-Clause AND Zlib |
+| libmd | 1.0.4-1build1 | BSD-3-Clause |
+| libonig | 6.9.7.1-2build1 | BSD-2-Clause |
+| libpng1.6 | 1.6.37-3ubuntu0.7 | libpng-2.0 |
+| libpsl | 0.21.0-1.2build2 | MIT |
+| libsodium | 1.0.18-1ubuntu0.22.04.1 | ISC |
+| libssh | 0.9.6-2ubuntu0.22.04.9 | LGPL-2.1-or-later |
+| libtasn1-6 | 4.18.0-4ubuntu0.2 | LGPL-2.1-or-later |
+| libunistring | 1.0-1 | LGPL-3.0-or-later |
+| libwebp | 1.2.2-2ubuntu0.22.04.2 | BSD-3-Clause |
+| libx11 | 2:1.7.5-1ubuntu0.4 | MIT |
+| libxau | 1:1.0.9-1build5 | MIT |
+| libxcb | 1.14-3ubuntu3 | MIT |
+| libxdmcp | 1:1.1.3-0ubuntu5 | MIT |
+| libxml2 | 2.9.14+dfsg-0.1+ubuntu22.04.1+deb.sury.org+1 | MIT |
+| libxpm | 1:3.5.12-1ubuntu0.22.04.4 | MIT |
+| libxslt | 1.1.34-4ubuntu0.22.04.5 | MIT |
+| libyuv | 0.0~git20220104.b91df1a-2 | BSD-3-Clause |
+| libzip | 1.7.3-1ubuntu2 | BSD-3-Clause |
+| libzstd | 1.4.8+dfsg-3build1 | BSD-3-Clause |
+| lz4 | 1.9.3-2build2 | BSD-2-Clause |
+| ncurses | 6.3-2ubuntu0.4 | X11-distribute-modifications-variant |
+| nettle | 3.7.3-1build2 | LGPL-3.0-or-later |
+| nghttp2 | 1.43.0-1ubuntu0.5 | MIT |
+| openldap | 2.5.20+dfsg-0ubuntu0.22.04.1 | OLDAP-2.8 |
+| openssl | 3.0.2-0ubuntu1.31 | Apache-2.0 |
+| p11-kit | 0.24.0-6ubuntu0.1 | BSD-3-Clause |
+| pcre2 | 10.42-3+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-igbinary | 3.2.16-6+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-msgpack | 1:3.0.0-2+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-redis | 6.3.0-2+ubuntu22.04.1+deb.sury.org+1 | PHP-3.01 |
+| php8.5 | 8.5.13-2+ubuntu22.04.1+deb.sury.org+1 | PHP-3.01 AND Zend-2.0 |
+| postgresql-14 | 14.25-0ubuntu0.22.04.2 | PostgreSQL |
+| rtmpdump | 2.4+20151223.gitfa8646d.1-2build4 | LGPL-2.1-or-later |
+| sqlite3 | 3.37.2-2ubuntu0.10 | blessing |
+| systemd | 249.11-0ubuntu3.23 | LGPL-2.1-or-later |
+| util-linux | 2.37.2-4ubuntu3.6 | BSD-3-Clause |
+| xdebug | 3.5.3-1+ubuntu22.04.1+deb.sury.org+1 | Xdebug-1.03 |
+| xz-utils | 5.2.5-2ubuntu1.2 | 0BSD |
+| zlib | 1:1.2.11.dfsg-2ubuntu9.2 | Zlib |
+
+## php 8.4.28-1, linux-x64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.4.28-1/sources-php-8.4.28-1-linux-x64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| abseil | 0~20210324.2-2ubuntu0.3 | Apache-2.0 |
+| acl | 2.3.1-1 | LGPL-2.1-or-later |
+| aom | 3.3.0-1ubuntu0.1 | BSD-2-Clause |
+| apparmor | 3.0.4-2ubuntu2.5 | LGPL-2.1-or-later |
+| argon2 | 0~20171227-0.3 | Apache-2.0 |
+| brotli | 1.0.9-2ubuntu0.1 | MIT |
+| bzip2 | 1.0.8-5ubuntu0.1 | bzip2-1.0.6 |
+| curl | 7.81.0-1ubuntu1.32 | curl |
+| cyrus-sasl2 | 2.1.27+dfsg2-3ubuntu1.4 | BSD-3-Clause-Attribution |
+| dav1d | 0.9.2-1ubuntu0.1 | BSD-2-Clause |
+| e2fsprogs | 1.46.5-2ubuntu1.2 | MIT |
+| expat | 2.4.7-1ubuntu0.13 | MIT |
+| fontconfig | 2.13.1-4.2ubuntu5 | MIT |
+| freetype | 2.11.1+dfsg-1ubuntu0.4 | FTL |
+| gcc-12 | 12.3.0-1ubuntu1~22.04.5 | GPL-3.0-or-later WITH GCC-exception-3.1 |
+| gmp | 2:6.2.1+dfsg-3ubuntu1 | LGPL-3.0-or-later |
+| gnutls28 | 3.7.3-4ubuntu1.9 | LGPL-2.1-or-later |
+| icu | 70.1-2ubuntu1.2 | ICU |
+| keyutils | 1.6.1-2ubuntu3 | LGPL-2.1-or-later |
+| krb5 | 1.19.2-2ubuntu0.13 | MIT |
+| libavif | 0.9.3-3 | BSD-2-Clause |
+| libbsd | 0.11.5-1 | BSD-3-Clause |
+| libcap2 | 1:2.44-1ubuntu0.22.04.3 | BSD-3-Clause |
+| libedit | 3.1-20210910-1build1 | BSD-3-Clause |
+| libffi | 3.4.2-4 | MIT |
+| libgav1 | 0.17.0-1build1 | Apache-2.0 |
+| libgcrypt20 | 1.9.4-3ubuntu3.3 | LGPL-2.1-or-later |
+| libgd2 | 2.3.3-13+ubuntu22.04.1+deb.sury.org+1 | GD |
+| libgpg-error | 1.43-3 | LGPL-2.1-or-later |
+| libidn2 | 2.3.2-2build1 | LGPL-3.0-or-later |
+| libjpeg-turbo | 2.1.2-0ubuntu1 | IJG AND BSD-3-Clause AND Zlib |
+| libmd | 1.0.4-1build1 | BSD-3-Clause |
+| libonig | 6.9.7.1-2build1 | BSD-2-Clause |
+| libpng1.6 | 1.6.37-3ubuntu0.7 | libpng-2.0 |
+| libpsl | 0.21.0-1.2build2 | MIT |
+| libsodium | 1.0.18-1ubuntu0.22.04.1 | ISC |
+| libssh | 0.9.6-2ubuntu0.22.04.9 | LGPL-2.1-or-later |
+| libtasn1-6 | 4.18.0-4ubuntu0.2 | LGPL-2.1-or-later |
+| libunistring | 1.0-1 | LGPL-3.0-or-later |
+| libwebp | 1.2.2-2ubuntu0.22.04.2 | BSD-3-Clause |
+| libx11 | 2:1.7.5-1ubuntu0.4 | MIT |
+| libxau | 1:1.0.9-1build5 | MIT |
+| libxcb | 1.14-3ubuntu3 | MIT |
+| libxdmcp | 1:1.1.3-0ubuntu5 | MIT |
+| libxml2 | 2.9.14+dfsg-0.1+ubuntu22.04.1+deb.sury.org+1 | MIT |
+| libxpm | 1:3.5.12-1ubuntu0.22.04.4 | MIT |
+| libxslt | 1.1.34-4ubuntu0.22.04.5 | MIT |
+| libyuv | 0.0~git20220104.b91df1a-2 | BSD-3-Clause |
+| libzip | 1.7.3-1ubuntu2 | BSD-3-Clause |
+| libzstd | 1.4.8+dfsg-3build1 | BSD-3-Clause |
+| lz4 | 1.9.3-2build2 | BSD-2-Clause |
+| ncurses | 6.3-2ubuntu0.4 | X11-distribute-modifications-variant |
+| nettle | 3.7.3-1build2 | LGPL-3.0-or-later |
+| nghttp2 | 1.43.0-1ubuntu0.5 | MIT |
+| openldap | 2.5.20+dfsg-0ubuntu0.22.04.1 | OLDAP-2.8 |
+| openssl | 3.0.2-0ubuntu1.31 | Apache-2.0 |
+| p11-kit | 0.24.0-6ubuntu0.1 | BSD-3-Clause |
+| pcre2 | 10.42-3+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-igbinary | 3.2.16-6+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-msgpack | 1:3.0.0-2+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-redis | 6.3.0-2+ubuntu22.04.1+deb.sury.org+1 | PHP-3.01 |
+| php8.4 | 8.4.28-2+ubuntu22.04.1+deb.sury.org+1 | PHP-3.01 AND Zend-2.0 |
+| postgresql-14 | 14.25-0ubuntu0.22.04.2 | PostgreSQL |
+| rtmpdump | 2.4+20151223.gitfa8646d.1-2build4 | LGPL-2.1-or-later |
+| sqlite3 | 3.37.2-2ubuntu0.10 | blessing |
+| systemd | 249.11-0ubuntu3.23 | LGPL-2.1-or-later |
+| util-linux | 2.37.2-4ubuntu3.6 | BSD-3-Clause |
+| xdebug | 3.5.3-1+ubuntu22.04.1+deb.sury.org+1 | Xdebug-1.03 |
+| xz-utils | 5.2.5-2ubuntu1.2 | 0BSD |
+| zlib | 1:1.2.11.dfsg-2ubuntu9.2 | Zlib |
+
+## php 8.3.37-1, linux-x64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.3.37-1/sources-php-8.3.37-1-linux-x64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| abseil | 0~20210324.2-2ubuntu0.3 | Apache-2.0 |
+| acl | 2.3.1-1 | LGPL-2.1-or-later |
+| aom | 3.3.0-1ubuntu0.1 | BSD-2-Clause |
+| apparmor | 3.0.4-2ubuntu2.5 | LGPL-2.1-or-later |
+| argon2 | 0~20171227-0.3 | Apache-2.0 |
+| brotli | 1.0.9-2ubuntu0.1 | MIT |
+| bzip2 | 1.0.8-5ubuntu0.1 | bzip2-1.0.6 |
+| curl | 7.81.0-1ubuntu1.32 | curl |
+| cyrus-sasl2 | 2.1.27+dfsg2-3ubuntu1.4 | BSD-3-Clause-Attribution |
+| dav1d | 0.9.2-1ubuntu0.1 | BSD-2-Clause |
+| e2fsprogs | 1.46.5-2ubuntu1.2 | MIT |
+| expat | 2.4.7-1ubuntu0.13 | MIT |
+| fontconfig | 2.13.1-4.2ubuntu5 | MIT |
+| freetype | 2.11.1+dfsg-1ubuntu0.4 | FTL |
+| gcc-12 | 12.3.0-1ubuntu1~22.04.5 | GPL-3.0-or-later WITH GCC-exception-3.1 |
+| gmp | 2:6.2.1+dfsg-3ubuntu1 | LGPL-3.0-or-later |
+| gnutls28 | 3.7.3-4ubuntu1.9 | LGPL-2.1-or-later |
+| icu | 70.1-2ubuntu1.2 | ICU |
+| keyutils | 1.6.1-2ubuntu3 | LGPL-2.1-or-later |
+| krb5 | 1.19.2-2ubuntu0.13 | MIT |
+| libavif | 0.9.3-3 | BSD-2-Clause |
+| libbsd | 0.11.5-1 | BSD-3-Clause |
+| libcap2 | 1:2.44-1ubuntu0.22.04.3 | BSD-3-Clause |
+| libedit | 3.1-20210910-1build1 | BSD-3-Clause |
+| libffi | 3.4.2-4 | MIT |
+| libgav1 | 0.17.0-1build1 | Apache-2.0 |
+| libgcrypt20 | 1.9.4-3ubuntu3.3 | LGPL-2.1-or-later |
+| libgd2 | 2.3.3-13+ubuntu22.04.1+deb.sury.org+1 | GD |
+| libgpg-error | 1.43-3 | LGPL-2.1-or-later |
+| libidn2 | 2.3.2-2build1 | LGPL-3.0-or-later |
+| libjpeg-turbo | 2.1.2-0ubuntu1 | IJG AND BSD-3-Clause AND Zlib |
+| libmd | 1.0.4-1build1 | BSD-3-Clause |
+| libonig | 6.9.7.1-2build1 | BSD-2-Clause |
+| libpng1.6 | 1.6.37-3ubuntu0.7 | libpng-2.0 |
+| libpsl | 0.21.0-1.2build2 | MIT |
+| libsodium | 1.0.18-1ubuntu0.22.04.1 | ISC |
+| libssh | 0.9.6-2ubuntu0.22.04.9 | LGPL-2.1-or-later |
+| libtasn1-6 | 4.18.0-4ubuntu0.2 | LGPL-2.1-or-later |
+| libunistring | 1.0-1 | LGPL-3.0-or-later |
+| libwebp | 1.2.2-2ubuntu0.22.04.2 | BSD-3-Clause |
+| libx11 | 2:1.7.5-1ubuntu0.4 | MIT |
+| libxau | 1:1.0.9-1build5 | MIT |
+| libxcb | 1.14-3ubuntu3 | MIT |
+| libxdmcp | 1:1.1.3-0ubuntu5 | MIT |
+| libxml2 | 2.9.14+dfsg-0.1+ubuntu22.04.1+deb.sury.org+1 | MIT |
+| libxpm | 1:3.5.12-1ubuntu0.22.04.4 | MIT |
+| libxslt | 1.1.34-4ubuntu0.22.04.5 | MIT |
+| libyuv | 0.0~git20220104.b91df1a-2 | BSD-3-Clause |
+| libzip | 1.7.3-1ubuntu2 | BSD-3-Clause |
+| libzstd | 1.4.8+dfsg-3build1 | BSD-3-Clause |
+| lz4 | 1.9.3-2build2 | BSD-2-Clause |
+| ncurses | 6.3-2ubuntu0.4 | X11-distribute-modifications-variant |
+| nettle | 3.7.3-1build2 | LGPL-3.0-or-later |
+| nghttp2 | 1.43.0-1ubuntu0.5 | MIT |
+| openldap | 2.5.20+dfsg-0ubuntu0.22.04.1 | OLDAP-2.8 |
+| openssl | 3.0.2-0ubuntu1.31 | Apache-2.0 |
+| p11-kit | 0.24.0-6ubuntu0.1 | BSD-3-Clause |
+| pcre2 | 10.42-3+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-igbinary | 3.2.16-6+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-msgpack | 1:3.0.0-2+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-redis | 6.3.0-2+ubuntu22.04.1+deb.sury.org+1 | PHP-3.01 |
+| php8.3 | 8.3.37-2+ubuntu22.04.1+deb.sury.org+1 | PHP-3.01 AND Zend-2.0 |
+| postgresql-14 | 14.25-0ubuntu0.22.04.2 | PostgreSQL |
+| rtmpdump | 2.4+20151223.gitfa8646d.1-2build4 | LGPL-2.1-or-later |
+| sqlite3 | 3.37.2-2ubuntu0.10 | blessing |
+| systemd | 249.11-0ubuntu3.23 | LGPL-2.1-or-later |
+| util-linux | 2.37.2-4ubuntu3.6 | BSD-3-Clause |
+| xdebug | 3.5.3-1+ubuntu22.04.1+deb.sury.org+1 | Xdebug-1.03 |
+| xz-utils | 5.2.5-2ubuntu1.2 | 0BSD |
+| zlib | 1:1.2.11.dfsg-2ubuntu9.2 | Zlib |
+
+## php 8.2.36-1, linux-x64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.2.36-1/sources-php-8.2.36-1-linux-x64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| abseil | 0~20210324.2-2ubuntu0.3 | Apache-2.0 |
+| acl | 2.3.1-1 | LGPL-2.1-or-later |
+| aom | 3.3.0-1ubuntu0.1 | BSD-2-Clause |
+| apparmor | 3.0.4-2ubuntu2.5 | LGPL-2.1-or-later |
+| argon2 | 0~20171227-0.3 | Apache-2.0 |
+| brotli | 1.0.9-2ubuntu0.1 | MIT |
+| bzip2 | 1.0.8-5ubuntu0.1 | bzip2-1.0.6 |
+| curl | 7.81.0-1ubuntu1.32 | curl |
+| cyrus-sasl2 | 2.1.27+dfsg2-3ubuntu1.4 | BSD-3-Clause-Attribution |
+| dav1d | 0.9.2-1ubuntu0.1 | BSD-2-Clause |
+| e2fsprogs | 1.46.5-2ubuntu1.2 | MIT |
+| expat | 2.4.7-1ubuntu0.13 | MIT |
+| fontconfig | 2.13.1-4.2ubuntu5 | MIT |
+| freetype | 2.11.1+dfsg-1ubuntu0.4 | FTL |
+| gcc-12 | 12.3.0-1ubuntu1~22.04.5 | GPL-3.0-or-later WITH GCC-exception-3.1 |
+| gmp | 2:6.2.1+dfsg-3ubuntu1 | LGPL-3.0-or-later |
+| gnutls28 | 3.7.3-4ubuntu1.9 | LGPL-2.1-or-later |
+| icu | 70.1-2ubuntu1.2 | ICU |
+| keyutils | 1.6.1-2ubuntu3 | LGPL-2.1-or-later |
+| krb5 | 1.19.2-2ubuntu0.13 | MIT |
+| libavif | 0.9.3-3 | BSD-2-Clause |
+| libbsd | 0.11.5-1 | BSD-3-Clause |
+| libcap2 | 1:2.44-1ubuntu0.22.04.3 | BSD-3-Clause |
+| libedit | 3.1-20210910-1build1 | BSD-3-Clause |
+| libffi | 3.4.2-4 | MIT |
+| libgav1 | 0.17.0-1build1 | Apache-2.0 |
+| libgcrypt20 | 1.9.4-3ubuntu3.3 | LGPL-2.1-or-later |
+| libgd2 | 2.3.3-13+ubuntu22.04.1+deb.sury.org+1 | GD |
+| libgpg-error | 1.43-3 | LGPL-2.1-or-later |
+| libidn2 | 2.3.2-2build1 | LGPL-3.0-or-later |
+| libjpeg-turbo | 2.1.2-0ubuntu1 | IJG AND BSD-3-Clause AND Zlib |
+| libmd | 1.0.4-1build1 | BSD-3-Clause |
+| libonig | 6.9.7.1-2build1 | BSD-2-Clause |
+| libpng1.6 | 1.6.37-3ubuntu0.7 | libpng-2.0 |
+| libpsl | 0.21.0-1.2build2 | MIT |
+| libsodium | 1.0.18-1ubuntu0.22.04.1 | ISC |
+| libssh | 0.9.6-2ubuntu0.22.04.9 | LGPL-2.1-or-later |
+| libtasn1-6 | 4.18.0-4ubuntu0.2 | LGPL-2.1-or-later |
+| libunistring | 1.0-1 | LGPL-3.0-or-later |
+| libwebp | 1.2.2-2ubuntu0.22.04.2 | BSD-3-Clause |
+| libx11 | 2:1.7.5-1ubuntu0.4 | MIT |
+| libxau | 1:1.0.9-1build5 | MIT |
+| libxcb | 1.14-3ubuntu3 | MIT |
+| libxdmcp | 1:1.1.3-0ubuntu5 | MIT |
+| libxml2 | 2.9.14+dfsg-0.1+ubuntu22.04.1+deb.sury.org+1 | MIT |
+| libxpm | 1:3.5.12-1ubuntu0.22.04.4 | MIT |
+| libxslt | 1.1.34-4ubuntu0.22.04.5 | MIT |
+| libyuv | 0.0~git20220104.b91df1a-2 | BSD-3-Clause |
+| libzip | 1.7.3-1ubuntu2 | BSD-3-Clause |
+| libzstd | 1.4.8+dfsg-3build1 | BSD-3-Clause |
+| lz4 | 1.9.3-2build2 | BSD-2-Clause |
+| ncurses | 6.3-2ubuntu0.4 | X11-distribute-modifications-variant |
+| nettle | 3.7.3-1build2 | LGPL-3.0-or-later |
+| nghttp2 | 1.43.0-1ubuntu0.5 | MIT |
+| openldap | 2.5.20+dfsg-0ubuntu0.22.04.1 | OLDAP-2.8 |
+| openssl | 3.0.2-0ubuntu1.31 | Apache-2.0 |
+| p11-kit | 0.24.0-6ubuntu0.1 | BSD-3-Clause |
+| pcre2 | 10.42-3+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-igbinary | 3.2.16-6+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-msgpack | 1:3.0.0-2+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-redis | 6.3.0-2+ubuntu22.04.1+deb.sury.org+1 | PHP-3.01 |
+| php8.2 | 8.2.36-2+ubuntu22.04.1+deb.sury.org+1 | PHP-3.01 AND Zend-2.0 |
+| postgresql-14 | 14.25-0ubuntu0.22.04.2 | PostgreSQL |
+| rtmpdump | 2.4+20151223.gitfa8646d.1-2build4 | LGPL-2.1-or-later |
+| sqlite3 | 3.37.2-2ubuntu0.10 | blessing |
+| systemd | 249.11-0ubuntu3.23 | LGPL-2.1-or-later |
+| util-linux | 2.37.2-4ubuntu3.6 | BSD-3-Clause |
+| xdebug | 3.5.3-1+ubuntu22.04.1+deb.sury.org+1 | Xdebug-1.03 |
+| xz-utils | 5.2.5-2ubuntu1.2 | 0BSD |
+| zlib | 1:1.2.11.dfsg-2ubuntu9.2 | Zlib |
+
+## php 8.1.34-1, linux-x64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.1.34-1/sources-php-8.1.34-1-linux-x64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| abseil | 0~20210324.2-2ubuntu0.3 | Apache-2.0 |
+| acl | 2.3.1-1 | LGPL-2.1-or-later |
+| aom | 3.3.0-1ubuntu0.1 | BSD-2-Clause |
+| apparmor | 3.0.4-2ubuntu2.5 | LGPL-2.1-or-later |
+| argon2 | 0~20171227-0.3 | Apache-2.0 |
+| brotli | 1.0.9-2ubuntu0.1 | MIT |
+| bzip2 | 1.0.8-5ubuntu0.1 | bzip2-1.0.6 |
+| curl | 7.81.0-1ubuntu1.32 | curl |
+| cyrus-sasl2 | 2.1.27+dfsg2-3ubuntu1.4 | BSD-3-Clause-Attribution |
+| dav1d | 0.9.2-1ubuntu0.1 | BSD-2-Clause |
+| e2fsprogs | 1.46.5-2ubuntu1.2 | MIT |
+| expat | 2.4.7-1ubuntu0.13 | MIT |
+| fontconfig | 2.13.1-4.2ubuntu5 | MIT |
+| freetype | 2.11.1+dfsg-1ubuntu0.4 | FTL |
+| gcc-12 | 12.3.0-1ubuntu1~22.04.5 | GPL-3.0-or-later WITH GCC-exception-3.1 |
+| gmp | 2:6.2.1+dfsg-3ubuntu1 | LGPL-3.0-or-later |
+| gnutls28 | 3.7.3-4ubuntu1.9 | LGPL-2.1-or-later |
+| icu | 70.1-2ubuntu1.2 | ICU |
+| keyutils | 1.6.1-2ubuntu3 | LGPL-2.1-or-later |
+| krb5 | 1.19.2-2ubuntu0.13 | MIT |
+| libavif | 0.9.3-3 | BSD-2-Clause |
+| libbsd | 0.11.5-1 | BSD-3-Clause |
+| libcap2 | 1:2.44-1ubuntu0.22.04.3 | BSD-3-Clause |
+| libedit | 3.1-20210910-1build1 | BSD-3-Clause |
+| libffi | 3.4.2-4 | MIT |
+| libgav1 | 0.17.0-1build1 | Apache-2.0 |
+| libgcrypt20 | 1.9.4-3ubuntu3.3 | LGPL-2.1-or-later |
+| libgd2 | 2.3.3-13+ubuntu22.04.1+deb.sury.org+1 | GD |
+| libgpg-error | 1.43-3 | LGPL-2.1-or-later |
+| libidn2 | 2.3.2-2build1 | LGPL-3.0-or-later |
+| libjpeg-turbo | 2.1.2-0ubuntu1 | IJG AND BSD-3-Clause AND Zlib |
+| libmd | 1.0.4-1build1 | BSD-3-Clause |
+| libonig | 6.9.7.1-2build1 | BSD-2-Clause |
+| libpng1.6 | 1.6.37-3ubuntu0.7 | libpng-2.0 |
+| libpsl | 0.21.0-1.2build2 | MIT |
+| libsodium | 1.0.18-1ubuntu0.22.04.1 | ISC |
+| libssh | 0.9.6-2ubuntu0.22.04.9 | LGPL-2.1-or-later |
+| libtasn1-6 | 4.18.0-4ubuntu0.2 | LGPL-2.1-or-later |
+| libunistring | 1.0-1 | LGPL-3.0-or-later |
+| libwebp | 1.2.2-2ubuntu0.22.04.2 | BSD-3-Clause |
+| libx11 | 2:1.7.5-1ubuntu0.4 | MIT |
+| libxau | 1:1.0.9-1build5 | MIT |
+| libxcb | 1.14-3ubuntu3 | MIT |
+| libxdmcp | 1:1.1.3-0ubuntu5 | MIT |
+| libxml2 | 2.9.14+dfsg-0.1+ubuntu22.04.1+deb.sury.org+1 | MIT |
+| libxpm | 1:3.5.12-1ubuntu0.22.04.4 | MIT |
+| libxslt | 1.1.34-4ubuntu0.22.04.5 | MIT |
+| libyuv | 0.0~git20220104.b91df1a-2 | BSD-3-Clause |
+| libzip | 1.7.3-1ubuntu2 | BSD-3-Clause |
+| libzstd | 1.4.8+dfsg-3build1 | BSD-3-Clause |
+| lz4 | 1.9.3-2build2 | BSD-2-Clause |
+| ncurses | 6.3-2ubuntu0.4 | X11-distribute-modifications-variant |
+| nettle | 3.7.3-1build2 | LGPL-3.0-or-later |
+| nghttp2 | 1.43.0-1ubuntu0.5 | MIT |
+| openldap | 2.5.20+dfsg-0ubuntu0.22.04.1 | OLDAP-2.8 |
+| openssl | 3.0.2-0ubuntu1.31 | Apache-2.0 |
+| p11-kit | 0.24.0-6ubuntu0.1 | BSD-3-Clause |
+| pcre2 | 10.42-3+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-igbinary | 3.2.16-6+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-msgpack | 1:3.0.0-2+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-redis | 6.3.0-2+ubuntu22.04.1+deb.sury.org+1 | PHP-3.01 |
+| php8.1 | 8.1.34-14+ubuntu22.04.1+deb.sury.org+1 | PHP-3.01 AND Zend-2.0 |
+| postgresql-14 | 14.25-0ubuntu0.22.04.2 | PostgreSQL |
+| rtmpdump | 2.4+20151223.gitfa8646d.1-2build4 | LGPL-2.1-or-later |
+| sqlite3 | 3.37.2-2ubuntu0.10 | blessing |
+| systemd | 249.11-0ubuntu3.23 | LGPL-2.1-or-later |
+| util-linux | 2.37.2-4ubuntu3.6 | BSD-3-Clause |
+| xdebug | 3.5.3-1+ubuntu22.04.1+deb.sury.org+1 | Xdebug-1.03 |
+| xz-utils | 5.2.5-2ubuntu1.2 | 0BSD |
+| zlib | 1:1.2.11.dfsg-2ubuntu9.2 | Zlib |
+
+## php 8.0.30-1, linux-x64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.0.30-1/sources-php-8.0.30-1-linux-x64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| abseil | 0~20210324.2-2ubuntu0.3 | Apache-2.0 |
+| acl | 2.3.1-1 | LGPL-2.1-or-later |
+| aom | 3.3.0-1ubuntu0.1 | BSD-2-Clause |
+| apparmor | 3.0.4-2ubuntu2.5 | LGPL-2.1-or-later |
+| argon2 | 0~20171227-0.3 | Apache-2.0 |
+| brotli | 1.0.9-2ubuntu0.1 | MIT |
+| bzip2 | 1.0.8-5ubuntu0.1 | bzip2-1.0.6 |
+| curl | 7.81.0-1ubuntu1.32 | curl |
+| cyrus-sasl2 | 2.1.27+dfsg2-3ubuntu1.4 | BSD-3-Clause-Attribution |
+| dav1d | 0.9.2-1ubuntu0.1 | BSD-2-Clause |
+| e2fsprogs | 1.46.5-2ubuntu1.2 | MIT |
+| expat | 2.4.7-1ubuntu0.13 | MIT |
+| fontconfig | 2.13.1-4.2ubuntu5 | MIT |
+| freetype | 2.11.1+dfsg-1ubuntu0.4 | FTL |
+| gcc-12 | 12.3.0-1ubuntu1~22.04.5 | GPL-3.0-or-later WITH GCC-exception-3.1 |
+| gmp | 2:6.2.1+dfsg-3ubuntu1 | LGPL-3.0-or-later |
+| gnutls28 | 3.7.3-4ubuntu1.9 | LGPL-2.1-or-later |
+| icu | 70.1-2ubuntu1.2 | ICU |
+| keyutils | 1.6.1-2ubuntu3 | LGPL-2.1-or-later |
+| krb5 | 1.19.2-2ubuntu0.13 | MIT |
+| libavif | 0.9.3-3 | BSD-2-Clause |
+| libbsd | 0.11.5-1 | BSD-3-Clause |
+| libcap2 | 1:2.44-1ubuntu0.22.04.3 | BSD-3-Clause |
+| libedit | 3.1-20210910-1build1 | BSD-3-Clause |
+| libffi | 3.4.2-4 | MIT |
+| libgav1 | 0.17.0-1build1 | Apache-2.0 |
+| libgcrypt20 | 1.9.4-3ubuntu3.3 | LGPL-2.1-or-later |
+| libgd2 | 2.3.3-13+ubuntu22.04.1+deb.sury.org+1 | GD |
+| libgpg-error | 1.43-3 | LGPL-2.1-or-later |
+| libidn2 | 2.3.2-2build1 | LGPL-3.0-or-later |
+| libjpeg-turbo | 2.1.2-0ubuntu1 | IJG AND BSD-3-Clause AND Zlib |
+| libmd | 1.0.4-1build1 | BSD-3-Clause |
+| libonig | 6.9.7.1-2build1 | BSD-2-Clause |
+| libpng1.6 | 1.6.37-3ubuntu0.7 | libpng-2.0 |
+| libpsl | 0.21.0-1.2build2 | MIT |
+| libsodium | 1.0.18-1ubuntu0.22.04.1 | ISC |
+| libssh | 0.9.6-2ubuntu0.22.04.9 | LGPL-2.1-or-later |
+| libtasn1-6 | 4.18.0-4ubuntu0.2 | LGPL-2.1-or-later |
+| libunistring | 1.0-1 | LGPL-3.0-or-later |
+| libwebp | 1.2.2-2ubuntu0.22.04.2 | BSD-3-Clause |
+| libx11 | 2:1.7.5-1ubuntu0.4 | MIT |
+| libxau | 1:1.0.9-1build5 | MIT |
+| libxcb | 1.14-3ubuntu3 | MIT |
+| libxdmcp | 1:1.1.3-0ubuntu5 | MIT |
+| libxml2 | 2.9.14+dfsg-0.1+ubuntu22.04.1+deb.sury.org+1 | MIT |
+| libxpm | 1:3.5.12-1ubuntu0.22.04.4 | MIT |
+| libxslt | 1.1.34-4ubuntu0.22.04.5 | MIT |
+| libyuv | 0.0~git20220104.b91df1a-2 | BSD-3-Clause |
+| libzip | 1.7.3-1ubuntu2 | BSD-3-Clause |
+| libzstd | 1.4.8+dfsg-3build1 | BSD-3-Clause |
+| lz4 | 1.9.3-2build2 | BSD-2-Clause |
+| ncurses | 6.3-2ubuntu0.4 | X11-distribute-modifications-variant |
+| nettle | 3.7.3-1build2 | LGPL-3.0-or-later |
+| nghttp2 | 1.43.0-1ubuntu0.5 | MIT |
+| openldap | 2.5.20+dfsg-0ubuntu0.22.04.1 | OLDAP-2.8 |
+| openssl | 3.0.2-0ubuntu1.31 | Apache-2.0 |
+| p11-kit | 0.24.0-6ubuntu0.1 | BSD-3-Clause |
+| pcre2 | 10.42-3+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-igbinary | 3.2.16-6+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-msgpack | 1:3.0.0-2+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-redis | 6.3.0-2+ubuntu22.04.1+deb.sury.org+1 | PHP-3.01 |
+| php8.0 | 1:8.0.30-31+ubuntu22.04.1+deb.sury.org+1 | PHP-3.01 AND Zend-2.0 |
+| postgresql-14 | 14.25-0ubuntu0.22.04.2 | PostgreSQL |
+| rtmpdump | 2.4+20151223.gitfa8646d.1-2build4 | LGPL-2.1-or-later |
+| sqlite3 | 3.37.2-2ubuntu0.10 | blessing |
+| systemd | 249.11-0ubuntu3.23 | LGPL-2.1-or-later |
+| util-linux | 2.37.2-4ubuntu3.6 | BSD-3-Clause |
+| xdebug | 3.5.3-1+ubuntu22.04.1+deb.sury.org+1 | Xdebug-1.03 |
+| xz-utils | 5.2.5-2ubuntu1.2 | 0BSD |
+| zlib | 1:1.2.11.dfsg-2ubuntu9.2 | Zlib |
+
+## php 7.4.33-1, linux-x64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.4.33-1/sources-php-7.4.33-1-linux-x64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| abseil | 0~20210324.2-2ubuntu0.3 | Apache-2.0 |
+| acl | 2.3.1-1 | LGPL-2.1-or-later |
+| aom | 3.3.0-1ubuntu0.1 | BSD-2-Clause |
+| apparmor | 3.0.4-2ubuntu2.5 | LGPL-2.1-or-later |
+| argon2 | 0~20171227-0.3 | Apache-2.0 |
+| brotli | 1.0.9-2ubuntu0.1 | MIT |
+| bzip2 | 1.0.8-5ubuntu0.1 | bzip2-1.0.6 |
+| curl | 7.81.0-1ubuntu1.32 | curl |
+| cyrus-sasl2 | 2.1.27+dfsg2-3ubuntu1.4 | BSD-3-Clause-Attribution |
+| dav1d | 0.9.2-1ubuntu0.1 | BSD-2-Clause |
+| e2fsprogs | 1.46.5-2ubuntu1.2 | MIT |
+| expat | 2.4.7-1ubuntu0.13 | MIT |
+| fontconfig | 2.13.1-4.2ubuntu5 | MIT |
+| freetype | 2.11.1+dfsg-1ubuntu0.4 | FTL |
+| gcc-12 | 12.3.0-1ubuntu1~22.04.5 | GPL-3.0-or-later WITH GCC-exception-3.1 |
+| gmp | 2:6.2.1+dfsg-3ubuntu1 | LGPL-3.0-or-later |
+| gnutls28 | 3.7.3-4ubuntu1.9 | LGPL-2.1-or-later |
+| icu | 70.1-2ubuntu1.2 | ICU |
+| keyutils | 1.6.1-2ubuntu3 | LGPL-2.1-or-later |
+| krb5 | 1.19.2-2ubuntu0.13 | MIT |
+| libavif | 0.9.3-3 | BSD-2-Clause |
+| libbsd | 0.11.5-1 | BSD-3-Clause |
+| libcap2 | 1:2.44-1ubuntu0.22.04.3 | BSD-3-Clause |
+| libedit | 3.1-20210910-1build1 | BSD-3-Clause |
+| libffi | 3.4.2-4 | MIT |
+| libgav1 | 0.17.0-1build1 | Apache-2.0 |
+| libgcrypt20 | 1.9.4-3ubuntu3.3 | LGPL-2.1-or-later |
+| libgd2 | 2.3.3-13+ubuntu22.04.1+deb.sury.org+1 | GD |
+| libgpg-error | 1.43-3 | LGPL-2.1-or-later |
+| libidn2 | 2.3.2-2build1 | LGPL-3.0-or-later |
+| libjpeg-turbo | 2.1.2-0ubuntu1 | IJG AND BSD-3-Clause AND Zlib |
+| libmd | 1.0.4-1build1 | BSD-3-Clause |
+| libonig | 6.9.7.1-2build1 | BSD-2-Clause |
+| libpng1.6 | 1.6.37-3ubuntu0.7 | libpng-2.0 |
+| libpsl | 0.21.0-1.2build2 | MIT |
+| libsodium | 1.0.18-1ubuntu0.22.04.1 | ISC |
+| libssh | 0.9.6-2ubuntu0.22.04.9 | LGPL-2.1-or-later |
+| libtasn1-6 | 4.18.0-4ubuntu0.2 | LGPL-2.1-or-later |
+| libunistring | 1.0-1 | LGPL-3.0-or-later |
+| libwebp | 1.2.2-2ubuntu0.22.04.2 | BSD-3-Clause |
+| libx11 | 2:1.7.5-1ubuntu0.4 | MIT |
+| libxau | 1:1.0.9-1build5 | MIT |
+| libxcb | 1.14-3ubuntu3 | MIT |
+| libxdmcp | 1:1.1.3-0ubuntu5 | MIT |
+| libxml2 | 2.9.14+dfsg-0.1+ubuntu22.04.1+deb.sury.org+1 | MIT |
+| libxpm | 1:3.5.12-1ubuntu0.22.04.4 | MIT |
+| libxslt | 1.1.34-4ubuntu0.22.04.5 | MIT |
+| libyuv | 0.0~git20220104.b91df1a-2 | BSD-3-Clause |
+| libzip | 1.7.3-1ubuntu2 | BSD-3-Clause |
+| libzstd | 1.4.8+dfsg-3build1 | BSD-3-Clause |
+| lz4 | 1.9.3-2build2 | BSD-2-Clause |
+| ncurses | 6.3-2ubuntu0.4 | X11-distribute-modifications-variant |
+| nettle | 3.7.3-1build2 | LGPL-3.0-or-later |
+| nghttp2 | 1.43.0-1ubuntu0.5 | MIT |
+| openldap | 2.5.20+dfsg-0ubuntu0.22.04.1 | OLDAP-2.8 |
+| openssl | 3.0.2-0ubuntu1.31 | Apache-2.0 |
+| p11-kit | 0.24.0-6ubuntu0.1 | BSD-3-Clause |
+| pcre2 | 10.42-3+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-igbinary | 3.2.16-6+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-msgpack | 1:3.0.0-2+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-redis | 6.3.0-2+ubuntu22.04.1+deb.sury.org+1 | PHP-3.01 |
+| php7.4 | 1:7.4.33-37+ubuntu22.04.1+deb.sury.org+1 | PHP-3.01 AND Zend-2.0 |
+| postgresql-14 | 14.25-0ubuntu0.22.04.2 | PostgreSQL |
+| rtmpdump | 2.4+20151223.gitfa8646d.1-2build4 | LGPL-2.1-or-later |
+| sqlite3 | 3.37.2-2ubuntu0.10 | blessing |
+| systemd | 249.11-0ubuntu3.23 | LGPL-2.1-or-later |
+| util-linux | 2.37.2-4ubuntu3.6 | BSD-3-Clause |
+| xdebug-3-1 | 1:3.1.6-1+ubuntu22.04.1+deb.sury.org+1 | Xdebug-1.03 |
+| xz-utils | 5.2.5-2ubuntu1.2 | 0BSD |
+| zlib | 1:1.2.11.dfsg-2ubuntu9.2 | Zlib |
+
+## php 7.3.33-1, linux-x64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.3.33-1/sources-php-7.3.33-1-linux-x64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| abseil | 0~20210324.2-2ubuntu0.3 | Apache-2.0 |
+| acl | 2.3.1-1 | LGPL-2.1-or-later |
+| aom | 3.3.0-1ubuntu0.1 | BSD-2-Clause |
+| apparmor | 3.0.4-2ubuntu2.5 | LGPL-2.1-or-later |
+| argon2 | 0~20171227-0.3 | Apache-2.0 |
+| brotli | 1.0.9-2ubuntu0.1 | MIT |
+| bzip2 | 1.0.8-5ubuntu0.1 | bzip2-1.0.6 |
+| curl | 7.81.0-1ubuntu1.32 | curl |
+| cyrus-sasl2 | 2.1.27+dfsg2-3ubuntu1.4 | BSD-3-Clause-Attribution |
+| dav1d | 0.9.2-1ubuntu0.1 | BSD-2-Clause |
+| e2fsprogs | 1.46.5-2ubuntu1.2 | MIT |
+| expat | 2.4.7-1ubuntu0.13 | MIT |
+| fontconfig | 2.13.1-4.2ubuntu5 | MIT |
+| freetype | 2.11.1+dfsg-1ubuntu0.4 | FTL |
+| gcc-12 | 12.3.0-1ubuntu1~22.04.5 | GPL-3.0-or-later WITH GCC-exception-3.1 |
+| gmp | 2:6.2.1+dfsg-3ubuntu1 | LGPL-3.0-or-later |
+| gnutls28 | 3.7.3-4ubuntu1.9 | LGPL-2.1-or-later |
+| icu | 70.1-2ubuntu1.2 | ICU |
+| keyutils | 1.6.1-2ubuntu3 | LGPL-2.1-or-later |
+| krb5 | 1.19.2-2ubuntu0.13 | MIT |
+| libavif | 0.9.3-3 | BSD-2-Clause |
+| libbsd | 0.11.5-1 | BSD-3-Clause |
+| libcap2 | 1:2.44-1ubuntu0.22.04.3 | BSD-3-Clause |
+| libedit | 3.1-20210910-1build1 | BSD-3-Clause |
+| libffi | 3.4.2-4 | MIT |
+| libgav1 | 0.17.0-1build1 | Apache-2.0 |
+| libgcrypt20 | 1.9.4-3ubuntu3.3 | LGPL-2.1-or-later |
+| libgd2 | 2.3.3-13+ubuntu22.04.1+deb.sury.org+1 | GD |
+| libgpg-error | 1.43-3 | LGPL-2.1-or-later |
+| libidn2 | 2.3.2-2build1 | LGPL-3.0-or-later |
+| libjpeg-turbo | 2.1.2-0ubuntu1 | IJG AND BSD-3-Clause AND Zlib |
+| libmd | 1.0.4-1build1 | BSD-3-Clause |
+| libpng1.6 | 1.6.37-3ubuntu0.7 | libpng-2.0 |
+| libpsl | 0.21.0-1.2build2 | MIT |
+| libsodium | 1.0.18-1ubuntu0.22.04.1 | ISC |
+| libssh | 0.9.6-2ubuntu0.22.04.9 | LGPL-2.1-or-later |
+| libtasn1-6 | 4.18.0-4ubuntu0.2 | LGPL-2.1-or-later |
+| libunistring | 1.0-1 | LGPL-3.0-or-later |
+| libwebp | 1.2.2-2ubuntu0.22.04.2 | BSD-3-Clause |
+| libx11 | 2:1.7.5-1ubuntu0.4 | MIT |
+| libxau | 1:1.0.9-1build5 | MIT |
+| libxcb | 1.14-3ubuntu3 | MIT |
+| libxdmcp | 1:1.1.3-0ubuntu5 | MIT |
+| libxml2 | 2.9.14+dfsg-0.1+ubuntu22.04.1+deb.sury.org+1 | MIT |
+| libxpm | 1:3.5.12-1ubuntu0.22.04.4 | MIT |
+| libxslt | 1.1.34-4ubuntu0.22.04.5 | MIT |
+| libyuv | 0.0~git20220104.b91df1a-2 | BSD-3-Clause |
+| libzip | 1.7.3-1ubuntu2 | BSD-3-Clause |
+| libzstd | 1.4.8+dfsg-3build1 | BSD-3-Clause |
+| lz4 | 1.9.3-2build2 | BSD-2-Clause |
+| ncurses | 6.3-2ubuntu0.4 | X11-distribute-modifications-variant |
+| nettle | 3.7.3-1build2 | LGPL-3.0-or-later |
+| nghttp2 | 1.43.0-1ubuntu0.5 | MIT |
+| openldap | 2.5.20+dfsg-0ubuntu0.22.04.1 | OLDAP-2.8 |
+| openssl | 3.0.2-0ubuntu1.31 | Apache-2.0 |
+| p11-kit | 0.24.0-6ubuntu0.1 | BSD-3-Clause |
+| pcre2 | 10.42-3+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-igbinary | 3.2.16-6+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-msgpack | 1:3.0.0-2+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-redis-6 | 1:6.0.2-3+ubuntu22.04.1+deb.sury.org+1 | PHP-3.01 |
+| php7.3 | 7.3.33-41+ubuntu22.04.1+deb.sury.org+1 | PHP-3.01 AND Zend-2.0 |
+| postgresql-14 | 14.25-0ubuntu0.22.04.2 | PostgreSQL |
+| rtmpdump | 2.4+20151223.gitfa8646d.1-2build4 | LGPL-2.1-or-later |
+| sqlite3 | 3.37.2-2ubuntu0.10 | blessing |
+| systemd | 249.11-0ubuntu3.23 | LGPL-2.1-or-later |
+| util-linux | 2.37.2-4ubuntu3.6 | BSD-3-Clause |
+| xdebug-3-1 | 1:3.1.6-1+ubuntu22.04.1+deb.sury.org+1 | Xdebug-1.03 |
+| xz-utils | 5.2.5-2ubuntu1.2 | 0BSD |
+| zlib | 1:1.2.11.dfsg-2ubuntu9.2 | Zlib |
+
+## php 7.2.34-1, linux-x64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.2.34-1/sources-php-7.2.34-1-linux-x64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| abseil | 0~20210324.2-2ubuntu0.3 | Apache-2.0 |
+| acl | 2.3.1-1 | LGPL-2.1-or-later |
+| aom | 3.3.0-1ubuntu0.1 | BSD-2-Clause |
+| apparmor | 3.0.4-2ubuntu2.5 | LGPL-2.1-or-later |
+| argon2 | 0~20171227-0.3 | Apache-2.0 |
+| brotli | 1.0.9-2ubuntu0.1 | MIT |
+| bzip2 | 1.0.8-5ubuntu0.1 | bzip2-1.0.6 |
+| curl | 7.81.0-1ubuntu1.32 | curl |
+| cyrus-sasl2 | 2.1.27+dfsg2-3ubuntu1.4 | BSD-3-Clause-Attribution |
+| dav1d | 0.9.2-1ubuntu0.1 | BSD-2-Clause |
+| e2fsprogs | 1.46.5-2ubuntu1.2 | MIT |
+| expat | 2.4.7-1ubuntu0.13 | MIT |
+| fontconfig | 2.13.1-4.2ubuntu5 | MIT |
+| freetype | 2.11.1+dfsg-1ubuntu0.4 | FTL |
+| gcc-12 | 12.3.0-1ubuntu1~22.04.5 | GPL-3.0-or-later WITH GCC-exception-3.1 |
+| gmp | 2:6.2.1+dfsg-3ubuntu1 | LGPL-3.0-or-later |
+| gnutls28 | 3.7.3-4ubuntu1.9 | LGPL-2.1-or-later |
+| icu | 70.1-2ubuntu1.2 | ICU |
+| keyutils | 1.6.1-2ubuntu3 | LGPL-2.1-or-later |
+| krb5 | 1.19.2-2ubuntu0.13 | MIT |
+| libavif | 0.9.3-3 | BSD-2-Clause |
+| libbsd | 0.11.5-1 | BSD-3-Clause |
+| libcap2 | 1:2.44-1ubuntu0.22.04.3 | BSD-3-Clause |
+| libedit | 3.1-20210910-1build1 | BSD-3-Clause |
+| libffi | 3.4.2-4 | MIT |
+| libgav1 | 0.17.0-1build1 | Apache-2.0 |
+| libgcrypt20 | 1.9.4-3ubuntu3.3 | LGPL-2.1-or-later |
+| libgd2 | 2.3.3-13+ubuntu22.04.1+deb.sury.org+1 | GD |
+| libgpg-error | 1.43-3 | LGPL-2.1-or-later |
+| libidn2 | 2.3.2-2build1 | LGPL-3.0-or-later |
+| libjpeg-turbo | 2.1.2-0ubuntu1 | IJG AND BSD-3-Clause AND Zlib |
+| libmd | 1.0.4-1build1 | BSD-3-Clause |
+| libpng1.6 | 1.6.37-3ubuntu0.7 | libpng-2.0 |
+| libpsl | 0.21.0-1.2build2 | MIT |
+| libsodium | 1.0.18-1ubuntu0.22.04.1 | ISC |
+| libssh | 0.9.6-2ubuntu0.22.04.9 | LGPL-2.1-or-later |
+| libtasn1-6 | 4.18.0-4ubuntu0.2 | LGPL-2.1-or-later |
+| libunistring | 1.0-1 | LGPL-3.0-or-later |
+| libwebp | 1.2.2-2ubuntu0.22.04.2 | BSD-3-Clause |
+| libx11 | 2:1.7.5-1ubuntu0.4 | MIT |
+| libxau | 1:1.0.9-1build5 | MIT |
+| libxcb | 1.14-3ubuntu3 | MIT |
+| libxdmcp | 1:1.1.3-0ubuntu5 | MIT |
+| libxml2 | 2.9.14+dfsg-0.1+ubuntu22.04.1+deb.sury.org+1 | MIT |
+| libxpm | 1:3.5.12-1ubuntu0.22.04.4 | MIT |
+| libxslt | 1.1.34-4ubuntu0.22.04.5 | MIT |
+| libyuv | 0.0~git20220104.b91df1a-2 | BSD-3-Clause |
+| libzip | 1.7.3-1ubuntu2 | BSD-3-Clause |
+| libzstd | 1.4.8+dfsg-3build1 | BSD-3-Clause |
+| lz4 | 1.9.3-2build2 | BSD-2-Clause |
+| ncurses | 6.3-2ubuntu0.4 | X11-distribute-modifications-variant |
+| nettle | 3.7.3-1build2 | LGPL-3.0-or-later |
+| nghttp2 | 1.43.0-1ubuntu0.5 | MIT |
+| openldap | 2.5.20+dfsg-0ubuntu0.22.04.1 | OLDAP-2.8 |
+| openssl | 3.0.2-0ubuntu1.31 | Apache-2.0 |
+| p11-kit | 0.24.0-6ubuntu0.1 | BSD-3-Clause |
+| pcre3 | 2:8.45-1+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-igbinary | 3.2.16-6+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-msgpack | 1:3.0.0-2+ubuntu22.04.1+deb.sury.org+1 | BSD-3-Clause |
+| php-redis-6 | 1:6.0.2-3+ubuntu22.04.1+deb.sury.org+1 | PHP-3.01 |
+| php7.2 | 7.2.34-70+ubuntu22.04.1+deb.sury.org+1 | PHP-3.01 AND Zend-2.0 |
+| postgresql-14 | 14.25-0ubuntu0.22.04.2 | PostgreSQL |
+| rtmpdump | 2.4+20151223.gitfa8646d.1-2build4 | LGPL-2.1-or-later |
+| sqlite3 | 3.37.2-2ubuntu0.10 | blessing |
+| systemd | 249.11-0ubuntu3.23 | LGPL-2.1-or-later |
+| util-linux | 2.37.2-4ubuntu3.6 | BSD-3-Clause |
+| xdebug-3-1 | 1:3.1.6-1+ubuntu22.04.1+deb.sury.org+1 | Xdebug-1.03 |
+| xz-utils | 5.2.5-2ubuntu1.2 | 0BSD |
+| zlib | 1:1.2.11.dfsg-2ubuntu9.2 | Zlib |
+
+## apache 2.4.72-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| apache | 2.4.72 | Apache-2.0 |
+
+## caddy 2.11.9-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| caddy | 2.11.9 | Apache-2.0 |
+
+## nginx 1.31.11-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| nginx | 1.31.11 | BSD-2-Clause |
+
+## php 8.5.14-1, windows-x64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.5.14-1/sources-php-8.5.14-1-windows-x64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| ca-certificates | Thu Dec  3 04:12:02 2026 GMT | MPL-2.0 |
+| igbinary | 3.2.16 | BSD-3-Clause |
+| php | 8.5.14 | PHP-3.01 AND Zend-2.0 |
+| redis | 6.3.0 | PHP-3.01 |
+| xdebug | 3.5.3 | Xdebug-1.03 |
+
+## php 8.4.29-1, windows-x64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.4.29-1/sources-php-8.4.29-1-windows-x64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| ca-certificates | Thu Dec  3 04:12:02 2026 GMT | MPL-2.0 |
+| igbinary | 3.2.16 | BSD-3-Clause |
+| php | 8.4.29 | PHP-3.01 AND Zend-2.0 |
+| redis | 6.3.0 | PHP-3.01 |
+| xdebug | 3.5.3 | Xdebug-1.03 |
+
+## php 8.3.38-1, windows-x64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.3.38-1/sources-php-8.3.38-1-windows-x64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| ca-certificates | Thu Dec  3 04:12:02 2026 GMT | MPL-2.0 |
+| igbinary | 3.2.16 | BSD-3-Clause |
+| php | 8.3.38 | PHP-3.01 AND Zend-2.0 |
+| redis | 6.3.0 | PHP-3.01 |
+| xdebug | 3.5.3 | Xdebug-1.03 |
+
+## php 8.2.37-1, windows-x64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.2.37-1/sources-php-8.2.37-1-windows-x64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| ca-certificates | Thu Dec  3 04:12:02 2026 GMT | MPL-2.0 |
+| igbinary | 3.2.16 | BSD-3-Clause |
+| php | 8.2.37 | PHP-3.01 AND Zend-2.0 |
+| redis | 6.3.0 | PHP-3.01 |
+| xdebug | 3.5.3 | Xdebug-1.03 |
+
+## php 8.1.34-1, windows-x64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.1.34-1/sources-php-8.1.34-1-windows-x64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| ca-certificates | Thu Dec  3 04:12:02 2026 GMT | MPL-2.0 |
+| igbinary | 3.2.16 | BSD-3-Clause |
+| php | 8.1.34 | PHP-3.01 AND Zend-2.0 |
+| redis | 6.3.0 | PHP-3.01 |
+| xdebug | 3.5.3 | Xdebug-1.03 |
+
+## php 8.0.30-1, windows-x64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.0.30-1/sources-php-8.0.30-1-windows-x64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| ca-certificates | Thu Dec  3 04:12:02 2026 GMT | MPL-2.0 |
+| igbinary | 3.2.16 | BSD-3-Clause |
+| php | 8.0.30 | PHP-3.01 AND Zend-2.0 |
+| redis | 6.3.0 | PHP-3.01 |
+| xdebug | 3.5.3 | Xdebug-1.03 |
+
+## php 7.4.33-1, windows-x64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.4.33-1/sources-php-7.4.33-1-windows-x64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| ca-certificates | Thu Dec  3 04:12:02 2026 GMT | MPL-2.0 |
+| igbinary | 3.2.16 | BSD-3-Clause |
+| php | 7.4.33 | PHP-3.01 AND Zend-2.0 |
+| redis | 6.3.0 | PHP-3.01 |
+| xdebug | 3.1.6 | Xdebug-1.03 |
+
+## php 7.3.33-1, windows-x64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.3.33-1/sources-php-7.3.33-1-windows-x64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| ca-certificates | Thu Dec  3 04:12:02 2026 GMT | MPL-2.0 |
+| igbinary | 3.2.16 | BSD-3-Clause |
+| php | 7.3.33 | PHP-3.01 AND Zend-2.0 |
+| redis | 5.3.5 | PHP-3.01 |
+| xdebug | 3.1.6 | Xdebug-1.03 |
+
+## php 7.2.34-1, windows-x64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.2.34-1/sources-php-7.2.34-1-windows-x64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| ca-certificates | Thu Dec  3 04:12:02 2026 GMT | MPL-2.0 |
+| igbinary | 3.2.16 | BSD-3-Clause |
+| php | 7.2.34 | PHP-3.01 AND Zend-2.0 |
+| redis | 5.3.2 | PHP-3.01 |
+| xdebug | 3.1.6 | Xdebug-1.03 |
+
+## php 7.1.33-1, windows-x64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.1.33-1/sources-php-7.1.33-1-windows-x64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| ca-certificates | Thu Dec  3 04:12:02 2026 GMT | MPL-2.0 |
+| igbinary | 3.0.1 | BSD-3-Clause |
+| php | 7.1.33 | PHP-3.01 AND Zend-2.0 |
+| redis | 5.1.1 | PHP-3.01 |
+| xdebug | 2.9.8 | Xdebug-1.03 |
+
+## php 7.0.33-1, windows-x64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.0.33-1/sources-php-7.0.33-1-windows-x64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| ca-certificates | Thu Dec  3 04:12:02 2026 GMT | MPL-2.0 |
+| igbinary | 2.0.8 | BSD-3-Clause |
+| php | 7.0.33 | PHP-3.01 AND Zend-2.0 |
+| redis | 4.2.0 | PHP-3.01 |
+| xdebug | 2.6.1 | Xdebug-1.03 |

@@ -1,0 +1,1395 @@
+{
+  "version": "2.4.52",
+  "main": [
+    "apache2-bin"
+  ],
+  "inputs": [
+    {
+      "name": "apache2-bin",
+      "version": "2.4.52-1ubuntu4.29",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/apache2/apache2-bin_2.4.52-1ubuntu4.29_amd64.deb",
+      "sha256": "5553d6b2150b1d0f2374382a0cbb6d717bd2d8cd9365357b7363011674094b6c",
+      "source": "apache2",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/apache2/apache2_2.4.52.orig.tar.gz",
+          "sha256": "296c74a8adde1a8acd6617b21fc3d19719ff4fa39319b2bdbd898aca4d5df97f"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/apache2/apache2_2.4.52-1ubuntu4.29.debian.tar.xz",
+          "sha256": "c7feaed2927ec0bfacecfc764f9209f0b9cdab0f55ea22f3c3b0febb58d09d72"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/apache2/apache2_2.4.52-1ubuntu4.29.dsc",
+          "sha256": "bc01ad71edb398bafb5a671207d537f23ff2b5033396dd22e2381c96ffeada9b"
+        }
+      ]
+    },
+    {
+      "name": "debconf",
+      "version": "1.5.79ubuntu1",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/d/debconf/debconf_1.5.79ubuntu1_all.deb",
+      "sha256": "395a65b3a9539304391456d4d0e5531f4249f297b6e67eb0fcaf2ff77ddc3dc3",
+      "source": "debconf",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/d/debconf/debconf_1.5.79ubuntu1.dsc",
+          "sha256": "f3169cac059d067abbedaa392996ceb0934a7cdb1d064fecf63b91fb4c1dc889"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/d/debconf/debconf_1.5.79ubuntu1.tar.xz",
+          "sha256": "0a5056373de9060d42c0b44cf1dd8c4abde3d5a8630bd5b77b72f6f623dba6ba"
+        }
+      ]
+    },
+    {
+      "name": "dpkg",
+      "version": "1.21.1ubuntu2.7",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/d/dpkg/dpkg_1.21.1ubuntu2.7_amd64.deb",
+      "sha256": "fee6bf73092dd6b9803035e14d82f3b23886702714ae01581dc6b3897244c702",
+      "source": "dpkg",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/d/dpkg/dpkg_1.21.1ubuntu2.7.tar.xz",
+          "sha256": "c4ca8d2643534d7dddf2bd30d0a2b87dc5be625b42b132bc1ccd209476ccf0b4"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/d/dpkg/dpkg_1.21.1ubuntu2.7.dsc",
+          "sha256": "656a94f342cdbac3b499117ac2f14fac1844c77857cfadefba83a826557c3d4a"
+        }
+      ]
+    },
+    {
+      "name": "gcc-12-base",
+      "version": "12.3.0-1ubuntu1~22.04.5",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12-base_12.3.0-1ubuntu1~22.04.5_amd64.deb",
+      "sha256": "9635868a03bc5bf8bd575f0b4563ea2e1203a2e325c30cfe8abe6eef1c9dcd7a",
+      "source": "gcc-12",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0.orig.tar.gz",
+          "sha256": "62b0fc89b6d41f9df2470d0fb4995f6ff5885f910518a2c6a44a6888ea5a9ea1"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0-1ubuntu1~22.04.5.debian.tar.xz",
+          "sha256": "e5546d52d169d77e5238ad0ca52b89c21a37dec7d82f937995ebe6e48c8b9331"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0-1ubuntu1~22.04.5.dsc",
+          "sha256": "b8bc4f46ece0c6b97a74e2cec54f11c4afdcd79c15cc13e60d7755467b8251b3"
+        }
+      ]
+    },
+    {
+      "name": "libacl1",
+      "version": "2.3.1-1",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/acl/libacl1_2.3.1-1_amd64.deb",
+      "sha256": "4db2c64ec74f673ed022e92cce7b83d0cbe0b779e02ca60a56ba59ae07754e05",
+      "source": "acl",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/acl/acl_2.3.1-1.dsc",
+          "sha256": "6299780e84c240e79aae9886deaacc1bd8439a2a58f6a23749156f8a4d62572e"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/acl/acl_2.3.1.orig.tar.xz",
+          "sha256": "c0234042e17f11306c23c038b08e5e070edb7be44bef6697fb8734dcff1c66b1"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/acl/acl_2.3.1.orig.tar.xz.asc",
+          "sha256": "54fb8fcd6ae6901f2257e18d503e5e18ad956babf8d80d2ea29f280fc7264662"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/acl/acl_2.3.1-1.debian.tar.xz",
+          "sha256": "900e8993f3a8b95e2c83fc7f530cc15b5cd165b6f517a639239f51cd60d06f2a"
+        }
+      ]
+    },
+    {
+      "name": "libapr1",
+      "version": "1.7.0-8ubuntu0.22.04.2",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/apr/libapr1_1.7.0-8ubuntu0.22.04.2_amd64.deb",
+      "sha256": "09bd56f5f44013754ebed4ba87b9835f7df80762389bd4996c03506507de26f1",
+      "source": "apr",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/apr/apr_1.7.0.orig.tar.bz2",
+          "sha256": "e2e148f0b2e99b8e5c6caa09f6d4fb4dd3e83f744aa72a952f94f5a14436f7ea"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/apr/apr_1.7.0.orig.tar.bz2.asc",
+          "sha256": "5a6c4e721ed82116d7877254ae11c076014040af2ff816ea15ec81e77a4a7d43"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/apr/apr_1.7.0-8ubuntu0.22.04.2.debian.tar.xz",
+          "sha256": "33e4da6177e59b8c9baa6fd5d875aef1e1ed8f986fb6baf8d9d2f7432002f2c8"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/apr/apr_1.7.0-8ubuntu0.22.04.2.dsc",
+          "sha256": "b4be628fd02ddd3aeab6e33241862897cce3111daed43a72a180a18e71adb73f"
+        }
+      ]
+    },
+    {
+      "name": "libaprutil1",
+      "version": "1.6.1-5ubuntu4.22.04.3",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/apr-util/libaprutil1_1.6.1-5ubuntu4.22.04.3_amd64.deb",
+      "sha256": "318112e72ffdddcc7ec7af79ebdbda5c5f2d5cc3b5d4b29c29b4090db30fb9fb",
+      "source": "apr-util",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/apr-util/apr-util_1.6.1.orig.tar.bz2",
+          "sha256": "d3e12f7b6ad12687572a3a39475545a072608f4ba03a6ce8a3778f607dd0035b"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/apr-util/apr-util_1.6.1-5ubuntu4.22.04.3.debian.tar.xz",
+          "sha256": "6d3b3462dff0965a2ffa3e2866d1e3a75e794a2ee4a4f3c887644196b60a0737"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/apr-util/apr-util_1.6.1-5ubuntu4.22.04.3.dsc",
+          "sha256": "322094e3252286e960dc779c761c3de52a2d7868bf2dbf7c2e3c79edbf812867"
+        }
+      ]
+    },
+    {
+      "name": "libaprutil1-dbd-sqlite3",
+      "version": "1.6.1-5ubuntu4.22.04.3",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/apr-util/libaprutil1-dbd-sqlite3_1.6.1-5ubuntu4.22.04.3_amd64.deb",
+      "sha256": "9c1ef0530eead7ac9c9b294332e4bc34a9e638533072e624d5e4c7579f1f184d",
+      "source": "apr-util",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/apr-util/apr-util_1.6.1.orig.tar.bz2",
+          "sha256": "d3e12f7b6ad12687572a3a39475545a072608f4ba03a6ce8a3778f607dd0035b"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/apr-util/apr-util_1.6.1-5ubuntu4.22.04.3.debian.tar.xz",
+          "sha256": "6d3b3462dff0965a2ffa3e2866d1e3a75e794a2ee4a4f3c887644196b60a0737"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/apr-util/apr-util_1.6.1-5ubuntu4.22.04.3.dsc",
+          "sha256": "322094e3252286e960dc779c761c3de52a2d7868bf2dbf7c2e3c79edbf812867"
+        }
+      ]
+    },
+    {
+      "name": "libaprutil1-ldap",
+      "version": "1.6.1-5ubuntu4.22.04.3",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/apr-util/libaprutil1-ldap_1.6.1-5ubuntu4.22.04.3_amd64.deb",
+      "sha256": "56e23416e90f1e0f563047405afe6be08f6ceca667532e0ed17aacdc935c31d7",
+      "source": "apr-util",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/apr-util/apr-util_1.6.1.orig.tar.bz2",
+          "sha256": "d3e12f7b6ad12687572a3a39475545a072608f4ba03a6ce8a3778f607dd0035b"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/apr-util/apr-util_1.6.1-5ubuntu4.22.04.3.debian.tar.xz",
+          "sha256": "6d3b3462dff0965a2ffa3e2866d1e3a75e794a2ee4a4f3c887644196b60a0737"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/apr-util/apr-util_1.6.1-5ubuntu4.22.04.3.dsc",
+          "sha256": "322094e3252286e960dc779c761c3de52a2d7868bf2dbf7c2e3c79edbf812867"
+        }
+      ]
+    },
+    {
+      "name": "libbrotli1",
+      "version": "1.0.9-2ubuntu0.1",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/b/brotli/libbrotli1_1.0.9-2ubuntu0.1_amd64.deb",
+      "sha256": "908295e77a65219a62114c3c79690a3c99712274d1317c3ba47ffa2f8ea52ca5",
+      "source": "brotli",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/b/brotli/brotli_1.0.9.orig.tar.gz",
+          "sha256": "f9e8d81d0405ba66d181529af42a3354f838c939095ff99930da6aa9cdf6fe46"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/b/brotli/brotli_1.0.9-2ubuntu0.1.debian.tar.xz",
+          "sha256": "d40552e0699ccdde6d70e41c204d53d5152e0987dc4f9c41b5f5c03a0543bcba"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/b/brotli/brotli_1.0.9-2ubuntu0.1.dsc",
+          "sha256": "2c57d187ac44d7b42862138fb3dac4426236edea2fcd17ab96407d4209acdeae"
+        }
+      ]
+    },
+    {
+      "name": "libbz2-1.0",
+      "version": "1.0.8-5ubuntu0.1",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/b/bzip2/libbz2-1.0_1.0.8-5ubuntu0.1_amd64.deb",
+      "sha256": "2fd35bb1ac601fa1bf35da2fa08dba3541766ca791927342b5efcb18ef17aecb",
+      "source": "bzip2",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/b/bzip2/bzip2_1.0.8.orig.tar.gz",
+          "sha256": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/b/bzip2/bzip2_1.0.8-5ubuntu0.1.debian.tar.bz2",
+          "sha256": "bf144c1281e08e7e6690d3cfa60c5167be49a993fa9d17c8ce4a9da3ce68607e"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/b/bzip2/bzip2_1.0.8-5ubuntu0.1.dsc",
+          "sha256": "1ad3043d238291a40eee40785a7575012986daa2ec957fceaac66ad3be8e3691"
+        }
+      ]
+    },
+    {
+      "name": "libc6",
+      "version": "2.35-0ubuntu3.19",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/libc6_2.35-0ubuntu3.19_amd64.deb",
+      "sha256": "9ee418dd0a499842f5b59f9698c49ed7a94e2e10b0ca6110563a6ab7a0f9e44a",
+      "source": "glibc",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35.orig.tar.xz",
+          "sha256": "5123732f6b67ccd319305efd399971d58592122bcc2a6518a1bd2510dd0cf52e"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35.orig.tar.xz.asc",
+          "sha256": "853aaaf17d7366817e814057a467625ee7c0b26240e8b878db0f33c389c7bcb6"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35-0ubuntu3.19.debian.tar.xz",
+          "sha256": "2bfce7e90af197568ee0e176ab08bb0df5696a2b7c5927cae655ea3da4682d3e"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35-0ubuntu3.19.dsc",
+          "sha256": "6d92cce9e459cc392e37506c1d686a757150daf80ee60e2471b32ffe9ab79b4e"
+        }
+      ]
+    },
+    {
+      "name": "libcom-err2",
+      "version": "1.46.5-2ubuntu1.2",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/e/e2fsprogs/libcom-err2_1.46.5-2ubuntu1.2_amd64.deb",
+      "sha256": "552bc8169451cfdcf174a8da845b13ced0a55777149af5cf47491193161ed791",
+      "source": "e2fsprogs",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/e/e2fsprogs/e2fsprogs_1.46.5.orig.tar.gz",
+          "sha256": "b7430d1e6b7b5817ce8e36d7c8c7c3249b3051d0808a96ffd6e5c398e4e2fbb9"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/e/e2fsprogs/e2fsprogs_1.46.5.orig.tar.gz.asc",
+          "sha256": "b1e248ed73d4d67ac0cf7760e780e0a5cd2db85bbb9a5dcc235538b596128916"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/e/e2fsprogs/e2fsprogs_1.46.5-2ubuntu1.2.debian.tar.xz",
+          "sha256": "b04fad2b12787628497127e6fab76de11c54229e08a406eba126df13f5224fdf"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/e/e2fsprogs/e2fsprogs_1.46.5-2ubuntu1.2.dsc",
+          "sha256": "6f41e832d3e69bff96374f20e886a286f6dd8cfff68c1f0fc902281ed365560a"
+        }
+      ]
+    },
+    {
+      "name": "libcrypt1",
+      "version": "1:4.4.27-1",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxcrypt/libcrypt1_4.4.27-1_amd64.deb",
+      "sha256": "3fa566e9f861a08736cbc5a97562d9d6e4f0c00450fbeafcb6d7583423b04a98",
+      "source": "libxcrypt",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxcrypt/libxcrypt_4.4.27-1.dsc",
+          "sha256": "1ffc1194e44330552a28d42a84c6b638b4939f0172d2bc84f58055406546edf9"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxcrypt/libxcrypt_4.4.27.orig.tar.xz",
+          "sha256": "cc0762a751224a5cb45329fb731f25016a8d8292749d8b4010f4b68144db6961"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxcrypt/libxcrypt_4.4.27-1.debian.tar.xz",
+          "sha256": "92565f123e1e3bd5ebc53bc6b50dda46dc30e952fd02bb5b081bf9c113b733e8"
+        }
+      ]
+    },
+    {
+      "name": "libcurl4",
+      "version": "7.81.0-1ubuntu1.32",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/c/curl/libcurl4_7.81.0-1ubuntu1.32_amd64.deb",
+      "sha256": "66dce58e45ff95a9c2103a5f69a972a8c40313b0b3f84ef395e476872144f137",
+      "source": "curl",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_7.81.0.orig.tar.gz",
+          "sha256": "ac8e1087711084548d788ef18b9b732c8de887457b81f616fc681d1044b32f98"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_7.81.0.orig.tar.gz.asc",
+          "sha256": "e0f0053bef0afd5c8bed7973f94f92a731c91b9152d64ce9c55fd3bb633aa735"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_7.81.0-1ubuntu1.32.debian.tar.xz",
+          "sha256": "b24139066b67a5a6d8fe29a52b8d8cf198821d997689fc406ec7ff802a9bea48"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_7.81.0-1ubuntu1.32.dsc",
+          "sha256": "5b7609fcbfd39a6dd1f39bc2852b2fe43d261c386e051c4e91e2e52dd26d43ab"
+        }
+      ]
+    },
+    {
+      "name": "libdb5.3",
+      "version": "5.3.28+dfsg1-0.8ubuntu3",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/d/db5.3/libdb5.3_5.3.28+dfsg1-0.8ubuntu3_amd64.deb",
+      "sha256": "ce60e446c9cb0e94bb4b4d0fe4f969e772edec250deb186bacf955e4d196548b",
+      "source": "db5.3",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/d/db5.3/db5.3_5.3.28+dfsg1-0.8ubuntu3.dsc",
+          "sha256": "b183b38fb1e90510dd962c30f8c652a1e55b03a4c1d99dbac9f0a128abe52d0e"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/d/db5.3/db5.3_5.3.28+dfsg1.orig.tar.xz",
+          "sha256": "b19bf3dd8ce74b95a7b215be9a7c8489e8e8f18da60d64d6340a06e75f497749"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/d/db5.3/db5.3_5.3.28+dfsg1-0.8ubuntu3.debian.tar.xz",
+          "sha256": "b141784b0395dcd4b9c2e3bf4eb1e7948d938a6f8643fac5285ca43e643bf63b"
+        }
+      ]
+    },
+    {
+      "name": "libexpat1",
+      "version": "2.4.7-1ubuntu0.13",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/e/expat/libexpat1_2.4.7-1ubuntu0.13_amd64.deb",
+      "sha256": "d1ff8a6d63509e4e9a07dd6f6942cc27ae11e1eff78bb157fdf3c4ed883d6848",
+      "source": "expat",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.4.7.orig.tar.gz",
+          "sha256": "ddc1111651cdd4095b67c9d9ed46babfb8fb64843d89ff785399f5739b84867b"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.4.7-1ubuntu0.13.debian.tar.xz",
+          "sha256": "c58afe26e11c06fbc8a1a5fd0447136db9625fd89917244d05035d14d075223c"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.4.7-1ubuntu0.13.dsc",
+          "sha256": "3ee950a7a7229c17b6d89f059c06727c3d11eae1034fba890d9b291df0aae797"
+        }
+      ]
+    },
+    {
+      "name": "libffi8",
+      "version": "3.4.2-4",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/libf/libffi/libffi8_3.4.2-4_amd64.deb",
+      "sha256": "b4f88c91fa6f4c942097be6abfc365fb133c5e147640168cbb7704fd855eac10",
+      "source": "libffi",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libf/libffi/libffi_3.4.2-4.dsc",
+          "sha256": "c7c4890a434795e41a77bddbca949fb904b022a70d8446c5a005ec0f9ed4c554"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libf/libffi/libffi_3.4.2.orig.tar.gz",
+          "sha256": "540fb721619a6aba3bdeef7d940d8e9e0e6d2c193595bc243241b77ff9e93620"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libf/libffi/libffi_3.4.2-4.debian.tar.xz",
+          "sha256": "06d936d00d43e7999d0bce0aa2e0f1550109295b8093de77e6453acb9eacfd19"
+        }
+      ]
+    },
+    {
+      "name": "libgcc-s1",
+      "version": "12.3.0-1ubuntu1~22.04.5",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/libgcc-s1_12.3.0-1ubuntu1~22.04.5_amd64.deb",
+      "sha256": "16e4a9793366f7167d7ffcb48045a65e976b4107a6393900d5a9bcdee97509b6",
+      "source": "gcc-12",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0.orig.tar.gz",
+          "sha256": "62b0fc89b6d41f9df2470d0fb4995f6ff5885f910518a2c6a44a6888ea5a9ea1"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0-1ubuntu1~22.04.5.debian.tar.xz",
+          "sha256": "e5546d52d169d77e5238ad0ca52b89c21a37dec7d82f937995ebe6e48c8b9331"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0-1ubuntu1~22.04.5.dsc",
+          "sha256": "b8bc4f46ece0c6b97a74e2cec54f11c4afdcd79c15cc13e60d7755467b8251b3"
+        }
+      ]
+    },
+    {
+      "name": "libgdbm-compat4",
+      "version": "1.23-1",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gdbm/libgdbm-compat4_1.23-1_amd64.deb",
+      "sha256": "58636e2ad6bab216b70f83a114f4e37d1f733fd6eb69e220cb9a4d53c2b5868d",
+      "source": "gdbm",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gdbm/gdbm_1.23-1.dsc",
+          "sha256": "fae26cb50da1af1d7b152495dbb2bca0301e65973d0a6a6d6d771e7e58a82d72"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gdbm/gdbm_1.23.orig.tar.gz",
+          "sha256": "74b1081d21fff13ae4bd7c16e5d6e504a4c26f7cde1dca0d963a484174bbcacd"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gdbm/gdbm_1.23.orig.tar.gz.asc",
+          "sha256": "64ebb68cc68e8915d62cb20ea40323c00b56051f844589ee0a52169fff34cecb"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gdbm/gdbm_1.23-1.debian.tar.xz",
+          "sha256": "cc86b10814c2045967d29571ea7bed810fc4ec917d2918d056b8eb3e5622eb1c"
+        }
+      ]
+    },
+    {
+      "name": "libgdbm6",
+      "version": "1.23-1",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gdbm/libgdbm6_1.23-1_amd64.deb",
+      "sha256": "acf9e905a3ecbd4d919938e1cfd4bcd9d861bc794648046a9af1fbbefd0cc495",
+      "source": "gdbm",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gdbm/gdbm_1.23-1.dsc",
+          "sha256": "fae26cb50da1af1d7b152495dbb2bca0301e65973d0a6a6d6d771e7e58a82d72"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gdbm/gdbm_1.23.orig.tar.gz",
+          "sha256": "74b1081d21fff13ae4bd7c16e5d6e504a4c26f7cde1dca0d963a484174bbcacd"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gdbm/gdbm_1.23.orig.tar.gz.asc",
+          "sha256": "64ebb68cc68e8915d62cb20ea40323c00b56051f844589ee0a52169fff34cecb"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gdbm/gdbm_1.23-1.debian.tar.xz",
+          "sha256": "cc86b10814c2045967d29571ea7bed810fc4ec917d2918d056b8eb3e5622eb1c"
+        }
+      ]
+    },
+    {
+      "name": "libgmp10",
+      "version": "2:6.2.1+dfsg-3ubuntu1",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gmp/libgmp10_6.2.1+dfsg-3ubuntu1_amd64.deb",
+      "sha256": "d199a77e11701d4d620dd4f62e05740e3072dce893856ea3bbaa6ae9fa19fef1",
+      "source": "gmp",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gmp/gmp_6.2.1+dfsg-3ubuntu1.dsc",
+          "sha256": "aad30e80591b3a3bea84ef1c3d1c46657dcdd639a10f093b6a4a231461e015e6"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gmp/gmp_6.2.1+dfsg.orig.tar.xz",
+          "sha256": "c6ba08e3f079260ab90ff44ab8801eae134cd62cd78f4aa56317c0e70daa40cb"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gmp/gmp_6.2.1+dfsg-3ubuntu1.debian.tar.xz",
+          "sha256": "371f81cd30902da41fb4cd084fa2d4e5e353c1f812e79184158479cc96aedd76"
+        }
+      ]
+    },
+    {
+      "name": "libgnutls30",
+      "version": "3.7.3-4ubuntu1.9",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gnutls28/libgnutls30_3.7.3-4ubuntu1.9_amd64.deb",
+      "sha256": "65e08f0b5d1e620cc5cc9478cd1035f83ea752a6fae23141afd2d111a8f6c555",
+      "source": "gnutls28",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gnutls28/gnutls28_3.7.3.orig.tar.xz",
+          "sha256": "fc59c43bc31ab20a6977ff083029277a31935b8355ce387b634fa433f8f6c49a"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gnutls28/gnutls28_3.7.3.orig.tar.xz.asc",
+          "sha256": "a2f95ac5d7dd951bddef01ec9930616dd1a5226173b3dc7896b3bed411c91d9a"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gnutls28/gnutls28_3.7.3-4ubuntu1.9.debian.tar.xz",
+          "sha256": "dab5939b10476b56358262432f40191a5ecee941d1cda16f9ec1dd3e3ceb6314"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gnutls28/gnutls28_3.7.3-4ubuntu1.9.dsc",
+          "sha256": "dcf44b5f38fb5044aaea929fc0a89744f3e86ceee8733f6781f86fd0c35e56c8"
+        }
+      ]
+    },
+    {
+      "name": "libgssapi-krb5-2",
+      "version": "1.19.2-2ubuntu0.13",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/libgssapi-krb5-2_1.19.2-2ubuntu0.13_amd64.deb",
+      "sha256": "e6046b05a47c4a0a052b4a186d163a195b274cc7e18884868c0c10c8cac7f89a",
+      "source": "krb5",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.19.2.orig.tar.gz",
+          "sha256": "10453fee4e3a8f8ce6129059e5c050b8a65dab1c257df68b99b3112eaa0cdf6a"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.19.2-2ubuntu0.13.debian.tar.xz",
+          "sha256": "44fcc2ded399a2402e134826d8658f0346f3806aaf9c9a7ae25a17bde1232b92"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.19.2-2ubuntu0.13.dsc",
+          "sha256": "cec48b7e12fcf3f20b971a33e3caa172ab1944e66a90800632950923bbf43383"
+        }
+      ]
+    },
+    {
+      "name": "libhogweed6",
+      "version": "3.7.3-1build2",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/nettle/libhogweed6_3.7.3-1build2_amd64.deb",
+      "sha256": "2402ac51ebc760799b01f3fd4933126c5eb446e5b043832601fb589f5e50c363",
+      "source": "nettle",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/nettle/nettle_3.7.3-1build2.dsc",
+          "sha256": "46de1c6d01561bcf67922a8398f2aba038ce89be182644eec4227d7e14d998ee"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/nettle/nettle_3.7.3.orig.tar.gz",
+          "sha256": "661f5eb03f048a3b924c3a8ad2515d4068e40f67e774e8a26827658007e3bcf0"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/nettle/nettle_3.7.3-1build2.debian.tar.xz",
+          "sha256": "ee9dda53e8a7c14ec91c3655fa59d685aa21873d1f279f8deaba4581880eba69"
+        }
+      ]
+    },
+    {
+      "name": "libicu70",
+      "version": "70.1-2ubuntu1.2",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/i/icu/libicu70_70.1-2ubuntu1.2_amd64.deb",
+      "sha256": "32669b090f1451b81f79b41995889f9c8e4594debacb081e2f08d6b0d01357c0",
+      "source": "icu",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/i/icu/icu_70.1.orig.tar.gz",
+          "sha256": "8d205428c17bf13bb535300669ed28b338a157b1c01ae66d31d0d3e2d47c3fd5"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/i/icu/icu_70.1.orig.tar.gz.asc",
+          "sha256": "12c17203c3fcee4f4577f8927cbf7f7eea8ab9feddd878cc84f9c4cc0741faee"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/i/icu/icu_70.1-2ubuntu1.2.debian.tar.xz",
+          "sha256": "5f4565aea40db3fa453163d6e67f7e9818f592a45043ad0425ea383b7ab7e7d0"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/i/icu/icu_70.1-2ubuntu1.2.dsc",
+          "sha256": "650efab1fd4a3edce172e205e3309a97a7f3d7ef4864e79d30625baedab7f43a"
+        }
+      ]
+    },
+    {
+      "name": "libidn2-0",
+      "version": "2.3.2-2build1",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/libi/libidn2/libidn2-0_2.3.2-2build1_amd64.deb",
+      "sha256": "bc935e1871aa4a75d3f4ff549af32b7316aecfbea2200d85055878767b8398c8",
+      "source": "libidn2",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libi/libidn2/libidn2_2.3.2-2build1.dsc",
+          "sha256": "b163760eee669b374571286b920e90a9647b436af745192b7d7ac9c87f9c3f47"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libi/libidn2/libidn2_2.3.2.orig.tar.gz",
+          "sha256": "76940cd4e778e8093579a9d195b25fff5e936e9dc6242068528b437a76764f91"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libi/libidn2/libidn2_2.3.2.orig.tar.gz.asc",
+          "sha256": "3d533d0b18e031e90fbee0e552e1a034ef0b5bb11298019f0b99c0c85132ff9a"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libi/libidn2/libidn2_2.3.2-2build1.debian.tar.xz",
+          "sha256": "4111fae48e55185111ea05a70618114aa6c76f440d384f5985008c0cab3a9132"
+        }
+      ]
+    },
+    {
+      "name": "libjansson4",
+      "version": "2.13.1-1.1build3",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/j/jansson/libjansson4_2.13.1-1.1build3_amd64.deb",
+      "sha256": "4af5e5f18d6a5a701ecad452449494a21004307cac18b9369e26345986de5d4d",
+      "source": "jansson",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/j/jansson/jansson_2.13.1-1.1build3.dsc",
+          "sha256": "a0e8b1d5b2f2c0f13e415ad7446e6827a5d7c6f1441af1b745efd69ffd515e6f"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/j/jansson/jansson_2.13.1.orig.tar.gz",
+          "sha256": "f4f377da17b10201a60c1108613e78ee15df6b12016b116b6de42209f47a474f"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/j/jansson/jansson_2.13.1-1.1build3.debian.tar.xz",
+          "sha256": "550ffa63aeb6fb9144f15ca25c210e6bf2cc2392705f285fce9b468034333512"
+        }
+      ]
+    },
+    {
+      "name": "libk5crypto3",
+      "version": "1.19.2-2ubuntu0.13",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/libk5crypto3_1.19.2-2ubuntu0.13_amd64.deb",
+      "sha256": "a71527b693defa094b0b8f4e66cfe4885dfe6b42f940883928719ec96a02cb1a",
+      "source": "krb5",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.19.2.orig.tar.gz",
+          "sha256": "10453fee4e3a8f8ce6129059e5c050b8a65dab1c257df68b99b3112eaa0cdf6a"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.19.2-2ubuntu0.13.debian.tar.xz",
+          "sha256": "44fcc2ded399a2402e134826d8658f0346f3806aaf9c9a7ae25a17bde1232b92"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.19.2-2ubuntu0.13.dsc",
+          "sha256": "cec48b7e12fcf3f20b971a33e3caa172ab1944e66a90800632950923bbf43383"
+        }
+      ]
+    },
+    {
+      "name": "libkeyutils1",
+      "version": "1.6.1-2ubuntu3",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/k/keyutils/libkeyutils1_1.6.1-2ubuntu3_amd64.deb",
+      "sha256": "940daf78ee0229549b4eabc92ffd79dd038ed96a44e2e912305a23540cf22a0a",
+      "source": "keyutils",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/k/keyutils/keyutils_1.6.1-2ubuntu3.dsc",
+          "sha256": "6ce03824add78e1dc385723ce354a5513eb1ab4b83643e91e9b2c64f81112f9d"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/k/keyutils/keyutils_1.6.1.orig.tar.bz2",
+          "sha256": "c8b15722ae51d95b9ad76cc6d49a4c2cc19b0c60f72f61fb9bf43eea7cbd64ce"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/k/keyutils/keyutils_1.6.1-2ubuntu3.debian.tar.xz",
+          "sha256": "e9e8992edcc28599fb59ca1dc9ecbfb6b35175fb712f86b13bf4dc35397631f9"
+        }
+      ]
+    },
+    {
+      "name": "libkrb5-3",
+      "version": "1.19.2-2ubuntu0.13",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/libkrb5-3_1.19.2-2ubuntu0.13_amd64.deb",
+      "sha256": "b0839fbdc8ba52b961401d2cdcbbcc428cccd84e28564c4e013af8f3c2ff6c3a",
+      "source": "krb5",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.19.2.orig.tar.gz",
+          "sha256": "10453fee4e3a8f8ce6129059e5c050b8a65dab1c257df68b99b3112eaa0cdf6a"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.19.2-2ubuntu0.13.debian.tar.xz",
+          "sha256": "44fcc2ded399a2402e134826d8658f0346f3806aaf9c9a7ae25a17bde1232b92"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.19.2-2ubuntu0.13.dsc",
+          "sha256": "cec48b7e12fcf3f20b971a33e3caa172ab1944e66a90800632950923bbf43383"
+        }
+      ]
+    },
+    {
+      "name": "libkrb5support0",
+      "version": "1.19.2-2ubuntu0.13",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/libkrb5support0_1.19.2-2ubuntu0.13_amd64.deb",
+      "sha256": "e2b5740c523005c9cc32b5e8721d8b43785aeae1e21cbe9f0c050d078d57f476",
+      "source": "krb5",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.19.2.orig.tar.gz",
+          "sha256": "10453fee4e3a8f8ce6129059e5c050b8a65dab1c257df68b99b3112eaa0cdf6a"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.19.2-2ubuntu0.13.debian.tar.xz",
+          "sha256": "44fcc2ded399a2402e134826d8658f0346f3806aaf9c9a7ae25a17bde1232b92"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.19.2-2ubuntu0.13.dsc",
+          "sha256": "cec48b7e12fcf3f20b971a33e3caa172ab1944e66a90800632950923bbf43383"
+        }
+      ]
+    },
+    {
+      "name": "libldap-2.5-0",
+      "version": "2.5.20+dfsg-0ubuntu0.22.04.1",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/libldap-2.5-0_2.5.20+dfsg-0ubuntu0.22.04.1_amd64.deb",
+      "sha256": "a3ee4ac116a2c50c9ddfe9de91c0781a50704244771474334340cdce02f5cd4f",
+      "source": "openldap",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/openldap_2.5.20+dfsg.orig.tar.gz",
+          "sha256": "97d81c83e9d6278aee5a923cf8cd56d5b6447d1295c4f1ef7b28c43b95740525"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/openldap_2.5.20+dfsg-0ubuntu0.22.04.1.debian.tar.xz",
+          "sha256": "0b4bcc1c310064bc60c7521d9097ff0dcb80156a72aab4010c6437ee9600c57d"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/openldap_2.5.20+dfsg-0ubuntu0.22.04.1.dsc",
+          "sha256": "e9eaccd861fbbe1671f408deddf02f4658ac5c98cd04a755fcd41f9860609da0"
+        }
+      ]
+    },
+    {
+      "name": "liblua5.3-0",
+      "version": "5.3.6-1build1",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/l/lua5.3/liblua5.3-0_5.3.6-1build1_amd64.deb",
+      "sha256": "54720e25dccf40c688fe5755b8b741f8c905937c49da67544d59c35192899e39",
+      "source": "lua5.3",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/l/lua5.3/lua5.3_5.3.6-1build1.dsc",
+          "sha256": "55532172b1f3301421d4be3b6c4bd6898b29a4f8784cea6571f460b06a284504"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/l/lua5.3/lua5.3_5.3.6.orig.tar.gz",
+          "sha256": "fc5fd69bb8736323f026672b1b7235da613d7177e72558893a0bdcd320466d60"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/l/lua5.3/lua5.3_5.3.6-1build1.debian.tar.xz",
+          "sha256": "402c19c6e5bca06c2d48fe1aebeb480010d82edcf1e619546344d7112e689700"
+        }
+      ]
+    },
+    {
+      "name": "liblzma5",
+      "version": "5.2.5-2ubuntu1.2",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/x/xz-utils/liblzma5_5.2.5-2ubuntu1.2_amd64.deb",
+      "sha256": "a88fca7506963c443c42a578db6c35424336ae28abcdaa60c89f06d30aeb625b",
+      "source": "xz-utils",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/x/xz-utils/xz-utils_5.2.5.orig.tar.xz",
+          "sha256": "3e1e518ffc912f86608a8cb35e4bd41ad1aec210df2a47aaa1f95e7f5576ef56"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/x/xz-utils/xz-utils_5.2.5.orig.tar.xz.asc",
+          "sha256": "6efc0075a58912e640119d2b52ef7d1518b260d8720fadc73df21ab7fc727624"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/x/xz-utils/xz-utils_5.2.5-2ubuntu1.2.debian.tar.xz",
+          "sha256": "602bf9898bea5ae02284e16c7a2a52cb8e0086b5bea406e7f50999464260c287"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/x/xz-utils/xz-utils_5.2.5-2ubuntu1.2.dsc",
+          "sha256": "3c61a0ac421477b976f2b31e5f62d90438c6bf15846f45a850bec4cc1919c6a2"
+        }
+      ]
+    },
+    {
+      "name": "libnettle8",
+      "version": "3.7.3-1build2",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/nettle/libnettle8_3.7.3-1build2_amd64.deb",
+      "sha256": "6da09e685e5587f8873f662b007de45f75424fb33d2c4a51837380e683d33c7e",
+      "source": "nettle",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/nettle/nettle_3.7.3-1build2.dsc",
+          "sha256": "46de1c6d01561bcf67922a8398f2aba038ce89be182644eec4227d7e14d998ee"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/nettle/nettle_3.7.3.orig.tar.gz",
+          "sha256": "661f5eb03f048a3b924c3a8ad2515d4068e40f67e774e8a26827658007e3bcf0"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/nettle/nettle_3.7.3-1build2.debian.tar.xz",
+          "sha256": "ee9dda53e8a7c14ec91c3655fa59d685aa21873d1f279f8deaba4581880eba69"
+        }
+      ]
+    },
+    {
+      "name": "libnghttp2-14",
+      "version": "1.43.0-1ubuntu0.5",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/libnghttp2-14_1.43.0-1ubuntu0.5_amd64.deb",
+      "sha256": "90f65947b8212c312e1b3e89602ec4821cce1ea549cab153204c8ef5e7083d26",
+      "source": "nghttp2",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/nghttp2_1.43.0.orig.tar.bz2",
+          "sha256": "556f24653397c71ebb8270b3c5e5507f0893e6eac2c6eeda6be2ecf6e1f50f62"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/nghttp2_1.43.0-1ubuntu0.5.debian.tar.xz",
+          "sha256": "9a35b6839f9d5e17dc3448cdf861a10ca9b0124bbaf7f8f1da48c9d7e546e8f5"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/nghttp2_1.43.0-1ubuntu0.5.dsc",
+          "sha256": "1b804859972d54d5f3a4f861e2ba32f49928380be5a2bc1e88a2a01a4194ceb4"
+        }
+      ]
+    },
+    {
+      "name": "libp11-kit0",
+      "version": "0.24.0-6ubuntu0.1",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/p11-kit/libp11-kit0_0.24.0-6ubuntu0.1_amd64.deb",
+      "sha256": "9d949950970a062a81051a78ec4075b8dba608f063afaa5c8752a612d139a9b5",
+      "source": "p11-kit",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/p11-kit/p11-kit_0.24.0.orig.tar.xz",
+          "sha256": "81e6140584f635e4e956a1b93a32239acf3811ff5b2d3a5c6094e94e99d2c685"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/p11-kit/p11-kit_0.24.0.orig.tar.xz.asc",
+          "sha256": "f9996976ae08e48ac652d2aad3f0528a75f87eaa6c17cf076ec00e7ce2fbaeed"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/p11-kit/p11-kit_0.24.0-6ubuntu0.1.debian.tar.xz",
+          "sha256": "674f0e3da6b2dea75dcd9c60022f8771972c0cb42b26783df9d2f35aa61d7100"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/p11-kit/p11-kit_0.24.0-6ubuntu0.1.dsc",
+          "sha256": "768512830457908290e7e22a638f967ef2ae405f665b835700c0b4b4817fc72c"
+        }
+      ]
+    },
+    {
+      "name": "libpcre2-8-0",
+      "version": "10.39-3ubuntu0.2",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/pcre2/libpcre2-8-0_10.39-3ubuntu0.2_amd64.deb",
+      "sha256": "30dff428411080f04c17d3146cecff946bed94f019f912ea3aa1d2630dee610f",
+      "source": "pcre2",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/pcre2/pcre2_10.39.orig.tar.gz",
+          "sha256": "0781bd2536ef5279b1943471fdcdbd9961a2845e1d2c9ad849b9bd98ba1a9bd4"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/pcre2/pcre2_10.39-3ubuntu0.2.diff.gz",
+          "sha256": "f9556f6ed5c4c9b883079d81014872d0d12f3149c8f4f90ed24d13c57968ab4c"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/pcre2/pcre2_10.39-3ubuntu0.2.dsc",
+          "sha256": "ebecfb7ee6db007f769bdc1cba38bc432adf6441be9cbf999b1f3179d64b81ee"
+        }
+      ]
+    },
+    {
+      "name": "libpcre3",
+      "version": "2:8.39-13ubuntu0.22.04.1",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/pcre3/libpcre3_8.39-13ubuntu0.22.04.1_amd64.deb",
+      "sha256": "0d1eb051047eb0c637c893f618f45e1d419863bfa3bc821897ee05ad418ba22e",
+      "source": "pcre3",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/pcre3/pcre3_8.39.orig.tar.bz2",
+          "sha256": "b858099f82483031ee02092711689e7245586ada49e534a06e678b8ea9549e8b"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/pcre3/pcre3_8.39-13ubuntu0.22.04.1.debian.tar.gz",
+          "sha256": "b6542e9adae20f212637f133e892c1d6874d9a21af928ed4cbd94fb77133916e"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/pcre3/pcre3_8.39-13ubuntu0.22.04.1.dsc",
+          "sha256": "f9c1a08a5856eee3644a4f5bbffe62ff04d21940ebd7798e7b15f48463571867"
+        }
+      ]
+    },
+    {
+      "name": "libperl5.34",
+      "version": "5.34.0-3ubuntu1.13",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/perl/libperl5.34_5.34.0-3ubuntu1.13_amd64.deb",
+      "sha256": "cd8a871e8bebcf20acde12ac4091906d53ff88cfdc0eca3c1b183e9ac485d3b9",
+      "source": "perl",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.34.0.orig-regen-configure.tar.xz",
+          "sha256": "b168f566401fdccc13d0616c258854c1e1a461276922babca617097cd9dfd85b"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.34.0.orig.tar.xz",
+          "sha256": "82c2e5e5c71b0e10487a80d79140469ab1f8056349ca8545140a224dbbed7ded"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.34.0-3ubuntu1.13.debian.tar.xz",
+          "sha256": "38a498356cc3d1730a2e012ede8fb652b173acf60345f045f10fa8c9ebf1bf18"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.34.0-3ubuntu1.13.dsc",
+          "sha256": "40c4f56e1b1d0931d28908f8f958d021042026057b34f991eb39e32fef327b2c"
+        }
+      ]
+    },
+    {
+      "name": "libpsl5",
+      "version": "0.21.0-1.2build2",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/libp/libpsl/libpsl5_0.21.0-1.2build2_amd64.deb",
+      "sha256": "cd29dee0eac2bdf3f944f47b3926993827dc6b3710251df76006fab2fd09f7e1",
+      "source": "libpsl",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libp/libpsl/libpsl_0.21.0-1.2build2.dsc",
+          "sha256": "0de922e6df3590f35b00512eb5cce0205bc5e2993897955cd8cff6c1a4252103"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libp/libpsl/libpsl_0.21.0.orig.tar.gz",
+          "sha256": "055aa87ec166c7afb985d0816c07ff440e1eb899881a318c51c69a0aeea8e279"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libp/libpsl/libpsl_0.21.0-1.2build2.debian.tar.xz",
+          "sha256": "4ab5fc2819b8592be9822a13dab8fd5fb8b3fa862c11f6e15d576679589a8e36"
+        }
+      ]
+    },
+    {
+      "name": "librtmp1",
+      "version": "2.4+20151223.gitfa8646d.1-2build4",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/r/rtmpdump/librtmp1_2.4+20151223.gitfa8646d.1-2build4_amd64.deb",
+      "sha256": "c8bdaa1e777d08888914e922f8f76441c26ee36438d3aa59161ecccc2421f77e",
+      "source": "rtmpdump",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/r/rtmpdump/rtmpdump_2.4+20151223.gitfa8646d.1-2build4.dsc",
+          "sha256": "e9e721e9659ff2450f4c06505a4ea9f77183a3eaa9d08c908d3cc0ecd72c9ad4"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/r/rtmpdump/rtmpdump_2.4+20151223.gitfa8646d.1.orig.tar.gz",
+          "sha256": "5c032f5c8cc2937eb55a81a94effdfed3b0a0304b6376147b86f951e225e3ab5"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/r/rtmpdump/rtmpdump_2.4+20151223.gitfa8646d.1-2build4.debian.tar.xz",
+          "sha256": "e6fe0958bdea80d75d643cc2cb95c9c57c2b7855f646e3be476e713770ed6269"
+        }
+      ]
+    },
+    {
+      "name": "libsasl2-2",
+      "version": "2.1.27+dfsg2-3ubuntu1.4",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/c/cyrus-sasl2/libsasl2-2_2.1.27+dfsg2-3ubuntu1.4_amd64.deb",
+      "sha256": "e6d9e0139aa982e014fca56b6208930ab6c036a312a323ee7e18d27afd457db2",
+      "source": "cyrus-sasl2",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/c/cyrus-sasl2/cyrus-sasl2_2.1.27+dfsg2.orig.tar.xz",
+          "sha256": "f3d90671718e7dc1d46db7ccbad548d60ffe1edd1e9a620e5d3b779e6a0a9326"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/c/cyrus-sasl2/cyrus-sasl2_2.1.27+dfsg2-3ubuntu1.4.debian.tar.xz",
+          "sha256": "73f3cee602a1a08e1d3eaf962ad97a907b59868f4a4383ada8e6a34d3397d643"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/c/cyrus-sasl2/cyrus-sasl2_2.1.27+dfsg2-3ubuntu1.4.dsc",
+          "sha256": "e04f23592bd48423a0ca4df7b60f4911ba314a1ebf4205b3abc9bad107c9d875"
+        }
+      ]
+    },
+    {
+      "name": "libsasl2-modules-db",
+      "version": "2.1.27+dfsg2-3ubuntu1.4",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/c/cyrus-sasl2/libsasl2-modules-db_2.1.27+dfsg2-3ubuntu1.4_amd64.deb",
+      "sha256": "ecf0131a73849a9b29b4717a108e84074fee4899ae2cea1a8725cbd958493ab7",
+      "source": "cyrus-sasl2",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/c/cyrus-sasl2/cyrus-sasl2_2.1.27+dfsg2.orig.tar.xz",
+          "sha256": "f3d90671718e7dc1d46db7ccbad548d60ffe1edd1e9a620e5d3b779e6a0a9326"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/c/cyrus-sasl2/cyrus-sasl2_2.1.27+dfsg2-3ubuntu1.4.debian.tar.xz",
+          "sha256": "73f3cee602a1a08e1d3eaf962ad97a907b59868f4a4383ada8e6a34d3397d643"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/c/cyrus-sasl2/cyrus-sasl2_2.1.27+dfsg2-3ubuntu1.4.dsc",
+          "sha256": "e04f23592bd48423a0ca4df7b60f4911ba314a1ebf4205b3abc9bad107c9d875"
+        }
+      ]
+    },
+    {
+      "name": "libselinux1",
+      "version": "3.3-1build2",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/libs/libselinux/libselinux1_3.3-1build2_amd64.deb",
+      "sha256": "b96c6b40ee2388bd51341cb11c0f1d5bcca29b9180b6e3a77a06b881f2913f7e",
+      "source": "libselinux",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libs/libselinux/libselinux_3.3-1build2.dsc",
+          "sha256": "a96392937f548874b80115e444e857f72257dedc6b6d66aa16657d301e9a621a"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libs/libselinux/libselinux_3.3.orig.tar.gz",
+          "sha256": "acfdee27633d2496508c28727c3d41d3748076f66d42fccde2e6b9f3463a7057"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libs/libselinux/libselinux_3.3-1build2.debian.tar.xz",
+          "sha256": "ccb8550d4cbb6ec9be4febdba0cc7f7d2d82f92eeffe0606e198f560cebd71e6"
+        }
+      ]
+    },
+    {
+      "name": "libsqlite3-0",
+      "version": "3.37.2-2ubuntu0.10",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/libsqlite3-0_3.37.2-2ubuntu0.10_amd64.deb",
+      "sha256": "8212df39c047b017e8dc72f7980527087c7e74de83fb9b56093d768058ed2f9a",
+      "source": "sqlite3",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.37.2.orig-www.tar.xz",
+          "sha256": "63dbd1c7abab37ec5beed22dae75bac048efead0f19aa5cad49b4bd690335ebd"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.37.2.orig.tar.xz",
+          "sha256": "3157723da779963f7887f29de12289a4890f0c18eb17b570aa2c8d2c96d31d6f"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.37.2-2ubuntu0.10.debian.tar.xz",
+          "sha256": "d041fd1de029af014943e6d7184df3ed31f4003fe40b844e0e8e4e4afc9c156d"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.37.2-2ubuntu0.10.dsc",
+          "sha256": "7d636353770a2dd75be19e4b9a3084275fac5e100ce49b21013c3fc7e36bd329"
+        }
+      ]
+    },
+    {
+      "name": "libssh-4",
+      "version": "0.9.6-2ubuntu0.22.04.9",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/libs/libssh/libssh-4_0.9.6-2ubuntu0.22.04.9_amd64.deb",
+      "sha256": "de4023daec5267757c5cb9ba8208c727e3f48e5df626c23f58f350f31459a36f",
+      "source": "libssh",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libs/libssh/libssh_0.9.6.orig.tar.xz",
+          "sha256": "86bcf885bd9b80466fe0e05453c58b877df61afa8ba947a58c356d7f0fab829b"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libs/libssh/libssh_0.9.6.orig.tar.xz.asc",
+          "sha256": "050d4e532a614c20b4830ebc210bb28acee2ed458e694c8aedfe2ab152688298"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libs/libssh/libssh_0.9.6-2ubuntu0.22.04.9.debian.tar.xz",
+          "sha256": "c3da94871d8b4986da9247a4b61dba19d6080b98454c658adc1fe4cf6a3fe324"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libs/libssh/libssh_0.9.6-2ubuntu0.22.04.9.dsc",
+          "sha256": "8d1862f3033c2c42bff41616577d6b1f1ea73ba5eef15f6442b71ff7ab6bb154"
+        }
+      ]
+    },
+    {
+      "name": "libssl3",
+      "version": "3.0.2-0ubuntu1.31",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl3_3.0.2-0ubuntu1.31_amd64.deb",
+      "sha256": "b8ace115e360edf9e1da646a5a3c8f5fa8f721b9db613081a81634039b7a868e",
+      "source": "openssl",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.0.2.orig.tar.gz",
+          "sha256": "98e91ccead4d4756ae3c9cde5e09191a8e586d9f4d50838e7ec09d6411dfdb63"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.0.2-0ubuntu1.31.debian.tar.xz",
+          "sha256": "00b01872a960c3bfa4eb65ffc0a382a85ca1e52fc9902acf216cace62d603a3e"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.0.2-0ubuntu1.31.dsc",
+          "sha256": "292d3ff2d6d67291ee0df705c686770c625b97fbc656868b0caf387897c2590f"
+        }
+      ]
+    },
+    {
+      "name": "libstdc++6",
+      "version": "12.3.0-1ubuntu1~22.04.5",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/libstdc++6_12.3.0-1ubuntu1~22.04.5_amd64.deb",
+      "sha256": "56e588bb53564be62797ea22b8376abf69413bf736b6161f5fc69df291da8932",
+      "source": "gcc-12",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0.orig.tar.gz",
+          "sha256": "62b0fc89b6d41f9df2470d0fb4995f6ff5885f910518a2c6a44a6888ea5a9ea1"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0-1ubuntu1~22.04.5.debian.tar.xz",
+          "sha256": "e5546d52d169d77e5238ad0ca52b89c21a37dec7d82f937995ebe6e48c8b9331"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0-1ubuntu1~22.04.5.dsc",
+          "sha256": "b8bc4f46ece0c6b97a74e2cec54f11c4afdcd79c15cc13e60d7755467b8251b3"
+        }
+      ]
+    },
+    {
+      "name": "libtasn1-6",
+      "version": "4.18.0-4ubuntu0.2",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/libt/libtasn1-6/libtasn1-6_4.18.0-4ubuntu0.2_amd64.deb",
+      "sha256": "a0903b4fae3ac2548a22d8822382e6d23586e42196d83ff67e82df36cd39fc6c",
+      "source": "libtasn1-6",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libt/libtasn1-6/libtasn1-6_4.18.0.orig.tar.gz",
+          "sha256": "4365c154953563d64c67a024b607d1ee75c6db76e0d0f65709ea80a334cd1898"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libt/libtasn1-6/libtasn1-6_4.18.0.orig.tar.gz.asc",
+          "sha256": "68edccaf988071e0c0154495e82be0b783553a49762381435accc79f2fdb463d"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libt/libtasn1-6/libtasn1-6_4.18.0-4ubuntu0.2.debian.tar.xz",
+          "sha256": "450340a2e588e4fcbfcbf2eece3c516a3fc25f6606e0fa341155326ab72137a0"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libt/libtasn1-6/libtasn1-6_4.18.0-4ubuntu0.2.dsc",
+          "sha256": "959cc5799f608a5ddc7aba7fcc765588b5dc82c7d987bd17a4274222a5171d41"
+        }
+      ]
+    },
+    {
+      "name": "libunistring2",
+      "version": "1.0-1",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/libu/libunistring/libunistring2_1.0-1_amd64.deb",
+      "sha256": "988fb59de6a0a313844277e8a6e45d3dc16f5ea75a603a46b16b936426f0ac65",
+      "source": "libunistring",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libu/libunistring/libunistring_1.0-1.dsc",
+          "sha256": "d93859cde749a30f55404ea1ef0ed4f02e58d2475a7c7e088b264d4df0626061"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libu/libunistring/libunistring_1.0.orig.tar.xz",
+          "sha256": "5bab55b49f75d77ed26b257997e919b693f29fd4a1bc22e0e6e024c246c72741"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libu/libunistring/libunistring_1.0-1.debian.tar.xz",
+          "sha256": "7cf35dfd1de973ee3944930d215750c7de27ececd91616ad129ac5a238b1538f"
+        }
+      ]
+    },
+    {
+      "name": "libuuid1",
+      "version": "2.37.2-4ubuntu3.6",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/u/util-linux/libuuid1_2.37.2-4ubuntu3.6_amd64.deb",
+      "sha256": "97eaa1090c2e7ddaad55d58f9d0d7907d64b70f89228405d68a7ce7d56a89d67",
+      "source": "util-linux",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/u/util-linux/util-linux_2.37.2.orig.tar.xz",
+          "sha256": "6a0764c1aae7fb607ef8a6dd2c0f6c47d5e5fd27aa08820abaad9ec14e28e9d9"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/u/util-linux/util-linux_2.37.2-4ubuntu3.6.debian.tar.xz",
+          "sha256": "d556ef8fb39638a6fee023dc02d1ed4c9a15d6065f844fa885ddb5b9e755ae31"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/u/util-linux/util-linux_2.37.2-4ubuntu3.6.dsc",
+          "sha256": "e2b458d2005c328b0187ded5acac81c530cca8bf164f7c20b8370d02c4ffaebc"
+        }
+      ]
+    },
+    {
+      "name": "libxml2",
+      "version": "2.9.13+dfsg-1ubuntu0.14",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxml2/libxml2_2.9.13+dfsg-1ubuntu0.14_amd64.deb",
+      "sha256": "16e395b2c52d6ab232053468febc69f0876956ec2fae357a941a2a8dab36574f",
+      "source": "libxml2",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxml2/libxml2_2.9.13+dfsg.orig.tar.xz",
+          "sha256": "13cf2e55e603c34143486f4082cbf202859ac1eec5130b8d8e5e3c06a9902d8a"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxml2/libxml2_2.9.13+dfsg-1ubuntu0.14.debian.tar.xz",
+          "sha256": "25ff38d4356a491aa49c415cff6460453793694a72e4c9a894b94128e65b8040"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxml2/libxml2_2.9.13+dfsg-1ubuntu0.14.dsc",
+          "sha256": "0c43450d95fb5a935610d86e06aa52d56a58d3a7e6348fd4d993b7054e71cf53"
+        }
+      ]
+    },
+    {
+      "name": "libzstd1",
+      "version": "1.4.8+dfsg-3build1",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/libz/libzstd/libzstd1_1.4.8+dfsg-3build1_amd64.deb",
+      "sha256": "ae7db00ce8b093e50c994518b90203544e063b4bc574836a048bb142b950b2c9",
+      "source": "libzstd",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libz/libzstd/libzstd_1.4.8+dfsg-3build1.dsc",
+          "sha256": "d4f80bb9278967f55a38c50c7e2bb8102328c7d2955bdcd9b7dedc70cd4a8c9e"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libz/libzstd/libzstd_1.4.8+dfsg.orig.tar.xz",
+          "sha256": "1e8ce5c4880a6d5bd8d3186e4186607dd19b64fc98a3877fc13aeefd566d67c5"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libz/libzstd/libzstd_1.4.8+dfsg-3build1.debian.tar.xz",
+          "sha256": "60d554776b4fbee2aa81eb9990cbe156636b1ec4e4213b73fd190057680241ba"
+        }
+      ]
+    },
+    {
+      "name": "perl",
+      "version": "5.34.0-3ubuntu1.13",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.34.0-3ubuntu1.13_amd64.deb",
+      "sha256": "20bc3650414854f00cdb3cc7c8dd3dab28f9140b47afe846f15dc783f836ae8c",
+      "source": "perl",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.34.0.orig-regen-configure.tar.xz",
+          "sha256": "b168f566401fdccc13d0616c258854c1e1a461276922babca617097cd9dfd85b"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.34.0.orig.tar.xz",
+          "sha256": "82c2e5e5c71b0e10487a80d79140469ab1f8056349ca8545140a224dbbed7ded"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.34.0-3ubuntu1.13.debian.tar.xz",
+          "sha256": "38a498356cc3d1730a2e012ede8fb652b173acf60345f045f10fa8c9ebf1bf18"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.34.0-3ubuntu1.13.dsc",
+          "sha256": "40c4f56e1b1d0931d28908f8f958d021042026057b34f991eb39e32fef327b2c"
+        }
+      ]
+    },
+    {
+      "name": "perl-base",
+      "version": "5.34.0-3ubuntu1.13",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl-base_5.34.0-3ubuntu1.13_amd64.deb",
+      "sha256": "190e354ca9d7e0258c17013562d7b2b511a096d0b0ece2b7f7331e4cb88a7aec",
+      "source": "perl",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.34.0.orig-regen-configure.tar.xz",
+          "sha256": "b168f566401fdccc13d0616c258854c1e1a461276922babca617097cd9dfd85b"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.34.0.orig.tar.xz",
+          "sha256": "82c2e5e5c71b0e10487a80d79140469ab1f8056349ca8545140a224dbbed7ded"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.34.0-3ubuntu1.13.debian.tar.xz",
+          "sha256": "38a498356cc3d1730a2e012ede8fb652b173acf60345f045f10fa8c9ebf1bf18"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.34.0-3ubuntu1.13.dsc",
+          "sha256": "40c4f56e1b1d0931d28908f8f958d021042026057b34f991eb39e32fef327b2c"
+        }
+      ]
+    },
+    {
+      "name": "perl-modules-5.34",
+      "version": "5.34.0-3ubuntu1.13",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl-modules-5.34_5.34.0-3ubuntu1.13_all.deb",
+      "sha256": "665183e19db9e7467415df62a35ff91b4e39107cd8ffb915cb40f74479b55758",
+      "source": "perl",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.34.0.orig-regen-configure.tar.xz",
+          "sha256": "b168f566401fdccc13d0616c258854c1e1a461276922babca617097cd9dfd85b"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.34.0.orig.tar.xz",
+          "sha256": "82c2e5e5c71b0e10487a80d79140469ab1f8056349ca8545140a224dbbed7ded"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.34.0-3ubuntu1.13.debian.tar.xz",
+          "sha256": "38a498356cc3d1730a2e012ede8fb652b173acf60345f045f10fa8c9ebf1bf18"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.34.0-3ubuntu1.13.dsc",
+          "sha256": "40c4f56e1b1d0931d28908f8f958d021042026057b34f991eb39e32fef327b2c"
+        }
+      ]
+    },
+    {
+      "name": "tar",
+      "version": "1.34+dfsg-1ubuntu0.1.22.04.7",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/t/tar/tar_1.34+dfsg-1ubuntu0.1.22.04.7_amd64.deb",
+      "sha256": "9dc79782a4b0c54a87d0966fc562734c0909914fa346d8259ebb8affbc1c81dd",
+      "source": "tar",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/t/tar/tar_1.34+dfsg.orig.tar.xz",
+          "sha256": "7d57029540cb928394defb3b377b3531237c947e795b51aa8acac0c5ba0e4844"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/t/tar/tar_1.34+dfsg-1ubuntu0.1.22.04.7.debian.tar.xz",
+          "sha256": "e01e5fb4c3316796a94afaf3d06716250fa372a9408893e5b251c9aeea5548e9"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/t/tar/tar_1.34+dfsg-1ubuntu0.1.22.04.7.dsc",
+          "sha256": "07a534d58007fa99df73e9df0fcfb985ad84c91755d6096ea35c72f3d83a1522"
+        }
+      ]
+    },
+    {
+      "name": "zlib1g",
+      "version": "1:1.2.11.dfsg-2ubuntu9.2",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/z/zlib/zlib1g_1.2.11.dfsg-2ubuntu9.2_amd64.deb",
+      "sha256": "9dc17e51a1be2d9ed63b7b84ef0e4e29c5abe6f1bc62cb03e7181483cce8a2f2",
+      "source": "zlib",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/z/zlib/zlib_1.2.11.dfsg.orig.tar.gz",
+          "sha256": "80c481411a4fe8463aeb8270149a0e80bb9eaf7da44132b6e16f2b5af01bc899"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/z/zlib/zlib_1.2.11.dfsg-2ubuntu9.2.debian.tar.xz",
+          "sha256": "5678d0b3d1e609297e5a3dedfcb3474bab1cafe82c0c29aec2cef01e49a88d39"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/z/zlib/zlib_1.2.11.dfsg-2ubuntu9.2.dsc",
+          "sha256": "ac50a5e5803c128eaef7eceda71fa13ffab3ed1e949008be244d8754d9c59e47"
+        }
+      ]
+    }
+  ],
+  "used": [
+    "apache2-bin",
+    "libapr1",
+    "libaprutil1",
+    "libbrotli1",
+    "libcrypt1",
+    "libexpat1",
+    "libnghttp2-14",
+    "libpcre3",
+    "libssl3",
+    "libuuid1",
+    "zlib1g"
+  ],
+  "components": {
+    "apache2": {
+      "version": "2.4.52-1ubuntu4.29",
+      "licence": "Apache-2.0"
+    },
+    "apr": {
+      "version": "1.7.0-8ubuntu0.22.04.2",
+      "licence": "Apache-2.0"
+    },
+    "apr-util": {
+      "version": "1.6.1-5ubuntu4.22.04.3",
+      "licence": "Apache-2.0"
+    },
+    "brotli": {
+      "version": "1.0.9-2ubuntu0.1",
+      "licence": "MIT"
+    },
+    "expat": {
+      "version": "2.4.7-1ubuntu0.13",
+      "licence": "MIT"
+    },
+    "libxcrypt": {
+      "version": "1:4.4.27-1",
+      "licence": "LGPL-2.1-or-later"
+    },
+    "nghttp2": {
+      "version": "1.43.0-1ubuntu0.5",
+      "licence": "MIT"
+    },
+    "openssl": {
+      "version": "3.0.2-0ubuntu1.31",
+      "licence": "Apache-2.0"
+    },
+    "pcre3": {
+      "version": "2:8.39-13ubuntu0.22.04.1",
+      "licence": "BSD-3-Clause"
+    },
+    "util-linux": {
+      "version": "2.37.2-4ubuntu3.6",
+      "licence": "BSD-3-Clause"
+    },
+    "zlib": {
+      "version": "1:1.2.11.dfsg-2ubuntu9.2",
+      "licence": "Zlib"
+    }
+  }
+}

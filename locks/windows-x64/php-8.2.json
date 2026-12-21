@@ -1,0 +1,70 @@
+{
+  "version": "8.2.37",
+  "main": [
+    "php",
+    "xdebug",
+    "igbinary",
+    "redis"
+  ],
+  "inputs": [
+    {
+      "name": "ca-certificates",
+      "url": "https://curl.se/ca/cacert.pem",
+      "sha256": "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12",
+      "version": "Thu Dec  3 04:12:02 2026 GMT"
+    },
+    {
+      "name": "igbinary",
+      "version": "3.2.16",
+      "url": "https://downloads.php.net/~windows/pecl/releases/igbinary/3.2.16/php_igbinary-3.2.16-8.2-nts-vs16-x64.zip",
+      "sha256": "db52c8314f0f5aec7d4083e6b37f5bfd0c57046197420977778c7481a4444057"
+    },
+    {
+      "name": "php",
+      "version": "8.2.37",
+      "url": "https://downloads.php.net/~windows/releases/archives/php-8.2.37-nts-Win32-vs16-x64.zip",
+      "sha256": "bd1a97d7330c7d4561a20cd632b8b52241570d63e191015451549062f724d4e7"
+    },
+    {
+      "name": "redis",
+      "version": "6.3.0",
+      "url": "https://downloads.php.net/~windows/pecl/releases/redis/6.3.0/php_redis-6.3.0-8.2-nts-vs16-x64.zip",
+      "sha256": "b2b730b99b97352212b338c01f7dde577857e31c5f8e1d011ec2871e63f8f87c"
+    },
+    {
+      "name": "xdebug",
+      "version": "3.5.3",
+      "url": "https://xdebug.org/files/php_xdebug-3.5.3-8.2-nts-vs16-x86_64.dll",
+      "sha256": "b449eda7eeefc80c651fac334582c5f0877cd72cfe55fc1c5f0f98bf6a4edb94"
+    }
+  ],
+  "used": [
+    "ca-certificates",
+    "igbinary",
+    "php",
+    "redis",
+    "xdebug"
+  ],
+  "components": {
+    "ca-certificates": {
+      "version": "Thu Dec  3 04:12:02 2026 GMT",
+      "licence": "MPL-2.0"
+    },
+    "igbinary": {
+      "version": "3.2.16",
+      "licence": "BSD-3-Clause"
+    },
+    "php": {
+      "version": "8.2.37",
+      "licence": "PHP-3.01 AND Zend-2.0"
+    },
+    "redis": {
+      "version": "6.3.0",
+      "licence": "PHP-3.01"
+    },
+    "xdebug": {
+      "version": "3.5.3",
+      "licence": "Xdebug-1.03"
+    }
+  }
+}
