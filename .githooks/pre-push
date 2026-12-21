@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks a push that contains personal information (CONTRIBUTING.md).
+exec node "$(git rev-parse --show-toplevel)/scripts/check-public-text.mjs" push "$@"

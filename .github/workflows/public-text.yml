@@ -1,0 +1,32 @@
+# Finds personal information in pull requests, issues and comments
+# (CONTRIBUTING.md). The secret PRIVATE_TERMS lists the private terms. Pull
+# requests from forks do not get it; the general rules still apply to them.
+name: public-text
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # Reports from people outside the project are not checked.
+    if: >-
+      github.actor != 'dependabot[bot]' && (github.event_name == 'pull_request' ||
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'),
+      (github.event.comment || github.event.issue).author_association))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - run: node scripts/check-public-text.mjs event
+        env:
+          PRIVATE_TERMS: ${{ secrets.PRIVATE_TERMS }}
