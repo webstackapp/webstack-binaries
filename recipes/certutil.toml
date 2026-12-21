@@ -1,0 +1,33 @@
+id = "certutil"
+name = "NSS certutil"
+kind = "tool"
+licence = "MPL-2.0"
+licences = ["GPL-3.0-or-later WITH GCC-exception-3.1", "MPL-2.0", "Zlib", "blessing"]
+
+[[line]]
+line = "3"
+
+# NSS opens the libraries in `files` by name at run time.
+[platform.darwin-arm64]
+method = "brew"
+formula = "nss"
+layout = { certutil = "bin/certutil" }
+
+[platform.darwin-arm64.files]
+"bin/certutil" = "bin"
+"lib/libsoftokn3.dylib" = "lib"
+"lib/libfreebl3.dylib" = "lib"
+"lib/libnssckbi.dylib" = "lib"
+
+[platform.linux-x64]
+method = "deb"
+repositories = ["ubuntu"]
+packages = ["libnss3-tools"]
+layout = { certutil = "bin/certutil" }
+
+[platform.linux-x64.files]
+"usr/bin/certutil" = "bin/certutil"
+"usr/lib/x86_64-linux-gnu/nss/libsoftokn3.so" = "lib/"
+"usr/lib/x86_64-linux-gnu/nss/libfreebl3.so" = "lib/"
+"usr/lib/x86_64-linux-gnu/nss/libfreeblpriv3.so" = "lib/"
+"usr/lib/x86_64-linux-gnu/nss/libnssckbi.so" = "lib/"

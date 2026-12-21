@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webstackapp.github.io/webstack-binaries/catalog-v1.schema.json",
+  "title": "Webstack binary catalog, version 1",
+  "description": "The contract between the catalog and the app. The app ignores fields that it does not know.",
+  "type": "object",
+  "required": ["schema", "platform", "sequence", "generated", "expires", "packages"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "enum": [1] },
+    "platform": { "enum": ["darwin-arm64", "linux-x64", "windows-x64"] },
+    "sequence": { "type": "integer", "minimum": 1 },
+    "generated": { "$ref": "#/$defs/time" },
+    "expires": { "$ref": "#/$defs/time" },
+    "revoked_keys": { "type": "array", "items": { "type": "string", "pattern": "^[0-9A-F]{16}$" } },
+    "min_app": { "type": "string" },
+    "app": {
+      "type": "object",
+      "required": ["version", "page"],
+      "additionalProperties": false,
+      "properties": { "version": { "type": "string" }, "page": { "$ref": "#/$defs/url" } }
+    },
+    "packages": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/package" } },
+    "sysdeps": { "type": "array", "items": { "$ref": "#/$defs/sysdep" } }
+  },
+  "$defs": {
+    "time": { "type": "string", "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$" },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d\\d-\\d\\d$" },
+    "url": { "type": "string", "pattern": "^https://\\S+$" },
+    "path": {
+      "description": "A path inside the build folder.",
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))[^\\\\:]+$"
+    },
+    "package": {
+      "type": "object",
+      "required": ["id", "kind", "name", "licence", "hosting", "lines"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+        "kind": { "enum": ["runtime", "tool", "service", "server"] },
+        "name": { "type": "string" },
+        "licence": { "type": "string" },
+        "hosting": { "enum": ["vendor", "rehosted"] },
+        "lines": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/line" } }
+      }
+    },
+    "line": {
+      "type": "object",
+      "required": ["line", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "line": { "type": "string", "pattern": "^\\d+(\\.\\d+)*$" },
+        "eol": { "$ref": "#/$defs/date" },
+        "status": { "enum": ["active", "security", "eol", "unavailable"] },
+        "reason": { "type": "string" },
+        "builds": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/build" } }
+      }
+    },
+    "build": {
+      "type": "object",
+      "required": ["version", "revision", "date", "requires", "artifacts", "layout", "licences", "notices", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "type": "string", "pattern": "^\\d+(\\.\\d+)*$" },
+        "revision": { "type": "integer", "minimum": 1 },
+        "date": { "$ref": "#/$defs/date" },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id"],
+            "additionalProperties": false,
+            "properties": { "id": { "type": "string" }, "min_version": { "type": "string", "pattern": "^\\d+\\.\\d+$" } }
+          }
+        },
+        "artifacts": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/artifact" } },
+        "extensions": { "type": "array", "items": { "$ref": "#/$defs/extension" } },
+        "layout": { "$ref": "#/$defs/layout" },
+        "licences": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "notices": { "description": "A folder in the build, or a page of the vendor.", "type": "string" },
+        "source": {
+          "type": "object",
+          "required": ["lock"],
+          "additionalProperties": false,
+          "properties": { "lock": { "$ref": "#/$defs/path" }, "sources_url": { "$ref": "#/$defs/url" } }
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "required": ["role", "url", "size", "unpacked_size", "sha256", "format", "strip", "target"],
+      "additionalProperties": false,
+      "properties": {
+        "role": { "enum": ["main", "extension", "addon"] },
+        "url": { "$ref": "#/$defs/url" },
+        "mirrors": { "type": "array", "items": { "$ref": "#/$defs/url" } },
+        "size": { "type": "integer", "minimum": 1 },
+        "unpacked_size": { "type": "integer", "minimum": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "format": { "enum": ["tar.zst", "tar.xz", "tar.gz", "zip"] },
+        "strip": { "type": "integer", "minimum": 0 },
+        "target": { "$ref": "#/$defs/path" },
+        "relocate": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path", "mode", "placeholder"],
+            "additionalProperties": false,
+            "properties": {
+              "path": { "$ref": "#/$defs/path" },
+              "mode": { "enum": ["text", "binary"] },
+              "placeholder": { "type": "string", "pattern": "^/" }
+            }
+          }
+        }
+      }
+    },
+    "extension": {
+      "type": "object",
+      "required": ["name", "type"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "type": { "enum": ["builtin", "php", "zend"] },
+        "file": { "$ref": "#/$defs/path" },
+        "default": { "type": "boolean" }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bin": { "$ref": "#/$defs/path" },
+        "php": { "$ref": "#/$defs/path" },
+        "fpm": { "type": ["string", "null"] },
+        "cgi": { "type": ["string", "null"] },
+        "ext_dir": { "$ref": "#/$defs/path" },
+        "cafile": { "type": ["string", "null"] },
+        "openssl_conf": { "$ref": "#/$defs/path" },
+        "server": { "$ref": "#/$defs/path" },
+        "modules": { "$ref": "#/$defs/path" },
+        "certutil": { "$ref": "#/$defs/path" },
+        "stop": {
+          "type": "object",
+          "required": ["method"],
+          "additionalProperties": false,
+          "properties": {
+            "method": { "enum": ["command", "signal", "event", "terminate"] },
+            "command": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "timeout_s": { "type": "integer", "minimum": 1 }
+          }
+        }
+      }
+    },
+    "sysdep": {
+      "type": "object",
+      "required": ["id", "name", "check", "install"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "check": {
+          "type": "object",
+          "required": ["files", "min_file_version"],
+          "additionalProperties": false,
+          "properties": {
+            "files": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^%SystemRoot%\\\\[^%]+$" } },
+            "min_file_version": { "type": "string", "pattern": "^\\d+\\.\\d+$" }
+          }
+        },
+        "install": {
+          "type": "object",
+          "required": ["url", "verify", "args", "admin"],
+          "additionalProperties": false,
+          "properties": {
+            "url": { "$ref": "#/$defs/url" },
+            "verify": {
+              "type": "object",
+              "required": ["authenticode_subject"],
+              "additionalProperties": false,
+              "properties": { "authenticode_subject": { "type": "string" } }
+            },
+            "args": { "type": "array", "items": { "type": "string" } },
+            "admin": { "type": "boolean" }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+id = "caddy"
+name = "Caddy"
+kind = "server"
+licence = "Apache-2.0"
+licences = ["Apache-2.0"]
+
+[[line]]
+line = "2"
+
+[platform.darwin-arm64]
+method = "vendor"
+index = "https://proxy.golang.org/github.com/caddyserver/caddy/v2/@latest"
+file = '"v(?P<version>[\d.]+)"'
+url = "https://github.com/caddyserver/caddy/releases/download/v{version}/caddy_{version}_mac_arm64.tar.gz"
+checksums = "https://github.com/caddyserver/caddy/releases/download/v{version}/caddy_{version}_checksums.txt"
+notices = "https://github.com/caddyserver/caddy/blob/v{version}/LICENSE"
+layout = { server = "caddy", stop = { method = "signal" } }
+
+[platform.linux-x64]
+method = "vendor"
+index = "https://proxy.golang.org/github.com/caddyserver/caddy/v2/@latest"
+file = '"v(?P<version>[\d.]+)"'
+url = "https://github.com/caddyserver/caddy/releases/download/v{version}/caddy_{version}_linux_amd64.tar.gz"
+checksums = "https://github.com/caddyserver/caddy/releases/download/v{version}/caddy_{version}_checksums.txt"
+notices = "https://github.com/caddyserver/caddy/blob/v{version}/LICENSE"
+layout = { server = "caddy", stop = { method = "signal" } }
+
+[platform.windows-x64]
+method = "vendor"
+index = "https://proxy.golang.org/github.com/caddyserver/caddy/v2/@latest"
+file = '"v(?P<version>[\d.]+)"'
+url = "https://github.com/caddyserver/caddy/releases/download/v{version}/caddy_{version}_windows_amd64.zip"
+checksums = "https://github.com/caddyserver/caddy/releases/download/v{version}/caddy_{version}_checksums.txt"
+notices = "https://github.com/caddyserver/caddy/blob/v{version}/LICENSE"
+layout = { server = "caddy.exe", stop = { method = "terminate" } }

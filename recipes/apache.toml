@@ -1,0 +1,46 @@
+id = "apache"
+name = "Apache"
+kind = "server"
+licence = "Apache-2.0"
+licences = [
+    "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "BSD-3-Clause-Attribution", "GPL-3.0-or-later WITH GCC-exception-3.1",
+    "ICU", "ISC", "LGPL-2.1-or-later", "LGPL-3.0-or-later", "MIT", "OLDAP-2.8", "Zlib", "blessing", "bzip2-1.0.6", "curl",
+    "0BSD",
+]
+
+[[line]]
+line = "2.4"
+
+[platform.darwin-arm64]
+method = "brew"
+formula = "httpd"
+layout = { server = "bin/httpd", modules = "modules", stop = { method = "signal" } }
+# These modules need many more libraries, and the app does not use them.
+exclude = ["mod_ldap.so", "mod_authnz_ldap.so", "mod_lua.so", "mod_md.so", "mod_proxy_html.so", "mod_xml2enc.so"]
+
+[platform.darwin-arm64.files]
+"bin/httpd" = "bin"
+"lib/httpd/modules/*.so" = "modules"
+
+[platform.linux-x64]
+method = "deb"
+repositories = ["ubuntu"]
+packages = ["apache2-bin"]
+layout = { server = "bin/httpd", modules = "modules", stop = { method = "signal" } }
+exclude = ["mod_ldap.so", "mod_authnz_ldap.so", "mod_lua.so", "mod_md.so", "mod_proxy_html.so", "mod_xml2enc.so"]
+
+[platform.linux-x64.files]
+"usr/sbin/apache2" = "bin/httpd"
+"usr/lib/apache2/modules/*.so" = "modules/"
+
+# Apache Lounge gives no permission to publish its files again (D-166), and
+# deletes old versions. So the catalog has only the newest build.
+[platform.windows-x64]
+method = "vendor"
+newest_only = true
+index = "https://www.apachelounge.com/download/"
+file = 'httpd-(?P<version>[\d.]+)-\d+-Win64-VS\d+\.zip'
+checksums = "{url}.txt"
+notices = "https://www.apache.org/licenses/LICENSE-2.0"
+strip = 1
+layout = { server = "bin/httpd.exe", modules = "modules", stop = { method = "event" } }

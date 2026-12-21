@@ -1,0 +1,32 @@
+# The default settings of the OpenSSL functions of PHP. The app gives this file
+# to PHP with the environment variable OPENSSL_CONF: the path of the default
+# file, which OpenSSL has built in, does not exist on the computer of the user.
+
+[req]
+default_bits = 2048
+default_md = sha256
+string_mask = utf8only
+distinguished_name = req_distinguished_name
+x509_extensions = v3_ca
+
+[req_distinguished_name]
+countryName = Country Name (2 letter code)
+countryName_min = 2
+countryName_max = 2
+stateOrProvinceName = State or Province Name
+localityName = Locality Name
+organizationName = Organization Name
+organizationalUnitName = Organizational Unit Name
+commonName = Common Name
+commonName_max = 64
+emailAddress = Email Address
+emailAddress_max = 64
+
+[v3_req]
+basicConstraints = CA:FALSE
+keyUsage = nonRepudiation, digitalSignature, keyEncipherment
+
+[v3_ca]
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid:always, issuer
+basicConstraints = critical, CA:true
