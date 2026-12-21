@@ -166,9 +166,11 @@ def _safe(name):
 
 
 def _notices_from_sources(name, sources, work):
-    """The licence files at the top of the source archives."""
-    wanted = re.compile(r"(?:\./)?(?:[^/]+/)?((?:LICEN[CS]E|COPYING|COPYRIGHT|NOTICE|README|php_xdebug\.h)[^/]*)", re.I)
-    found = {}
+    """The licence files nearest to the top of the source archives."""
+    wanted = re.compile(
+        r"(?:\./)?((?:[^/]+/){0,2})((?:LICEN[CS]E|COPYING|COPYRIGHT|NOTICE|README|php_xdebug\.h)[^/]*)", re.I
+    )
+    found, levels = {}, {}
     for source in sources:
         if "url" not in source:
             continue
@@ -177,7 +179,10 @@ def _notices_from_sources(name, sources, work):
             with tarfile.open(path) as archive:
                 for member in archive:
                     if member.isfile() and (match := wanted.fullmatch(member.name)):
-                        found[match[1]] = archive.extractfile(member).read()
+                        level = match[1].count("/")
+                        if level <= levels.get(match[2], level):
+                            levels[match[2]] = level
+                            found[match[2]] = archive.extractfile(member).read()
         else:
             found[Path(source["url"]).name] = path.read_bytes()
     # A README has the licence of the small libraries that have no other file.
@@ -225,7 +230,7 @@ def _extensions(target, dest, artifacts):
             unpack(dest / Path(artifact["url"]).name, root)
         builtin = run(root / layout["php"], "-n", "-m").splitlines()
         shared = {
-            p.stem.removeprefix("php_"): p.relative_to(root).as_posix()
+            rules["names"].get(name := p.stem.removeprefix("php_"), name): p.relative_to(root).as_posix()
             for p in sorted((root / layout["ext_dir"]).iterdir())
             if p.suffix in (".so", ".dll") and (p.suffix == ".so" or p.name.startswith("php_"))
         }

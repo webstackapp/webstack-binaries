@@ -53,7 +53,7 @@ class Check:
         self.layout = self.build["layout"]
         self.count = 0
         # No PATH: a build cannot use programs or DLL files of the system.
-        self.env = {k: v for k, v in os.environ.items() if k in ("SystemRoot", "TEMP", "TMP", "HOME", "LANG")}
+        self.env = {k: v for k, v in os.environ.items() if k in ("SYSTEMROOT", "TEMP", "TMP", "HOME", "LANG")}
 
     def equal(self, name, found, wanted):
         if found != wanted:
@@ -326,7 +326,8 @@ class Check:
             "opcache.enable_cli = 1",
         ]
         path = self.folder / name
-        path.write_text("\n".join(lines) + "\n", "utf-8")
+        # PHP reads php.ini in the code page of Windows (D-056).
+        path.write_text("\n".join(lines) + "\n", "mbcs" if WINDOWS else "utf-8")
         return path
 
     def _start_errors(self):

@@ -12,11 +12,13 @@ from .common import ROOT, Failure, fetch, read_json
 
 # The first has the oldest C library that the app supports (D-028, D-080).
 CONTAINERS = {
-    "public.ecr.aws/docker/library/ubuntu:22.04": "apt-get update -qq && apt-get install -qqy --no-install-recommends python3 ca-certificates",
-    "public.ecr.aws/docker/library/debian:12": "apt-get update -qq && apt-get install -qqy --no-install-recommends python3 ca-certificates",
-    "public.ecr.aws/docker/library/archlinux:latest": "pacman -Sy --noconfirm python ca-certificates",
-    "public.ecr.aws/docker/library/fedora:latest": "dnf install -qy python3 ca-certificates",
+    "ubuntu:22.04": "apt-get update -qq && apt-get install -qqy --no-install-recommends python3 ca-certificates",
+    "debian:12": "apt-get update -qq && apt-get install -qqy --no-install-recommends python3 ca-certificates",
+    "archlinux:latest": "pacman -Sy --noconfirm python ca-certificates",
+    "fedora:latest": "dnf install -qy python3 ca-certificates",
 }
+# Each registry refuses some downloads when the address of a runner had too many.
+REGISTRIES = ("mirror.gcr.io/library/", "docker.io/library/", "public.ecr.aws/docker/library/")
 
 
 def test(folder, containers=()):
@@ -38,14 +40,27 @@ def test(folder, containers=()):
                 raise Failure("\n".join(bad))
 
 
+def _pull(image):
+    errors = []
+    for registry in REGISTRIES:
+        result = subprocess.run(["docker", "pull", "-q", registry + image], capture_output=True, text=True)
+        if result.returncode == 0:
+            return registry + image, None
+        errors.append(result.stderr.strip())
+    return None, "\n".join(errors)
+
+
 def _in_container(image, folder, root, check):
+    local, error = _pull(image)
+    if error:
+        return image, error
     mounts = [f"{folder / 'item.json'}:/item.json:ro", f"{check.parent}:/tests:ro", f"{root}:/opt/web stack/build:ro"]
     options = [o for m in mounts for o in ("-v", m)]
     prepare = f"({CONTAINERS[image]}) > /tmp/log 2>&1 || {{ cat /tmp/log; exit 1; }}"
     script = f"{prepare}; exec python3 /tests/check.py /item.json '/opt/web stack/build'"
     for _ in range(2):  # a download from the mirror of the distribution can fail
         result = subprocess.run(
-            ["docker", "run", "--rm", *options, image, "sh", "-c", script], capture_output=True, text=True
+            ["docker", "run", "--rm", *options, local, "sh", "-c", script], capture_output=True, text=True
         )
         if result.returncode == 0:
             print(f"{image}: {result.stdout.strip()}", flush=True)
