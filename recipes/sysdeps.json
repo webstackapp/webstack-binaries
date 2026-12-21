@@ -1,0 +1,20 @@
+[
+  {
+    "id": "vcredist-x64",
+    "name": "Microsoft Visual C++ 2015-2026 Redistributable (x64)",
+    "check": {
+      "files": [
+        "%SystemRoot%\\System32\\vcruntime140.dll",
+        "%SystemRoot%\\System32\\vcruntime140_1.dll",
+        "%SystemRoot%\\System32\\msvcp140.dll"
+      ],
+      "min_file_version": "14.0"
+    },
+    "install": {
+      "url": "https://aka.ms/vc14/vc_redist.x64.exe",
+      "verify": { "authenticode_subject": "Microsoft Corporation" },
+      "args": ["/install", "/passive", "/norestart"],
+      "admin": true
+    }
+  }
+]

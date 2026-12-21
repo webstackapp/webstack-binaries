@@ -1,0 +1,83 @@
+"""Tests an item in the same way as the app installs it."""
+
+import os
+import subprocess
+import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from .build import unpack
+from .common import ROOT, Failure, fetch, read_json
+
+# The first has the oldest C library that the app supports (D-028, D-080).
+CONTAINERS = {
+    "public.ecr.aws/docker/library/ubuntu:22.04": "apt-get update -qq && apt-get install -qqy --no-install-recommends python3 ca-certificates",
+    "public.ecr.aws/docker/library/debian:12": "apt-get update -qq && apt-get install -qqy --no-install-recommends python3 ca-certificates",
+    "public.ecr.aws/docker/library/archlinux:latest": "pacman -Sy --noconfirm python ca-certificates",
+    "public.ecr.aws/docker/library/fedora:latest": "dnf install -qy python3 ca-certificates",
+}
+
+
+def test(folder, containers=()):
+    folder = Path(folder).resolve()
+    item = read_json(folder / "item.json")
+    # The app data folder can have spaces, and on Windows other characters (D-056).
+    name = "ws tëst " if sys.platform == "win32" else "ws test "
+    with tempfile.TemporaryDirectory(prefix=name, ignore_cleanup_errors=True) as work:
+        os.chmod(work, 0o755)
+        root = Path(work).resolve() / "build"
+        root.mkdir()
+        install(item, folder, root)
+        check = ROOT / "tests/check.py"
+        subprocess.run([sys.executable, check, folder / "item.json", root], check=True)
+        if containers:
+            with ThreadPoolExecutor() as pool:
+                results = list(pool.map(lambda image: _in_container(image, folder, root, check), containers))
+            if bad := [f"--- {i}\n{text}" for i, text in results if text]:
+                raise Failure("\n".join(bad))
+
+
+def _in_container(image, folder, root, check):
+    mounts = [f"{folder / 'item.json'}:/item.json:ro", f"{check.parent}:/tests:ro", f"{root}:/opt/web stack/build:ro"]
+    options = [o for m in mounts for o in ("-v", m)]
+    prepare = f"({CONTAINERS[image]}) > /tmp/log 2>&1 || {{ cat /tmp/log; exit 1; }}"
+    script = f"{prepare}; exec python3 /tests/check.py /item.json '/opt/web stack/build'"
+    for _ in range(2):  # a download from the mirror of the distribution can fail
+        result = subprocess.run(
+            ["docker", "run", "--rm", *options, image, "sh", "-c", script], capture_output=True, text=True
+        )
+        if result.returncode == 0:
+            print(f"{image}: {result.stdout.strip()}", flush=True)
+            return image, None
+        if "FAILED:" in result.stdout + result.stderr:
+            break
+    return image, result.stdout + result.stderr
+
+
+def install(item, folder, root):
+    """Unpacks the artifacts in their order, and writes the real path in the
+    files of conda (catalog.md A.5)."""
+    for artifact in item["build"]["artifacts"]:
+        file = folder / Path(artifact["url"]).name
+        if not file.is_file():
+            data = fetch(artifact["url"], artifact["sha256"])
+            file = root.parent / file.name
+            file.write_bytes(data.read_bytes())
+        unpack(file, root / artifact["target"], artifact["strip"])
+        for entry in artifact.get("relocate", []):
+            path, old, new = root / entry["path"], entry["placeholder"].encode(), str(root).encode()
+            data = path.read_bytes()
+            if entry["mode"] == "text":
+                path.write_bytes(data.replace(old, new))
+            else:
+                path.write_bytes(_replace_in_strings(data, old, new))
+
+
+def _replace_in_strings(data, old, new):
+    """Each C string keeps its length: it gets zero bytes at the end."""
+    parts = data.split(b"\0")
+    for number, part in enumerate(parts):
+        if old in part:
+            parts[number] = part.replace(old, new).ljust(len(part), b"\0")
+    return b"\0".join(parts)

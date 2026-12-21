@@ -1,0 +1,233 @@
+"""Unit tests of the build tools: `python -m unittest discover tests`."""
+
+import struct
+import sys
+import tempfile
+import unittest
+from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+
+from wsb import build, catalog, conda, deb, detect, pe, recipe, test  # noqa: E402
+from wsb.common import PLATFORMS, Failure, read_json, version_key, write_json  # noqa: E402
+
+NOW = datetime(2026, 12, 21, 3, 0, tzinfo=UTC)
+
+
+def item(version="8.4.29", revision=1, platform="linux-x64", line="8.4", package="php"):
+    target = recipe.target(package, line, platform)
+    record = {"name": package, "version": version, "url": "https://example.org/a", "sha256": "a" * 64}
+    artifact = {
+        "role": "main",
+        "url": "https://example.org/a.tar.zst",
+        "size": 1,
+        "unpacked_size": 1,
+        "sha256": "a" * 64,
+        "format": "tar.zst",
+        "strip": 0,
+        "target": ".",
+    }
+    return {
+        "key": target.key,
+        "package": package,
+        "line": line,
+        "platform": platform,
+        "tag": f"{package}-{version}-{revision}",
+        "lock": {"version": version, "main": [package], "inputs": [record], "used": [package]},
+        "components": {package: {"version": version, "licence": "MIT"}},
+        "build": {
+            "version": version,
+            "revision": revision,
+            "requires": [],
+            "artifacts": [artifact],
+            "layout": {"server": "bin/a"},
+            "licences": ["MIT"],
+            "notices": "LICENSES",
+            "source": {"lock": build.lock_path(target)},
+        },
+    }
+
+
+class Recipes(unittest.TestCase):
+    def test_each_target_has_a_method_and_a_layout(self):
+        for target in recipe.targets():
+            with self.subTest(target.key):
+                self.assertTrue(callable(build.method(target).build))
+                self.assertTrue(target.settings["layout"])
+                self.assertIn(target.recipe["kind"], ("runtime", "server", "tool"))
+
+    def test_lines_that_a_system_does_not_have(self):
+        self.assertEqual([t.platform for t in recipe.targets("php", "7.0")], ["darwin-arm64", "windows-x64"])
+
+    def test_licence_gate(self):
+        php = recipe.load("php")
+        recipe.check_licences(php, {"gmp": "LGPL-3.0-or-later OR GPL-2.0-or-later", "a": "MIT AND (Zlib)"})
+        for bad in ("GPL-2.0-or-later", "MIT AND GPL-3.0-only", "GPL-2.0-only OR MIT"):
+            with self.subTest(bad), self.assertRaises(Failure):
+                recipe.check_licences(php, {"part": bad})
+
+    def test_no_php_licence_is_gpl_only(self):
+        self.assertEqual([i for i in recipe.load("php")["licences"] if i.startswith("GPL") and " WITH " not in i], [])
+
+
+class Versions(unittest.TestCase):
+    def test_version_key(self):
+        self.assertLess(version_key("8.3.9"), version_key("8.3.10"))
+
+    def test_debian_versions(self):
+        ordered = ["1.0~rc1-1", "1.0-1", "1.0-1ubuntu1", "1.0-1ubuntu10", "1.0a-1", "1.1-1", "1:0.1-1"]
+        for older, newer in zip(ordered, ordered[1:], strict=False):
+            self.assertEqual((deb.compare(older, newer), deb.compare(newer, older)), (-1, 1), (older, newer))
+
+
+class Detect(unittest.TestCase):
+    def lock(self, php="1", library="1", unused="1"):
+        inputs = [{"name": n, "version": v, "sha256": v} for n, v in (("php", php), ("zlib", library), ("doc", unused))]
+        return {"main": ["php"], "inputs": inputs, "used": ["php", "zlib"]}
+
+    def test_what_starts_a_build(self):
+        today = date(2026, 12, 21)
+        recent, old = today - timedelta(29), today - timedelta(30)
+        for new, built, wanted in (
+            (self.lock(), old, False),
+            (self.lock(php="2"), recent, True),
+            (self.lock(library="2"), recent, False),
+            (self.lock(library="2"), old, True),
+            (self.lock(unused="2"), old, False),
+        ):
+            self.assertEqual(detect.changed(self.lock(), new, built, today), wanted, (new, built))
+
+    def test_revision(self):
+        with tempfile.TemporaryDirectory() as folder:
+            data = Path(folder)
+            catalog.update(data, [item(revision=1), item(revision=2, platform="darwin-arm64")], NOW)
+            catalogs = {p: catalog.load(data, p) for p in PLATFORMS}
+            for platform, version, wanted in (
+                ("linux-x64", "8.4.29", 3),
+                ("windows-x64", "8.4.29", 1),
+                ("linux-x64", "8.4.30", 1),
+            ):
+                found = detect.revision(catalogs, recipe.target("php", "8.4", platform), version)
+                self.assertEqual(found, wanted, (platform, version))
+
+
+class Catalog(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.data = Path(folder.name)
+
+    def line(self, platform="linux-x64", package="php", line="8.4"):
+        [entry] = [p for p in catalog.load(self.data, platform)["packages"] if p["id"] == package]
+        return next(part for part in entry["lines"] if part["line"] == line)
+
+    def test_adds_a_build(self):
+        self.assertEqual(catalog.update(self.data, [item()], NOW), ["linux-x64"])
+        new = catalog.load(self.data, "linux-x64")
+        self.assertEqual(
+            (new["sequence"], new["generated"], new["expires"]), (1, "2026-12-21T03:00:00Z", "2027-01-20T03:00:00Z")
+        )
+        self.assertEqual(self.line()["builds"][0]["date"], "2026-12-21")
+        self.assertEqual(self.line(line="7.0")["status"], "unavailable")
+        lock = read_json(self.data / "locks/linux-x64/php-8.4.json")
+        self.assertEqual((lock["used"], lock["components"]["php"]["licence"]), (["php"], "MIT"))
+        catalog.write_licences(self.data)
+        self.assertIn("| php | 8.4.29 | MIT |", (self.data / "LICENCES.md").read_text())
+
+    def test_signs_again_only_when_it_is_time(self):
+        catalog.update(self.data, [item()], NOW)
+        self.assertEqual(catalog.update(self.data, [], NOW + timedelta(5)), [])
+        self.assertEqual(catalog.update(self.data, [], NOW + timedelta(6)), ["linux-x64"])
+        self.assertEqual(catalog.load(self.data, "linux-x64")["sequence"], 2)
+
+    def test_status_follows_the_dates(self):
+        for days, status in ((0, "active"), (20, "security"), (2 * 365 + 20, "eol")):
+            catalog.update(self.data, [item()], NOW + timedelta(days))
+            self.assertEqual(self.line()["status"], status)
+
+    def test_keeps_an_old_build_for_a_year(self):
+        catalog.update(self.data, [item("8.4.1")], NOW - timedelta(800))
+        catalog.update(self.data, [item("8.4.2")], NOW - timedelta(100))
+        catalog.update(self.data, [item("8.4.3")], NOW)
+        self.assertEqual([b["version"] for b in self.line()["builds"]], ["8.4.3", "8.4.2", "8.4.1"])
+        catalog.update(self.data, [], NOW + timedelta(300))
+        self.assertEqual([b["version"] for b in self.line()["builds"]], ["8.4.3", "8.4.2"])
+
+    def test_keeps_only_the_newest_build_of_a_vendor_that_deletes_files(self):
+        for version in ("2.4.1", "2.4.2"):
+            catalog.update(self.data, [item(version, 1, "windows-x64", "2.4", "apache")], NOW)
+        self.assertEqual([b["version"] for b in self.line("windows-x64", "apache", "2.4")["builds"]], ["2.4.2"])
+        self.assertEqual(catalog.load(self.data, "windows-x64")["sysdeps"][0]["id"], "vcredist-x64")
+
+    def test_schema_refuses_a_bad_build(self):
+        for field, value in (
+            ("version", "8.4-beta"),
+            ("revision", 0),
+            ("artifacts", []),
+            ("layout", {"php": "../php"}),
+        ):
+            bad = item()
+            bad["build"][field] = value
+            with self.subTest(field), self.assertRaises(Failure):
+                catalog.update(self.data, [bad], NOW)
+
+
+class Files(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.folder = Path(folder.name)
+
+    def test_conda_path_in_a_binary_file_keeps_the_length(self):
+        old = b"/build/placehold_placehold_placehold"
+        data = b"\x01\0" + old + b"/etc/a.conf\0" + old + b":" + old + b"\0end"
+        new = test._replace_in_strings(data, old, b"/data/web stack")
+        self.assertEqual(len(new), len(data))
+        strings = [s for s in new.split(b"\0") if s]
+        self.assertEqual(strings, [b"\x01", b"/data/web stack/etc/a.conf", b"/data/web stack:/data/web stack", b"end"])
+
+    def test_conda_sources(self):
+        recipe_folder = self.folder / "info/recipe"
+        (recipe_folder / "patches").mkdir(parents=True)
+        (recipe_folder / "patches/fix.patch").write_text("")
+        sha256 = "0" * 64
+        (recipe_folder / "meta.yaml").write_text(
+            f"package:\n  name: a\nsource:\n  - url:\n      - http://a.org/a.tar.gz\n      - https://b.org/a.tar.gz\n"
+            f"    sha256: {sha256}\n    patches:\n      - patches/fix.patch\n  - url: https://a.org/b.tar.gz\n"
+            f"    sha256: '{sha256}'\nbuild:\n  number: 1\n"
+        )
+        files, urls = conda._sources(self.folder)[:2], conda._sources(self.folder)[2:]
+        self.assertEqual([f["file"].name for f in files], ["meta.yaml", "fix.patch"])
+        self.assertEqual([u["url"] for u in urls], ["http://a.org/a.tar.gz", "https://a.org/b.tar.gz"])
+        self.assertEqual(urls[0]["mirrors"], ["https://b.org/a.tar.gz"])
+
+    def test_the_linker_version(self):
+        header = bytearray(0x100)
+        header[:2] = b"MZ"
+        struct.pack_into("<I", header, 0x3C, 0x80)
+        header[0x80:0x84] = b"PE\0\0"
+        header[0x80 + 26 : 0x80 + 28] = bytes([14, 44])
+        self.assertEqual(pe.linker(bytes(header) + b"VCRUNTIME140.dll"), ((14, 44), True))
+        self.assertEqual(pe.linker(b"text"), ((0, 0), False))
+
+    def test_an_archive_has_the_same_content_each_time(self):
+        out = self.folder / "work/out"
+        (out / "bin").mkdir(parents=True)
+        (out / "bin/a").write_text("a")
+        (out / "bin/a").chmod(0o755)
+        hashes = []
+        for number in range(2):
+            dest = self.folder / str(number)
+            dest.mkdir()
+            hashes.append(build._pack(out, dest, "a-1-1", "a-1-1-linux-x64", addon=True)["sha256"])
+            (out / "bin/a").touch()
+        self.assertEqual(*hashes)
+
+    def test_json_files_end_with_a_new_line(self):
+        write_json(self.folder / "a/b.json", {"é": 1})
+        self.assertEqual((self.folder / "a/b.json").read_bytes(), '{\n  "é": 1\n}\n'.encode())
+
+
+if __name__ == "__main__":
+    unittest.main()

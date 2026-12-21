@@ -1,0 +1,216 @@
+# Finds new versions, builds and tests them, and publishes the signed catalog.
+#
+# A pull request builds and tests a sample, with no secrets and no publish step.
+# The label `build-all` builds all lines.
+name: pipeline
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Only this package, for example php
+      line:
+        description: Only this line, for example 8.5
+      platform:
+        description: Only this platform, for example linux-x64
+      force:
+        description: Build also what has no change
+        type: boolean
+        default: false
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+    paths:
+      - .github/workflows/pipeline.yml
+      - keys/upstream/**
+      - recipes/**
+      - schema/**
+      - tests/**
+      - tools/**
+
+permissions:
+  contents: read
+
+# Two runs must not publish at the same time. Other labels than `build-all` must
+# not stop the run of the pull request.
+concurrency:
+  group: >-
+    pipeline-${{ github.event_name != 'pull_request' && 'publish'
+    || github.event.action == 'labeled' && github.event.label.name != 'build-all' && github.run_id
+    || github.event.number }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PYTHONPATH: tools
+  PYTHONUTF8: "1"
+
+jobs:
+  detect:
+    if: github.event.action != 'labeled' || github.event.label.name == 'build-all'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      items: ${{ steps.detect.outputs.items }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Get the published data
+        run: scripts/data-branch.sh data
+      - name: Find the builds
+        id: detect
+        run: |
+          options=(--data data --plan plan)
+          if [ "$EVENT" = pull_request ]; then
+            options+=(--force)
+            [ "$ALL" = true ] || options+=(--sample)
+          else
+            options+=(--package "$PACKAGE" --line "$LINE" --platform "$PLATFORM")
+            [ "$FORCE" != true ] || options+=(--force)
+          fi
+          python -m wsb detect "${options[@]}"
+        env:
+          EVENT: ${{ github.event_name }}
+          ALL: ${{ contains(github.event.pull_request.labels.*.name, 'build-all') }}
+          PACKAGE: ${{ inputs.package }}
+          LINE: ${{ inputs.line }}
+          PLATFORM: ${{ inputs.platform }}
+          FORCE: ${{ inputs.force }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: plan
+          path: plan
+          retention-days: 3
+
+  item:
+    name: ${{ matrix.item.key }}
+    needs: detect
+    if: needs.detect.outputs.items != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix:
+        item: ${{ fromJSON(needs.detect.outputs.items) }}
+    runs-on: ${{ matrix.item.runner }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      KEY: ${{ matrix.item.key }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: plan
+          path: plan
+      - name: Install patchelf
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -qqy patchelf
+      - name: Build
+        run: python -m wsb build --plan plan --key "$KEY" --out item
+      - name: Test
+        run: python -m wsb test --out item ${{ runner.os == 'Linux' && '--containers' || '' }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: item-${{ matrix.item.key }}
+          path: item
+          retention-days: 3
+          compression-level: 0
+
+  # Also runs when some items failed: the good items do not wait for them. It
+  # also signs a catalog again before it expires.
+  publish:
+    needs: [detect, item]
+    if: ${{ !cancelled() && needs.detect.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    environment: catalog
+    timeout-minutes: 120
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: plan
+          path: plan
+      - name: Get the published data
+        run: scripts/data-branch.sh data
+      - name: Upload the builds and write the catalogs
+        run: python -m wsb publish --plan plan --data data --run "$GITHUB_RUN_ID"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      # Ubuntu has only minisign 0.11, which cannot use SLH-DSA keys.
+      # Homebrew checks the SHA-256 of the download.
+      - name: Install minisign 2
+        run: |
+          /home/linuxbrew/.linuxbrew/bin/brew install minisign
+          echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+      - name: Sign the catalogs
+        run: python -m wsb sign --data data
+        env:
+          MINISIGN_KEY: ${{ secrets.MINISIGN_KEY }}
+      - name: Save the data
+        run: scripts/save-data-branch.sh data
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: data/site
+
+  pages:
+    needs: publish
+    if: ${{ !cancelled() && needs.publish.result == 'success' }}
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    timeout-minutes: 15
+    permissions:
+      id-token: write
+      pages: write
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  report:
+    needs: [detect, item, publish, pages]
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: needs.detect.result == 'success'
+        with:
+          name: plan
+          path: plan
+      - name: Update the issues
+        run: python -m wsb report --plan plan --run "$GITHUB_RUN_ID" --result "$RESULT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ (needs.detect.result == 'failure' || needs.publish.result == 'failure' || needs.pages.result == 'failure') && 'failure' || 'success' }}

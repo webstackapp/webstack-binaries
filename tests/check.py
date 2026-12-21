@@ -1,0 +1,384 @@
+"""Tests one unpacked build on the system that runs this script.
+
+    python check.py <item.json> <build folder>
+
+It has its own file, with no other import than the standard library of Python
+3.10, because it also runs in containers with an old system. It starts programs
+in the same way as the app: with absolute paths, from a path with a space."""
+
+import json
+import os
+import re
+import signal
+import socket
+import struct
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+WINDOWS = sys.platform == "win32"
+MACOS = sys.platform == "darwin"
+GLIBC = re.compile(
+    r"(lib(c|m|mvec|pthread|dl|rt|resolv|util|anl|BrokenLocale|nsl|thread_db)\.so\.\d+"
+    r"|(/\S+/)?ld-linux-x86-64\.so\.2|linux-vdso\.so\.1)$"
+)
+# Modules that the config files of the app load.
+APACHE_MODULES = """access_compat alias auth_basic authn_core authn_file authz_core authz_host authz_user autoindex deflate
+    dir env expires filter headers log_config mime negotiation proxy proxy_http remoteip rewrite setenvif proxy_fcgi
+    slotmem_shm proxy_balancer lbmethod_bybusyness""".split()
+
+
+def main():
+    item = json.loads(Path(sys.argv[1]).read_text("utf-8"))
+    root = Path(sys.argv[2]).resolve()
+    if not WINDOWS and os.getuid() == 0:
+        os.setgroups([])
+        os.setgid(1000)
+        os.setuid(1000)
+    with tempfile.TemporaryDirectory(prefix="ws check ", ignore_cleanup_errors=True) as folder:
+        os.environ["HOME"] = folder
+        test = Check(item, root, Path(folder).resolve())
+        test.libraries()
+        getattr(test, item["package"])()
+    print(f"{item['key']}: {test.count} checks passed", flush=True)
+
+
+class Check:
+    def __init__(self, item, root, folder):
+        self.build, self.root, self.folder = item["build"], root, folder
+        self.layout = self.build["layout"]
+        self.count = 0
+        # No PATH: a build cannot use programs or DLL files of the system.
+        self.env = {k: v for k, v in os.environ.items() if k in ("SystemRoot", "TEMP", "TMP", "HOME", "LANG")}
+
+    def equal(self, name, found, wanted):
+        if found != wanted:
+            raise SystemExit(f"FAILED: {name}\n  found:  {found}\n  wanted: {wanted}")
+        self.count += 1
+
+    def true(self, name, value, detail=""):
+        if not value:
+            raise SystemExit(f"FAILED: {name}\n{detail}")
+        self.count += 1
+
+    def run(self, *args, **options):
+        """Runs a program. It must end with 0 and have no error text."""
+        args = [str(a) for a in args]
+        result = subprocess.run(args, capture_output=True, env=self.env, timeout=120, **options)
+        text = result.stdout.decode("utf-8", "replace").replace("\r\n", "\n")
+        errors = result.stderr.decode("utf-8", "replace")
+        self.true(" ".join(args), result.returncode == 0, f"exit code {result.returncode}\n{text}\n{errors}")
+        self.errors = errors
+        return text
+
+    def path(self, key):
+        path = self.root / self.layout[key]
+        self.true(f"{key} is in the build", path.exists(), str(path))
+        return path
+
+    # --- Libraries: nothing from outside the build, only the system ---
+
+    def libraries(self):
+        if WINDOWS:
+            return  # `self.env` has no PATH, so a missing DLL stops the program.
+        for path in sorted(self.root.rglob("*")):
+            if path.is_symlink() or not path.is_file():
+                continue
+            with open(path, "rb") as f:
+                magic = f.read(4)
+            if magic == b"\x7fELF":
+                self._linked_elf(path)
+            elif magic == b"\xcf\xfa\xed\xfe":
+                self._linked_macho(path)
+
+    def _linked_elf(self, path):
+        result = subprocess.run(["ldd", path], capture_output=True, text=True)
+        if "not a dynamic executable" in result.stderr:
+            return
+        for line in result.stdout.splitlines():
+            name, _, goal = line.strip().partition(" => ")
+            name = name.split(" (")[0]
+            inside = goal and Path(goal.split(" (")[0]).resolve().is_relative_to(self.root)
+            if name != "statically linked" and not GLIBC.match(name) and not inside:
+                raise SystemExit(f"FAILED: {path} uses {line.strip()}")
+
+    def _linked_macho(self, path):
+        for line in self.run("otool", "-L", path).splitlines()[1:]:
+            name = line.strip().split(" (")[0]
+            if name.startswith("@loader_path/"):
+                self.true(f"{path} uses {name}", (path.parent / name.removeprefix("@loader_path/")).is_file())
+            elif not name.startswith(("/usr/lib/", "/System/")):
+                raise SystemExit(f"FAILED: {path} uses {name}")
+        self.run("codesign", "--verify", "--strict", path)
+
+    # --- Servers ---
+
+    def start(self, *args, port):
+        self.log = open(self.folder / "server.log", "wb")
+        options = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if WINDOWS else {"start_new_session": True}
+        self.server = subprocess.Popen(
+            [str(a) for a in args], stdout=self.log, stderr=self.log, env=self.env, cwd=self.folder, **options
+        )
+        end = time.monotonic() + 30
+        while time.monotonic() < end and self.server.poll() is None:
+            try:
+                socket.create_connection(("127.0.0.1", port), 1).close()
+                self.count += 1
+                return
+            except OSError:
+                time.sleep(0.1)
+        self.fail_server("the server does not start")
+
+    def fail_server(self, text):
+        self.server.kill()
+        self.server.wait()
+        logs = [p.read_text("utf-8", "replace") for p in self.folder.glob("*.log")]
+        raise SystemExit(f"FAILED: {text}\n" + "\n".join(logs))
+
+    def stop(self):
+        """Stops the server with the method of the catalog."""
+        method = self.layout.get("stop", {"method": "terminate" if WINDOWS else "signal"})["method"]
+        if method == "signal":
+            self.server.send_signal(signal.SIGTERM)
+        elif method == "event":
+            self._set_event(f"ap{self.server.pid}_shutdown")
+        else:
+            # The workers are child processes.
+            subprocess.run(["taskkill", "/T", "/F", "/PID", str(self.server.pid)], capture_output=True, check=True)
+        try:
+            code = self.server.wait(20)
+        except subprocess.TimeoutExpired:
+            self.fail_server("the server does not stop")
+        self.log.close()
+        if method != "terminate":
+            self.true("the server stops with no error", code in (0, -signal.SIGTERM), f"exit code {code}")
+
+    def _set_event(self, name):
+        import ctypes
+
+        kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel.OpenEventW.restype = ctypes.c_void_p
+        handle = kernel.OpenEventW(2, False, name)
+        self.true(f"the event {name}", handle)
+        kernel.SetEvent(ctypes.c_void_p(handle))
+        kernel.CloseHandle(ctypes.c_void_p(handle))
+
+    def get(self, port, path="/", headers=None):
+        request = urllib.request.Request(f"http://127.0.0.1:{port}{path}", headers=headers or {})
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        try:
+            with opener.open(request, timeout=30) as response:
+                return response.read(), response.headers
+        except OSError as e:
+            self.fail_server(f"GET {path}: {e}")
+
+    def site(self):
+        site = self.folder / "site"
+        (site / "sub").mkdir(parents=True)
+        (site / "index.html").write_text("<p>it works</p>\n" * 200)
+        return site
+
+    def nginx(self):
+        exe, port, site = self.path("server"), free_port(), self.site()
+        self.run(exe, "-v")
+        self.true("version", self.errors.strip().endswith(f"nginx/{self.build['version']}"), self.errors)
+        for folder in ("tmp", "logs"):
+            (self.folder / folder).mkdir()
+        temp = "".join(f'  {k}_temp_path "{posix(self.folder / "tmp" / k)}";\n' for k in NGINX_TEMP)
+        config = self.folder / "nginx.conf"
+        config.write_text(
+            f'daemon off;\npid "{posix(self.folder / "nginx.pid")}";\nerror_log "{posix(self.folder / "error.log")}";\n'
+            f"events {{}}\nhttp {{\n{temp}  access_log off;\n  gzip on;\n  server {{\n"
+            f'    listen 127.0.0.1:{port};\n    root "{posix(site)}";\n'
+            f"    set_real_ip_from 127.0.0.1;\n    real_ip_header X-Forwarded-For;\n"
+            f"    location /old {{ rewrite ^/old(.*)$ /index.html last; }}\n"
+            f"    location ~ \\.php$ {{ fastcgi_pass 127.0.0.1:9; }}\n"
+            f"    location /up/ {{ proxy_pass http://127.0.0.1:{port}/; }}\n  }}\n}}\n",
+            "utf-8",
+        )
+        args = [exe, "-e", self.folder / "error.log", "-p", self.folder, "-c", config]
+        self.run(*args, "-t")
+        self.start(*args, port=port)
+        self._pages(port, site)
+        self.equal("proxy", self.get(port, "/up/")[0], (site / "index.html").read_bytes())
+        self.stop()
+
+    def _pages(self, port, site):
+        """A file, a rewrite rule and compression."""
+        page = (site / "index.html").read_bytes()
+        self.equal("static file", self.get(port)[0], page)
+        self.equal("rewrite", self.get(port, "/old/x")[0], page)
+        headers = self.get(port, "/index.html", {"Accept-Encoding": "gzip"})[1]
+        self.equal("compression", headers.get("Content-Encoding"), "gzip")
+
+    def apache(self):
+        exe, port, site = self.path("server"), free_port(), self.site()
+        self.true("version", f"Apache/{self.build['version']} " in self.run(exe, "-v"))
+        modules = self.path("modules")
+        names = APACHE_MODULES if WINDOWS else ["mpm_event", "unixd", *APACHE_MODULES]
+        builtin = set(re.findall(r"mod_(\w+)\.c", self.run(exe, "-l")))
+        load = [n for n in names if n not in builtin]
+        (site / ".htaccess").write_text("RewriteEngine On\nRewriteRule ^old/ /index.html [L]\n")
+        (self.folder / "mime.types").write_text("text/html html\n")
+        config = self.folder / "httpd.conf"
+        config.write_text(
+            "".join(f'LoadModule {n}_module "{posix(modules)}/mod_{n}.so"\n' for n in load)
+            + f'ServerRoot "{posix(self.folder)}"\nServerName localhost\nListen 127.0.0.1:{port}\n'
+            f'PidFile "{posix(self.folder / "httpd.pid")}"\nErrorLog "{posix(self.folder / "error.log")}"\n'
+            f'DefaultRuntimeDir "{posix(self.folder)}"\nDocumentRoot "{posix(site)}"\nDirectoryIndex index.html\n'
+            f'TypesConfig "{posix(self.folder / "mime.types")}"\n'
+            f"AddOutputFilterByType DEFLATE text/html\n"
+            f'<Directory "{posix(site)}">\n  AllowOverride All\n  Options FollowSymLinks\n  Require all granted\n</Directory>\n',
+            "utf-8",
+        )
+        self.run(exe, "-f", config, "-t")
+        # On Windows, `-X` would leave out the parent process, which has the event.
+        self.start(exe, "-f", config, *([] if WINDOWS else ["-DFOREGROUND"]), port=port)
+        self._pages(port, site)
+        self.stop()
+
+    def caddy(self):
+        exe, port, site = self.path("server"), free_port(), self.site()
+        self.true("version", self.run(exe, "version").startswith(f"v{self.build['version']} "))
+        config = self.folder / "Caddyfile"
+        config.write_text(
+            f"{{\n  admin off\n  auto_https off\n  persist_config off\n}}\nhttp://127.0.0.1:{port} {{\n"
+            f'  root "{posix(site)}"\n  rewrite /old/* /index.html\n  encode gzip\n  file_server\n}}\n',
+            "utf-8",
+        )
+        args = ["--config", config, "--adapter", "caddyfile"]
+        self.run(exe, "validate", *args)
+        self.start(exe, "run", *args, port=port)
+        self._pages(port, site)
+        self.stop()
+
+    def certutil(self):
+        exe, database = self.path("certutil"), self.folder / "nssdb"
+        database.mkdir()
+        self.run(exe, "-d", f"sql:{database}", "-N", "--empty-password")
+        self.run(exe, "-d", f"sql:{database}", "-A", "-t", "C,,", "-n", "Test CA", "-i", HERE / "data/ca.pem")
+        listed = self.run(exe, "-d", f"sql:{database}", "-L")
+        self.true("the certificate is in the database", re.search(r"^Test CA +C,, *$", listed, re.M), listed)
+        self.run(exe, "-d", f"sql:{database}", "-D", "-n", "Test CA")
+
+    # --- PHP ---
+
+    def php(self):
+        php, version = self.path("php"), self.build["version"]
+        self.equal(
+            "version",
+            self.run(php, "-n", "-r", "echo PHP_MAJOR_VERSION, '.', PHP_MINOR_VERSION, '.', PHP_RELEASE_VERSION;"),
+            version,
+        )
+        extensions = self.build["extensions"]
+        shared = [e for e in extensions if e["type"] != "builtin"]
+        usual = self._ini("usual.ini", [e for e in shared if e["default"]])
+        every = self._ini("every.ini", shared)
+        for name, ini, wanted in (
+            ("usual", usual, [e for e in extensions if e.get("default", True)]),
+            ("all", every, extensions),
+        ):
+            loaded = self.run(php, "-c", ini, "-m").lower().replace("zend opcache", "opcache").split("\n")
+            self.equal(f"errors with the {name} extensions", self._start_errors(), "")
+            self.equal(f"the {name} extensions", sorted({e["name"] for e in wanted} - set(loaded)), [])
+        script = HERE / "data/check.php"
+        for ini in (usual, every):
+            text = self.run(php, "-c", ini, script)
+            self.true("check.php", text.endswith("all good\n"), text + self.errors + self._start_errors())
+
+        port = free_port()
+        if self.layout["fpm"]:
+            config = self.folder / "fpm.conf"
+            config.write_text(
+                f"[global]\ndaemonize = no\nerror_log = {self.folder}/fpm.log\n[www]\nlisten = 127.0.0.1:{port}\n"
+                "pm = static\npm.max_children = 2\n"
+            )
+            self.run(self.path("fpm"), "-c", usual, "-y", config, "-t")
+            self.start(self.path("fpm"), "-c", usual, "-y", config, "-F", port=port)
+        else:
+            self.start(self.path("cgi"), "-c", usual, "-b", f"127.0.0.1:{port}", port=port)
+        body = fastcgi(port, script)
+        self.true("check.php with FastCGI", body.endswith(b"all good\n"), body.decode("utf-8", "replace"))
+        self.stop()
+
+    def _ini(self, name, extensions):
+        lines = [f'extension_dir = "{posix(self.path("ext_dir"))}"']
+        for e in extensions:
+            lines.append(
+                f'{"zend_extension" if e["type"] == "zend" else "extension"} = "{posix(self.root / e["file"])}"'
+            )
+        cafile = self.path("cafile") if self.layout["cafile"] else next(p for p in SYSTEM_CA if p.is_file())
+        lines += [
+            f'openssl.cafile = "{posix(cafile)}"',
+            f'curl.cainfo = "{posix(cafile)}"',
+            f'error_log = "{posix(self.folder / "php-error.log")}"',
+            f'sys_temp_dir = "{posix(self.folder)}"',
+            "log_errors = On",
+            "display_startup_errors = On",
+            "display_errors = On",
+            "html_errors = Off",
+            "error_reporting = -1",
+            "date.timezone = UTC",
+            "opcache.enable_cli = 1",
+        ]
+        path = self.folder / name
+        path.write_text("\n".join(lines) + "\n", "utf-8")
+        return path
+
+    def _start_errors(self):
+        log = self.folder / "php-error.log"
+        return log.read_text("utf-8", "replace") if log.is_file() else ""
+
+
+NGINX_TEMP = ("client_body", "proxy", "fastcgi", "uwsgi", "scgi")
+SYSTEM_CA = [
+    Path(p) for p in ("/etc/ssl/certs/ca-certificates.crt", "/etc/pki/tls/certs/ca-bundle.crt", "/etc/ssl/cert.pem")
+]
+
+
+def posix(path):
+    return Path(path).as_posix()
+
+
+def free_port():
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+def fastcgi(port, script):
+    """The answer to one request (https://fastcgi-archives.github.io)."""
+
+    def record(kind, content):
+        return struct.pack("!BBHHBx", 1, kind, 1, len(content), 0) + content
+
+    params = {
+        "SCRIPT_FILENAME": posix(script),
+        "REQUEST_METHOD": "GET",
+        "SERVER_PROTOCOL": "HTTP/1.1",
+        "GATEWAY_INTERFACE": "CGI/1.1",
+    }
+    pairs = b"".join(
+        struct.pack("!BI", len(k), len(v) | 0x80000000) + k.encode() + v.encode() for k, v in params.items()
+    )
+    with socket.create_connection(("127.0.0.1", port), 60) as s:
+        begin = record(1, struct.pack("!HB5x", 1, 0))
+        s.sendall(begin + record(4, pairs) + record(4, b"") + record(5, b""))
+        data = b""
+        while chunk := s.recv(65536):
+            data += chunk
+    output = b""
+    while len(data) >= 8:
+        _, kind, _, length, padding = struct.unpack_from("!BBHHB", data)
+        if kind == 6:
+            output += data[8 : 8 + length]
+        data = data[8 + length + padding :]
+    return output.partition(b"\r\n\r\n")[2]
+
+
+if __name__ == "__main__":
+    main()

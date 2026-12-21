@@ -1,0 +1,137 @@
+id = "php"
+name = "PHP"
+kind = "runtime"
+licence = "PHP-3.01"
+
+# The licence gate (D-163). No GPL-only library can be in a PHP build.
+licences = [
+    "0BSD", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "BSD-3-Clause-Attribution", "BSL-1.0", "FTL", "GD",
+    "GPL-3.0-or-later WITH GCC-exception-3.1", "ICU", "IJG", "ISC", "LGPL-2.0-or-later", "LGPL-2.1-only",
+    "LGPL-2.1-or-later", "LGPL-3.0-or-later", "MIT", "MPL-2.0", "OLDAP-2.8", "PHP-3.01", "PostgreSQL",
+    "X11-distribute-modifications-variant", "Xdebug-1.03", "Zend-2.0", "Zlib", "blessing", "bzip2-1.0.6", "curl",
+    "libpng-2.0",
+]
+
+[extensions]
+# The order in which PHP must load the extensions that others need.
+first = ["opcache", "json", "mysqlnd", "pdo", "xml", "dom", "mbstring", "igbinary", "msgpack"]
+last = ["xdebug"]
+zend = ["opcache", "xdebug"]
+# Off in a new project.
+off = ["com_dotnet", "dba", "enchant", "ffi", "imap", "ldap", "odbc", "pdo_dblib", "pdo_odbc", "redis", "snmp", "xdebug"]
+# Not offered: they need a database client that is not in the build, or they are
+# for tests of PHP.
+hidden = ["dl_test", "interbase", "oci8*", "pdo_firebird", "pdo_oci", "phpdbg_webhelper", "zend_test"]
+
+# `security` is the end of the bug fixes, `eol` the end of all support
+# (https://www.php.net/supported-versions.php).
+[[line]]
+line = "8.5"
+security = 2027-12-31
+eol = 2029-12-31
+
+[[line]]
+line = "8.4"
+security = 2026-12-31
+eol = 2028-12-31
+
+[[line]]
+line = "8.3"
+security = 2025-12-31
+eol = 2027-12-31
+
+[[line]]
+line = "8.2"
+security = 2024-12-31
+eol = 2026-12-31
+
+[[line]]
+line = "8.1"
+security = 2023-11-25
+eol = 2025-12-31
+
+[[line]]
+line = "8.0"
+security = 2022-11-26
+eol = 2023-11-26
+
+[[line]]
+line = "7.4"
+security = 2021-11-28
+eol = 2022-11-28
+
+[[line]]
+line = "7.3"
+security = 2020-12-06
+eol = 2021-12-06
+
+[[line]]
+line = "7.2"
+security = 2019-11-30
+eol = 2020-11-30
+
+[[line]]
+line = "7.1"
+security = 2018-12-01
+eol = 2019-12-01
+unavailable.linux-x64 = "PHP 7.1 does not support OpenSSL 3, which the Linux builds use."
+
+[[line]]
+line = "7.0"
+security = 2018-01-04
+eol = 2019-01-10
+unavailable.linux-x64 = "PHP 7.0 does not support OpenSSL 3, which the Linux builds use."
+
+[platform.darwin-arm64]
+method = "brew"
+formula = "shivammathur/php/php@{line}"
+layout = { bin = "bin", php = "bin/php", fpm = "sbin/php-fpm", ext_dir = "ext", cafile = "share/cacert.pem" }
+
+[platform.darwin-arm64.addons]
+igbinary = "shivammathur/extensions/igbinary@{line}"
+msgpack = "shivammathur/extensions/msgpack@{line}"
+redis = "shivammathur/extensions/phpredis@{line}"
+xdebug = "shivammathur/extensions/xdebug@{line}"
+
+# Files of the bottles, and the folder that they go to.
+[platform.darwin-arm64.files]
+"bin/php" = "bin"
+"sbin/php-fpm" = "sbin"
+"lib/php/20*/*.so" = "ext"
+"*.so" = "ext"
+
+[platform.darwin-arm64.data.ca-certificates]
+"share/ca-certificates/cacert.pem" = "share/cacert.pem"
+
+[platform.linux-x64]
+method = "deb"
+repositories = ["ubuntu", "sury"]
+# The app makes the CA bundle from that of the system (D-131).
+layout = { bin = "bin", php = "bin/php", fpm = "sbin/php-fpm", ext_dir = "ext" }
+packages = [
+    "php{line}-cli", "php{line}-bcmath", "php{line}-common", "php{line}-curl", "php{line}-fpm", "php{line}-gd",
+    "php{line}-igbinary", "php{line}-intl", "php{line}-mbstring", "php{line}-msgpack", "php{line}-mysql",
+    "php{line}-pgsql", "php{line}-readline", "php{line}-redis", "php{line}-soap", "php{line}-sqlite3",
+    "php{line}-xdebug", "php{line}-xml", "php{line}-zip",
+]
+# From PHP 8.0, JSON is in the core. From PHP 8.5, OPcache too.
+optional = ["php{line}-json", "php{line}-opcache", "php{line}-sodium"]
+# GD links to these libraries for HEIF and TIFF files, for which PHP has no
+# function, and for a method to reduce the number of colours. They contain x265,
+# jbigkit and libimagequant, which are GPL only (D-163). The build replaces each
+# of them with a library whose functions only return this value. For 1, GD thinks
+# that libimagequant failed, and uses its own method.
+[platform.linux-x64.empty]
+"libheif.so.1" = 0
+"libimagequant.so.0" = 1
+"libtiff.so.5" = 0
+
+[platform.linux-x64.files]
+"usr/bin/php{line}" = "bin/php"
+"usr/sbin/php-fpm{line}" = "sbin/php-fpm"
+"usr/lib/php/20*/*.so" = "ext/"
+
+[platform.windows-x64]
+method = "winphp"
+extensions = ["igbinary", "redis"]
+layout = { bin = ".", php = "php.exe", cgi = "php-cgi.exe", ext_dir = "ext", cafile = "cacert.pem" }

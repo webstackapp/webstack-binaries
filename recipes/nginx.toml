@@ -1,0 +1,32 @@
+id = "nginx"
+name = "nginx"
+kind = "server"
+licence = "BSD-2-Clause"
+licences = ["Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "LGPL-2.1-only", "LGPL-2.1-or-later", "Zlib"]
+
+[[line]]
+line = "1"
+
+[platform.darwin-arm64]
+method = "brew"
+formula = "nginx"
+layout = { server = "bin/nginx", stop = { method = "signal" } }
+
+[platform.darwin-arm64.files]
+"bin/nginx" = "bin"
+
+[platform.linux-x64]
+method = "conda"
+package = "nginx"
+layout = { server = "sbin/nginx", stop = { method = "signal" } }
+
+[platform.linux-x64.files]
+"sbin/nginx" = "sbin/nginx"
+
+[platform.windows-x64]
+method = "vendor"
+index = "https://nginx.org/download/"
+file = 'nginx-(?P<version>[\d.]+)\.zip'
+notices = "https://nginx.org/LICENSE"
+strip = 1
+layout = { server = "nginx.exe", stop = { method = "terminate" } }
