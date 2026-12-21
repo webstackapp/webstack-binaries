@@ -10,12 +10,14 @@ from pathlib import Path
 from .build import unpack
 from .common import ROOT, Failure, fetch, read_json
 
-# The first has the oldest C library that the app supports (D-028, D-080).
+# The first has the oldest C library that the app supports (D-028, D-080). A
+# desktop always has the CA certificates and the time zones, but a container
+# not: PHP reads both from the system.
 CONTAINERS = {
-    "ubuntu:22.04": "apt-get update -qq && apt-get install -qqy --no-install-recommends python3 ca-certificates",
-    "debian:12": "apt-get update -qq && apt-get install -qqy --no-install-recommends python3 ca-certificates",
-    "archlinux:latest": "pacman -Sy --noconfirm python ca-certificates",
-    "fedora:latest": "dnf install -qy python3 ca-certificates",
+    "ubuntu:22.04": "apt-get update -qq && apt-get install -qqy --no-install-recommends python3 ca-certificates tzdata",
+    "debian:12": "apt-get update -qq && apt-get install -qqy --no-install-recommends python3 ca-certificates tzdata",
+    "archlinux:latest": "pacman -Sy --noconfirm python ca-certificates tzdata",
+    "fedora:latest": "dnf install -qy python3 ca-certificates tzdata",
 }
 # Each registry refuses some downloads when the address of a runner had too many.
 REGISTRIES = ("mirror.gcr.io/library/", "docker.io/library/", "public.ecr.aws/docker/library/")
