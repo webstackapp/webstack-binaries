@@ -137,6 +137,7 @@
         "cgi": { "type": ["string", "null"] },
         "ext_dir": { "$ref": "#/$defs/path" },
         "cafile": { "type": ["string", "null"] },
+        "openssl_conf": { "$ref": "#/$defs/path" },
         "server": { "$ref": "#/$defs/path" },
         "modules": { "$ref": "#/$defs/path" },
         "certutil": { "$ref": "#/$defs/path" },

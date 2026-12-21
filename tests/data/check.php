@@ -30,9 +30,10 @@ if (defined('PASSWORD_ARGON2ID')) {
 check('mail and exec', trim(shell_exec('echo ok')) === 'ok');
 
 if (has('openssl')) {
-    // Also shows that OpenSSL needs no configuration file at the path of the build.
     $key = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_RSA, 'private_key_bits' => 2048]);
     check('openssl key', $key !== false && openssl_pkey_export($key, $pem));
+    $request = openssl_csr_new(['commonName' => 'a.test'], $key);
+    check('openssl certificate', openssl_x509_export(openssl_csr_sign($request, null, $key, 1), $pem));
     check('openssl sign', openssl_sign('data', $signature, $key, OPENSSL_ALGO_SHA256));
     $tag = null;
     $text = openssl_encrypt('data', 'aes-256-gcm', str_repeat('k', 32), 0, str_repeat('i', 12), $tag);

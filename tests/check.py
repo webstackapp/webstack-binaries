@@ -269,6 +269,7 @@ class Check:
 
     def php(self):
         php, version = self.path("php"), self.build["version"]
+        self.env["OPENSSL_CONF"] = str(self.path("openssl_conf"))
         self.equal(
             "version",
             self.run(php, "-n", "-r", "echo PHP_MAJOR_VERSION, '.', PHP_MINOR_VERSION, '.', PHP_RELEASE_VERSION;"),

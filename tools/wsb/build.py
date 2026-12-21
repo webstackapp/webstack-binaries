@@ -11,7 +11,7 @@ import zipfile
 from pathlib import Path
 
 from .common import Failure, fetch, run, sha256_of, write_json
-from .recipe import check_licences, licence_ids
+from .recipe import RECIPES, check_licences, licence_ids
 
 REPOSITORY = "https://github.com/webstackapp/webstack-binaries"
 PHP_NOTICE = "This product includes PHP software, freely available from\n<http://www.php.net/software/>.\n"
@@ -43,6 +43,9 @@ def build(target, lock, revision, dest):
         vendor = target.settings["method"] == "vendor"
         artifacts = [_ready(a, dest, tag) for a in result.artifacts]
         if not vendor:
+            for source, goal in target.settings.get("own_files", {}).items():
+                (out / goal).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(RECIPES / "files" / source, out / goal)
             _write_notices(target, result.components, out / "LICENSES", release_url(tag, sources))
             artifacts.append(_pack(out, dest, tag, name, addon=bool(artifacts)))
             if result.relocate:

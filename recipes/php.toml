@@ -87,7 +87,8 @@ unavailable.linux-x64 = "PHP 7.0 does not support OpenSSL 3, which the Linux bui
 [platform.darwin-arm64]
 method = "brew"
 formula = "shivammathur/php/php@{line}"
-layout = { bin = "bin", php = "bin/php", fpm = "sbin/php-fpm", ext_dir = "ext", cafile = "share/cacert.pem" }
+layout = { bin = "bin", php = "bin/php", fpm = "sbin/php-fpm", ext_dir = "ext", cafile = "share/cacert.pem", openssl_conf = "share/openssl.cnf" }
+own_files = { "openssl.cnf" = "share/openssl.cnf" }
 
 [platform.darwin-arm64.addons]
 igbinary = "shivammathur/extensions/igbinary@{line}"
@@ -109,7 +110,8 @@ xdebug = "shivammathur/extensions/xdebug@{line}"
 method = "deb"
 repositories = ["ubuntu", "sury"]
 # The app makes the CA bundle from that of the system (D-131).
-layout = { bin = "bin", php = "bin/php", fpm = "sbin/php-fpm", ext_dir = "ext" }
+layout = { bin = "bin", php = "bin/php", fpm = "sbin/php-fpm", ext_dir = "ext", openssl_conf = "share/openssl.cnf" }
+own_files = { "openssl.cnf" = "share/openssl.cnf" }
 packages = [
     "php{line}-cli", "php{line}-bcmath", "php{line}-common", "php{line}-curl", "php{line}-fpm", "php{line}-gd",
     "php{line}-igbinary", "php{line}-intl", "php{line}-mbstring", "php{line}-msgpack", "php{line}-mysql",
@@ -136,4 +138,4 @@ optional = ["php{line}-json", "php{line}-opcache", "php{line}-sodium"]
 [platform.windows-x64]
 method = "winphp"
 extensions = ["igbinary", "redis"]
-layout = { bin = ".", php = "php.exe", cgi = "php-cgi.exe", ext_dir = "ext", cafile = "cacert.pem" }
+layout = { bin = ".", php = "php.exe", cgi = "php-cgi.exe", ext_dir = "ext", cafile = "cacert.pem", openssl_conf = "extras/ssl/openssl.cnf" }
