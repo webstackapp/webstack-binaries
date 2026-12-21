@@ -8,6 +8,7 @@ import shutil
 import tarfile
 import tempfile
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from .common import Failure, fetch, run, sha256_of, write_json
@@ -200,6 +201,8 @@ def _notices_from_sources(name, sources, work):
 
 
 def _download(source):
+    if not source["sha256"]:  # the cache knows a file by its hash
+        source["sha256"] = fetch(source["url"], None).name
     return fetch(source["url"], source["sha256"], mirrors=source.get("mirrors", ()))
 
 
@@ -207,6 +210,9 @@ def _pack_sources(components, lock, work, path):
     """All sources of the rehosted parts (D-062): `<part>/<file>`."""
     work.mkdir()
     write_json(work / "lock.json", lock)
+    remote = [s for c in components.values() for s in c["sources"] if "url" in s]
+    with ThreadPoolExecutor(6) as pool:
+        list(pool.map(_download, remote))  # to the cache
     with tarfile.open(path, "w") as archive:
         archive.add(work / "lock.json", "lock.json")
         for name, component in sorted(components.items()):
