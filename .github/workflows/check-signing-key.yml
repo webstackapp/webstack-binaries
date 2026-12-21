@@ -1,0 +1,31 @@
+# Checks that the secret MINISIGN_KEY agrees with keys/online.pub. Start it by
+# hand after a change of the key. The `catalog` environment permits only `main`.
+name: check-signing-key
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    environment: catalog
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Ubuntu has only minisign 0.11, which cannot use SLH-DSA keys.
+      # Homebrew checks the SHA-256 of the download.
+      - name: Install minisign 2
+        run: |
+          /home/linuxbrew/.linuxbrew/bin/brew install minisign
+          echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+
+      - name: Sign and verify a test file
+        run: scripts/check-signing-key.sh
+        env:
+          MINISIGN_KEY: ${{ secrets.MINISIGN_KEY }}

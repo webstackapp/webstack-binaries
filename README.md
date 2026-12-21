@@ -21,3 +21,6 @@ signature (SLH-DSA, `.minisig2`). The app has the public keys built in:
 
 The publish jobs sign with the online key. The backup key is offline. It is
 used only to replace a lost or leaked online key.
+
+The workflow `check-signing-key` checks that the online secret key agrees with
+`keys/online.pub`. Start it by hand after a change of the key.
