@@ -36,8 +36,10 @@ if (has('openssl')) {
     check('openssl certificate', openssl_x509_export(openssl_csr_sign($request, null, $key, 1), $pem));
     check('openssl sign', openssl_sign('data', $signature, $key, OPENSSL_ALGO_SHA256));
     $tag = null;
-    $text = openssl_encrypt('data', 'aes-256-gcm', str_repeat('k', 32), 0, str_repeat('i', 12), $tag);
-    check('openssl encrypt', openssl_decrypt($text, 'aes-256-gcm', str_repeat('k', 32), 0, str_repeat('i', 12), $tag) === 'data');
+    if (PHP_VERSION_ID >= 70100) {
+        $text = openssl_encrypt('data', 'aes-256-gcm', str_repeat('k', 32), 0, str_repeat('i', 12), $tag);
+        check('openssl encrypt', openssl_decrypt($text, 'aes-256-gcm', str_repeat('k', 32), 0, str_repeat('i', 12), $tag) === 'data');
+    }
     $page = file_get_contents('https://webstackapp.github.io/', false, stream_context_create(['http' => ['ignore_errors' => true]]));
     check('https', strlen($page) > 0);
 }

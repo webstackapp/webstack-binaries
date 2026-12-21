@@ -47,18 +47,27 @@ def _open(url, headers):
     return urllib.request.urlopen(request, timeout=60)
 
 
-def _retry(url, action):
+def _retry(urls, action):
+    """Calls `action` with each address. After an error that can go away, tries
+    the next address, and then all of them again."""
+    urls, errors = list(urls), {}
     for attempt in range(4):
-        try:
-            return action()
-        except urllib.error.HTTPError as e:
-            if e.code < 500 and e.code != 429:
-                raise Failure(f"{url}: HTTP {e.code}") from e
-            error = e
-        except OSError as e:
-            error = e
+        for url in list(urls):
+            try:
+                return action(url)
+            except urllib.error.HTTPError as e:
+                errors[url] = f"{url}: HTTP {e.code}"
+                if e.code < 500 and e.code != 429:
+                    urls.remove(url)
+            except OSError as e:
+                errors[url] = f"{url}: {e}"
+            except Failure as e:
+                errors[url] = str(e)
+                urls.remove(url)
+        if not urls:
+            break
         time.sleep(2 ** (attempt + 1))
-    raise Failure(f"{url}: {error}")
+    raise Failure("; ".join(errors.values()))
 
 
 @functools.cache
@@ -67,11 +76,11 @@ def _get(url, headers):
     if not url.startswith(("https://", "http://archive.ubuntu.com/")):
         raise Failure(f"not an HTTPS address: {url}")
 
-    def read():
+    def read(url):
         with _open(url, dict(headers)) as response:
             return response.read(), response.headers.get("Link", "")
 
-    return _retry(url, read)
+    return _retry([url], read)
 
 
 def get(url, headers=None):
@@ -113,13 +122,7 @@ def fetch(url, sha256, headers=None, mirrors=()):
         finally:
             Path(tmp).unlink(missing_ok=True)
 
-    errors = []
-    for source in (url, *mirrors):
-        try:
-            return _retry(source, functools.partial(read, source))
-        except Failure as e:
-            errors.append(str(e))
-    raise Failure("; ".join(errors))
+    return _retry([url, *mirrors], read)
 
 
 def sha256_of(path):

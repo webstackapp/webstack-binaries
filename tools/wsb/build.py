@@ -201,9 +201,14 @@ def _notices_from_sources(name, sources, work):
 
 
 def _download(source):
+    mirrors = list(source.get("mirrors", ()))
+    if source["url"].startswith("https://ftpmirror.gnu.org/"):
+        # It redirects to some mirror, and not each of them works.
+        path = source["url"].removeprefix("https://ftpmirror.gnu.org/").removeprefix("gnu/")
+        mirrors.insert(0, f"https://ftp.gnu.org/gnu/{path}")
     if not source["sha256"]:  # the cache knows a file by its hash
         source["sha256"] = fetch(source["url"], None).name
-    return fetch(source["url"], source["sha256"], mirrors=source.get("mirrors", ()))
+    return fetch(source["url"], source["sha256"], mirrors=mirrors)
 
 
 def _pack_sources(components, lock, work, path):

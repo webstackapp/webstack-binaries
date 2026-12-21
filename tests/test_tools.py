@@ -6,10 +6,11 @@ import tempfile
 import unittest
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
-from wsb import build, catalog, conda, deb, detect, pe, recipe, test  # noqa: E402
+from wsb import build, catalog, common, conda, deb, detect, pe, recipe, test  # noqa: E402
 from wsb.common import PLATFORMS, Failure, read_json, version_key, write_json  # noqa: E402
 
 NOW = datetime(2026, 12, 21, 3, 0, tzinfo=UTC)
@@ -79,6 +80,21 @@ class Versions(unittest.TestCase):
         ordered = ["1.0~rc1-1", "1.0-1", "1.0-1ubuntu1", "1.0-1ubuntu10", "1.0a-1", "1.1-1", "1:0.1-1"]
         for older, newer in zip(ordered, ordered[1:], strict=False):
             self.assertEqual((deb.compare(older, newer), deb.compare(newer, older)), (-1, 1), (older, newer))
+
+
+class Downloads(unittest.TestCase):
+    def test_tries_the_next_address(self):
+        tried = []
+
+        def action(url):
+            tried.append(url)
+            if len(tried) < 3:
+                raise OSError("timed out") if url == "a" else Failure("bad hash")
+            return url
+
+        with mock.patch("time.sleep"):
+            self.assertEqual(common._retry(["a", "b"], action), "a")
+        self.assertEqual(tried, ["a", "b", "a"])
 
 
 class Detect(unittest.TestCase):
