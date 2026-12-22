@@ -91,7 +91,7 @@ def _ready(artifact, dest, tag):
         name = Path(artifact["mirrors"][0]).name
         shutil.copyfile(artifact.pop("file"), dest / name)
         artifact["url"] = release_url(tag, name)
-    return {"role": artifact.pop("role"), "url": artifact.pop("url"), **artifact, "target": "."}
+    return {"role": artifact.pop("role"), "url": artifact.pop("url"), "target": ".", **artifact}
 
 
 def _layout(target):

@@ -1,6 +1,7 @@
 """Tests an item in the same way as the app installs it."""
 
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -9,7 +10,7 @@ from pathlib import Path
 
 from . import recipe
 from .build import method, unpack
-from .common import ROOT, Failure, fetch, read_json
+from .common import ROOT, Failure, fetch, get_json, read_json, write_json
 
 # The first has the oldest C library that the app supports (D-028, D-080). A
 # desktop always has the CA certificates and the time zones, but a container
@@ -23,8 +24,9 @@ CONTAINERS = {
 }
 # Each registry refuses some downloads when the address of a runner had too many.
 REGISTRIES = ("mirror.gcr.io/library/", "docker.io/library/", "public.ecr.aws/docker/library/")
-# The line of Node for the tests of the tools.
-NODE = "22"
+# The lines of Node and PHP for the tests of the tools.
+NODE, PHP = "22", "8.3"
+CATALOG = "https://webstackapp.github.io/webstack-binaries/catalog-{platform}.json"
 
 
 def test(folder, containers=()):
@@ -37,8 +39,11 @@ def test(folder, containers=()):
         root = Path(work).resolve() / "build"
         root.mkdir()
         install(item, folder, root)
-        if "commands" in item["build"]["layout"]:
+        programs = {c.get("with", "node") for c in item["build"]["layout"].get("commands", ())}
+        if "node" in programs:
             _install_node(item, root.parent / "node")
+        if "php" in programs:
+            _install_php(item, root.parent / "php")
         check = ROOT / "tests/check.py"
         subprocess.run([sys.executable, check, folder / "item.json", root], check=True)
         if containers:
@@ -57,6 +62,16 @@ def _install_node(item, root):
     unpack(file, root, target.settings["strip"])
 
 
+def _install_php(item, root):
+    """The newest published build."""
+    root.mkdir()
+    packages = get_json(CATALOG.format(platform=item["platform"]))["packages"]
+    lines = next(p["lines"] for p in packages if p["id"] == "php")
+    build = next(line["builds"][0] for line in lines if line["line"] == PHP)
+    install({"build": build}, root.parent, root / "build")
+    write_json(root / "item.json", {"build": build})
+
+
 def _pull(image):
     errors = []
     for registry in REGISTRIES:
@@ -72,8 +87,9 @@ def _in_container(image, folder, root, check):
     if error:
         return image, error
     mounts = [f"{folder / 'item.json'}:/item.json:ro", f"{check.parent}:/tests:ro", f"{root}:/opt/web stack/build:ro"]
-    if (node := root.parent / "node").is_dir():
-        mounts.append(f"{node}:/opt/web stack/node:ro")
+    for program in ("node", "php"):
+        if (root.parent / program).is_dir():
+            mounts.append(f"{root.parent / program}:/opt/web stack/{program}:ro")
     options = [o for m in mounts for o in ("-v", m)]
     prepare = f"({CONTAINERS[image]}) > /tmp/log 2>&1 || {{ cat /tmp/log; exit 1; }}"
     script = f"{prepare}; exec python3 /tests/check.py /item.json '/opt/web stack/build'"
@@ -98,7 +114,12 @@ def install(item, folder, root):
             data = fetch(artifact["url"], artifact["sha256"])
             file = root.parent / file.name
             file.write_bytes(data.read_bytes())
-        unpack(file, root / artifact["target"], artifact["strip"])
+        goal = root / artifact["target"]
+        if artifact["format"] == "file":
+            goal.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(file, goal)
+        else:
+            unpack(file, goal, artifact["strip"])
         for entry in artifact.get("relocate", []):
             path, old, new = root / entry["path"], entry["placeholder"].encode(), str(root).encode()
             data = path.read_bytes()

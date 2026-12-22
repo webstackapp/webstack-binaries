@@ -98,7 +98,10 @@
         "size": { "type": "integer", "minimum": 1 },
         "unpacked_size": { "type": "integer", "minimum": 1 },
         "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
-        "format": { "enum": ["tar.zst", "tar.xz", "tar.gz", "zip"] },
+        "format": {
+          "description": "With `file`, the artifact is one file that is not an archive, and `target` is its path.",
+          "enum": ["tar.zst", "tar.xz", "tar.gz", "zip", "file"]
+        },
         "strip": { "type": "integer", "minimum": 0 },
         "target": { "$ref": "#/$defs/path" },
         "relocate": {
