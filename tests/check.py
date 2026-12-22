@@ -28,7 +28,7 @@ GLIBC = re.compile(
 )
 # Modules that the config files of the app load.
 APACHE_MODULES = """access_compat alias auth_basic authn_core authn_file authz_core authz_host authz_user autoindex deflate
-    dir env expires filter headers log_config mime negotiation proxy proxy_http remoteip rewrite setenvif proxy_fcgi
+    dir env expires filter headers log_config mime negotiation proxy proxy_http remoteip rewrite setenvif ssl proxy_fcgi
     slotmem_shm proxy_balancer lbmethod_bybusyness""".split()
 
 
