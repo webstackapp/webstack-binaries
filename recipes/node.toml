@@ -1,0 +1,67 @@
+id = "node"
+name = "Node.js"
+kind = "runtime"
+licence = "MIT"
+licences = ["MIT"]
+
+# The long-term support lines. `security` is the start of the maintenance, `eol`
+# the end of all support (https://github.com/nodejs/release#release-schedule).
+[[line]]
+line = "26"
+security = 2027-10-20
+eol = 2029-04-30
+
+[[line]]
+line = "24"
+security = 2026-10-20
+eol = 2028-04-30
+
+[[line]]
+line = "22"
+security = 2025-10-21
+eol = 2027-04-30
+
+[[line]]
+line = "20"
+security = 2024-10-22
+eol = 2026-04-30
+
+[[line]]
+line = "18"
+security = 2023-10-18
+eol = 2025-04-30
+
+[[line]]
+line = "16"
+security = 2022-10-18
+eol = 2023-09-11
+
+[platform.darwin-arm64]
+method = "vendor"
+index = "https://nodejs.org/dist/latest-v{line}.x/SHASUMS256.txt"
+file = 'node-v(?P<version>[\d.]+)-darwin-arm64\.tar\.xz'
+url = "https://nodejs.org/dist/v{version}/node-v{version}-darwin-arm64.tar.xz"
+checksums = "https://nodejs.org/dist/v{version}/SHASUMS256.txt"
+notices = "https://github.com/nodejs/node/blob/v{version}/LICENSE"
+strip = 1
+layout = { node = "bin/node" }
+
+[platform.linux-x64]
+method = "vendor"
+index = "https://nodejs.org/dist/latest-v{line}.x/SHASUMS256.txt"
+file = 'node-v(?P<version>[\d.]+)-linux-x64\.tar\.xz'
+url = "https://nodejs.org/dist/v{version}/node-v{version}-linux-x64.tar.xz"
+checksums = "https://nodejs.org/dist/v{version}/SHASUMS256.txt"
+notices = "https://github.com/nodejs/node/blob/v{version}/LICENSE"
+strip = 1
+layout = { node = "bin/node" }
+
+[platform.windows-x64]
+method = "vendor"
+index = "https://nodejs.org/dist/latest-v{line}.x/SHASUMS256.txt"
+file = 'node-v(?P<version>[\d.]+)-win-x64\.zip'
+url = "https://nodejs.org/dist/v{version}/node-v{version}-win-x64.zip"
+checksums = "https://nodejs.org/dist/v{version}/SHASUMS256.txt"
+notices = "https://github.com/nodejs/node/blob/v{version}/LICENSE"
+strip = 1
+layout = { node = "node.exe" }

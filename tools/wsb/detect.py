@@ -79,10 +79,11 @@ def revision(catalogs, target, version):
 
 
 def sample():
-    """The targets for a pull request: all packages, but only the newest and the
-    oldest PHP on each platform."""
+    """The targets for a pull request: the newest and the oldest line of each
+    package on each platform."""
     chosen = []
     for platform in PLATFORMS:
-        php = recipe.targets("php", platform=platform)
-        chosen += [php[0], php[-1], *(t for t in recipe.targets(platform=platform) if t.package != "php")]
+        for package in recipe.packages():
+            lines = recipe.targets(package, platform=platform)
+            chosen += lines if len(lines) < 2 else [lines[0], lines[-1]]
     return chosen

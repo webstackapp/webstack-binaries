@@ -1,5 +1,7 @@
 """Unit tests of the build tools: `python -m unittest discover tests`."""
 
+import base64
+import hashlib
 import struct
 import sys
 import tempfile
@@ -10,7 +12,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
-from wsb import build, catalog, common, conda, deb, detect, pe, recipe, test  # noqa: E402
+from wsb import build, catalog, common, conda, deb, detect, pe, recipe, test, vendor  # noqa: E402
 from wsb.common import PLATFORMS, Failure, read_json, version_key, write_json  # noqa: E402
 
 NOW = datetime(2026, 12, 21, 3, 0, tzinfo=UTC)
@@ -95,6 +97,33 @@ class Downloads(unittest.TestCase):
         with mock.patch("time.sleep"):
             self.assertEqual(common._retry(["a", "b"], action), "a")
         self.assertEqual(tried, ["a", "b", "a"])
+
+
+class Vendor(unittest.TestCase):
+    def lock(self, checksums):
+        page = b'{"version":"4.19.0"}, {"version":"5.0.0"}'
+        path = self.folder / "file"
+        path.write_bytes(b"a")
+        with (
+            mock.patch.object(vendor, "get", lambda url: checksums if url.endswith("/4.19.0") else page),
+            mock.patch.object(vendor, "fetch", lambda url, sha256: path),
+        ):
+            return vendor.lock(recipe.target("yarn", "4", "linux-x64"))
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.folder = Path(folder.name)
+
+    def test_takes_the_newest_version_of_the_line(self):
+        digest = base64.b64encode(hashlib.sha512(b"a").digest())
+        lock = self.lock(b'"integrity":"sha512-' + digest + b'"')
+        self.assertEqual(lock["version"], "4.19.0")
+        self.assertTrue(lock["inputs"][0]["url"].endswith("/cli-dist-4.19.0.tgz"))
+
+    def test_refuses_a_file_with_a_different_checksum(self):
+        with self.assertRaises(Failure):
+            self.lock(b'"integrity":"sha512-AAAA"')
 
 
 class Detect(unittest.TestCase):

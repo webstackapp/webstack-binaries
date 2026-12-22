@@ -1,0 +1,72 @@
+id = "yarn"
+name = "Yarn"
+kind = "tool"
+licence = "BSD-2-Clause"
+licences = ["BSD-2-Clause"]
+
+[[line]]
+line = "4"
+
+# A newer line changes the lockfile of a project that uses Yarn 3.
+[[line]]
+line = "3"
+
+[line.darwin-arm64]
+index = "https://registry.npmjs.org/@yarnpkg/cli-dist/v3"
+
+[line.linux-x64]
+index = "https://registry.npmjs.org/@yarnpkg/cli-dist/v3"
+
+[line.windows-x64]
+index = "https://registry.npmjs.org/@yarnpkg/cli-dist/v3"
+
+[[line]]
+line = "1"
+
+[line.darwin-arm64]
+index = "https://registry.npmjs.org/yarn/latest"
+url = "https://registry.npmjs.org/yarn/-/yarn-{version}.tgz"
+checksums = "https://registry.npmjs.org/yarn/{version}"
+notices = "https://github.com/yarnpkg/yarn/blob/v{version}/LICENSE"
+
+[line.linux-x64]
+index = "https://registry.npmjs.org/yarn/latest"
+url = "https://registry.npmjs.org/yarn/-/yarn-{version}.tgz"
+checksums = "https://registry.npmjs.org/yarn/{version}"
+notices = "https://github.com/yarnpkg/yarn/blob/v{version}/LICENSE"
+
+[line.windows-x64]
+index = "https://registry.npmjs.org/yarn/latest"
+url = "https://registry.npmjs.org/yarn/-/yarn-{version}.tgz"
+checksums = "https://registry.npmjs.org/yarn/{version}"
+notices = "https://github.com/yarnpkg/yarn/blob/v{version}/LICENSE"
+
+[platform.darwin-arm64]
+method = "vendor"
+index = "https://registry.npmjs.org/@yarnpkg/cli-dist/latest"
+file = '"version":"(?P<version>[\d.]+)"'
+url = "https://registry.npmjs.org/@yarnpkg/cli-dist/-/cli-dist-{version}.tgz"
+checksums = "https://registry.npmjs.org/@yarnpkg/cli-dist/{version}"
+notices = "https://github.com/yarnpkg/berry/blob/@yarnpkg/cli/{version}/LICENSE.md"
+strip = 1
+layout = { commands = [{ name = "yarn", file = "bin/yarn.js", with = "node" }] }
+
+[platform.linux-x64]
+method = "vendor"
+index = "https://registry.npmjs.org/@yarnpkg/cli-dist/latest"
+file = '"version":"(?P<version>[\d.]+)"'
+url = "https://registry.npmjs.org/@yarnpkg/cli-dist/-/cli-dist-{version}.tgz"
+checksums = "https://registry.npmjs.org/@yarnpkg/cli-dist/{version}"
+notices = "https://github.com/yarnpkg/berry/blob/@yarnpkg/cli/{version}/LICENSE.md"
+strip = 1
+layout = { commands = [{ name = "yarn", file = "bin/yarn.js", with = "node" }] }
+
+[platform.windows-x64]
+method = "vendor"
+index = "https://registry.npmjs.org/@yarnpkg/cli-dist/latest"
+file = '"version":"(?P<version>[\d.]+)"'
+url = "https://registry.npmjs.org/@yarnpkg/cli-dist/-/cli-dist-{version}.tgz"
+checksums = "https://registry.npmjs.org/@yarnpkg/cli-dist/{version}"
+notices = "https://github.com/yarnpkg/berry/blob/@yarnpkg/cli/{version}/LICENSE.md"
+strip = 1
+layout = { commands = [{ name = "yarn", file = "bin/yarn.js", with = "node" }] }

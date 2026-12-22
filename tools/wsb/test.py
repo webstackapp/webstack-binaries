@@ -7,20 +7,24 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from .build import unpack
+from . import recipe
+from .build import method, unpack
 from .common import ROOT, Failure, fetch, read_json
 
 # The first has the oldest C library that the app supports (D-028, D-080). A
 # desktop always has the CA certificates and the time zones, but a container
-# not: PHP reads both from the system.
+# not: PHP reads both from the system. The package of the app installs libatomic
+# for Node.
 CONTAINERS = {
-    "ubuntu:22.04": "apt-get update -qq && apt-get install -qqy --no-install-recommends python3 ca-certificates tzdata",
-    "debian:12": "apt-get update -qq && apt-get install -qqy --no-install-recommends python3 ca-certificates tzdata",
-    "archlinux:latest": "pacman -Sy --noconfirm python ca-certificates tzdata",
-    "fedora:latest": "dnf install -qy python3 ca-certificates tzdata",
+    "ubuntu:22.04": "apt-get update -qq && apt-get install -qqy --no-install-recommends python3 ca-certificates tzdata libatomic1 libstdc++6",
+    "debian:12": "apt-get update -qq && apt-get install -qqy --no-install-recommends python3 ca-certificates tzdata libatomic1 libstdc++6",
+    "archlinux:latest": "pacman -Sy --noconfirm python ca-certificates tzdata libatomic libstdc++",
+    "fedora:latest": "dnf install -qy python3 ca-certificates tzdata libatomic libstdc++",
 }
 # Each registry refuses some downloads when the address of a runner had too many.
 REGISTRIES = ("mirror.gcr.io/library/", "docker.io/library/", "public.ecr.aws/docker/library/")
+# The line of Node for the tests of the tools.
+NODE = "22"
 
 
 def test(folder, containers=()):
@@ -33,6 +37,8 @@ def test(folder, containers=()):
         root = Path(work).resolve() / "build"
         root.mkdir()
         install(item, folder, root)
+        if "commands" in item["build"]["layout"]:
+            _install_node(item, root.parent / "node")
         check = ROOT / "tests/check.py"
         subprocess.run([sys.executable, check, folder / "item.json", root], check=True)
         if containers:
@@ -40,6 +46,15 @@ def test(folder, containers=()):
                 results = list(pool.map(lambda image: _in_container(image, folder, root, check), containers))
             if bad := [f"--- {i}\n{text}" for i, text in results if text]:
                 raise Failure("\n".join(bad))
+
+
+def _install_node(item, root):
+    """The tools need one for scripts. The oldest line that all of them accept."""
+    target = recipe.target("node", NODE, item["platform"])
+    [record] = method(target).lock(target)["inputs"]
+    file = root.parent / Path(record["url"]).name
+    file.write_bytes(fetch(record["url"], record["sha256"]).read_bytes())
+    unpack(file, root, target.settings["strip"])
 
 
 def _pull(image):
@@ -57,6 +72,8 @@ def _in_container(image, folder, root, check):
     if error:
         return image, error
     mounts = [f"{folder / 'item.json'}:/item.json:ro", f"{check.parent}:/tests:ro", f"{root}:/opt/web stack/build:ro"]
+    if (node := root.parent / "node").is_dir():
+        mounts.append(f"{node}:/opt/web stack/node:ro")
     options = [o for m in mounts for o in ("-v", m)]
     prepare = f"({CONTAINERS[image]}) > /tmp/log 2>&1 || {{ cat /tmp/log; exit 1; }}"
     script = f"{prepare}; exec python3 /tests/check.py /item.json '/opt/web stack/build'"

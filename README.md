@@ -28,10 +28,15 @@ No program is compiled here. The builds use the files of these sources:
 | Apache | Homebrew | Ubuntu 22.04 | Apache Lounge |
 | Caddy | Caddy release | Caddy release | Caddy release |
 | certutil (NSS) | Homebrew | Ubuntu 22.04 | |
+| Node.js | nodejs.org | nodejs.org | nodejs.org |
+| pnpm | npm registry, pnpm release | npm registry, pnpm release | npm registry, pnpm release |
+| Yarn | npm registry | npm registry | npm registry |
+| Bun | Bun release | Bun release | Bun release |
 
 For macOS and Linux, a build has the programs and all libraries that they need,
 with relative paths, so it works in each folder. The exception on Linux is the C
-library. The Windows files, and Caddy, stay as they are. Each release has the
+library. The Windows files, Caddy, Node.js and the package managers stay as they
+are. On Linux, Node.js also needs `libatomic` from the system. Each release has the
 source code of the parts in a `sources-*.tar` file.
 
 - `recipes/` says where each package comes from, and which licences its parts
