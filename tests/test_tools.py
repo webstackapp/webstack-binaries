@@ -125,6 +125,16 @@ class Vendor(unittest.TestCase):
         with self.assertRaises(Failure):
             self.lock(b'"integrity":"sha512-AAAA"')
 
+    def test_a_file_that_is_not_an_archive_keeps_its_name(self):
+        path = self.folder / "file"
+        path.write_bytes(b"<?php")
+        lock = {
+            "inputs": [{"name": "composer", "version": "2.9.1", "url": "https://a.org/composer.phar", "sha256": ""}]
+        }
+        with mock.patch.object(vendor, "fetch", lambda url, sha256: path):
+            [artifact] = vendor.build(recipe.target("composer", "2", "linux-x64"), lock, None, None).artifacts
+        self.assertEqual([artifact[k] for k in ("format", "target", "size", "strip")], ["file", "composer.phar", 5, 0])
+
 
 class Detect(unittest.TestCase):
     def lock(self, php="1", library="1", unused="1"):

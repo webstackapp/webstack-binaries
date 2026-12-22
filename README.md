@@ -32,10 +32,11 @@ No program is compiled here. The builds use the files of these sources:
 | pnpm | npm registry, pnpm release | npm registry, pnpm release | npm registry, pnpm release |
 | Yarn | npm registry | npm registry | npm registry |
 | Bun | Bun release | Bun release | Bun release |
+| Composer | getcomposer.org | getcomposer.org | getcomposer.org |
 
 For macOS and Linux, a build has the programs and all libraries that they need,
 with relative paths, so it works in each folder. The exception on Linux is the C
-library. The Windows files, Caddy, Node.js and the package managers stay as they
+library. The Windows files, Caddy, Node.js, Composer and the package managers stay as they
 are. On Linux, Node.js also needs `libatomic` from the system. Each release has the
 source code of the parts in a `sources-*.tar` file.
 

@@ -11,7 +11,8 @@ from urllib.parse import unquote, urljoin
 from . import pe
 from .common import Failure, Result, fetch, get, sha256_of, version_key
 
-FORMATS = {".tar.xz": "tar.xz", ".tar.gz": "tar.gz", ".tgz": "tar.gz", ".zip": "zip"}
+# One file that is not an archive has the format `file`.
+FORMATS = {".phar": "file", ".tar.xz": "tar.xz", ".tar.gz": "tar.gz", ".tgz": "tar.gz", ".zip": "zip"}
 
 
 def lock(target):
@@ -52,6 +53,8 @@ def build(target, lock, work, out):
         **describe(path, record["url"]),
         "strip": settings.get("strip", 0),
     }
+    if artifact["format"] == "file":
+        artifact["target"] = record["url"].rsplit("/", 1)[1]
     component = {
         "version": record["version"],
         "licence": target.recipe["licence"],
@@ -63,11 +66,13 @@ def build(target, lock, work, out):
 
 
 def describe(path, name):
-    """The catalog fields of an archive that has its final content."""
+    """The catalog fields of a file that has its final content."""
     form = next((form for ending, form in FORMATS.items() if name.endswith(ending)), None)
     if not form:
         raise Failure(f"{name} has a format that the app cannot unpack")
-    if form == "zip":
+    if form == "file":
+        unpacked = path.stat().st_size
+    elif form == "zip":
         with zipfile.ZipFile(path) as archive:
             unpacked = sum(i.file_size for i in archive.infolist())
     else:

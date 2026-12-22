@@ -1,0 +1,39 @@
+id = "composer"
+name = "Composer"
+kind = "tool"
+licence = "MIT"
+licences = ["MIT"]
+
+[[line]]
+line = "2"
+
+# The last line that works with PHP older than 7.2.5.
+[[line]]
+line = "2.2"
+
+[platform.darwin-arm64]
+method = "vendor"
+index = "https://getcomposer.org/download/"
+file = '/download/(?P<version>[\d.]+)/composer\.phar"'
+url = "https://getcomposer.org/download/{version}/composer.phar"
+checksums = "https://getcomposer.org/download/{version}/composer.phar.sha256sum"
+notices = "https://github.com/composer/composer/blob/{version}/LICENSE"
+layout = { commands = [{ name = "composer", file = "composer.phar", with = "php" }] }
+
+[platform.linux-x64]
+method = "vendor"
+index = "https://getcomposer.org/download/"
+file = '/download/(?P<version>[\d.]+)/composer\.phar"'
+url = "https://getcomposer.org/download/{version}/composer.phar"
+checksums = "https://getcomposer.org/download/{version}/composer.phar.sha256sum"
+notices = "https://github.com/composer/composer/blob/{version}/LICENSE"
+layout = { commands = [{ name = "composer", file = "composer.phar", with = "php" }] }
+
+[platform.windows-x64]
+method = "vendor"
+index = "https://getcomposer.org/download/"
+file = '/download/(?P<version>[\d.]+)/composer\.phar"'
+url = "https://getcomposer.org/download/{version}/composer.phar"
+checksums = "https://getcomposer.org/download/{version}/composer.phar.sha256sum"
+notices = "https://github.com/composer/composer/blob/{version}/LICENSE"
+layout = { commands = [{ name = "composer", file = "composer.phar", with = "php" }] }

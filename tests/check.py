@@ -316,15 +316,48 @@ class Check:
         self._shell("bunx --help")
         self._package("bun install", "bun run hello")
 
+    def composer(self):
+        folder = self.root.parent / "php"
+        php = Check(json.loads((folder / "item.json").read_text("utf-8")), folder / "build", self.folder)
+        php._ini("php.ini", [e for e in php.build["extensions"] if e.get("default") and e["type"] != "builtin"])
+        self.env.update(
+            {"PHPRC": str(self.folder), "PHP_INI_SCAN_DIR": "", "OPENSSL_CONF": str(php.path("openssl_conf"))}
+        )
+        self._commands(php=php.path("php"))
+        version = self._shell("composer --version --no-ansi")
+        self.true("version", version.startswith(f"Composer version {self.build['version']} "), version)
+        diagnose = self._shell("composer show --platform")
+        self.true("PHP extensions", all(re.search(rf"^ext-{e} ", diagnose, re.M) for e in ("openssl", "zip")), diagnose)
+
+        # A package from a folder, with no network.
+        (self.folder / "dep").mkdir()
+        (self.folder / "dep/composer.json").write_text('{"name": "test/dep", "autoload": {"files": ["dep.php"]}}')
+        (self.folder / "dep/dep.php").write_text("<?php function dep() { return 'it works'; }\n")
+        (self.folder / "app/hello.php").write_text("<?php require 'vendor/autoload.php'; echo dep(), PHP_EOL;\n")
+        repositories = [{"type": "path", "url": "../dep"}, {"packagist.org": False}]
+        package = {
+            "repositories": repositories,
+            "require": {"test/dep": "@dev"},
+            "scripts": {"hello": "@php hello.php"},
+        }
+        (self.folder / "app/composer.json").write_text(json.dumps(package))
+        self._shell("composer install --no-interaction")
+        self.true("composer run hello", "it works" in self._shell("composer run hello"))
+        self.equal("errors of PHP", self._start_errors(), "")
+
     def _tool(self, name):
+        node = self.root.parent / "node" / ("node.exe" if WINDOWS else "bin/node")
+        self._commands(node=node)
+        self.equal("version", self._shell(f"{name} --version").strip(), self.build["version"])
+
+    def _commands(self, **programs):
         """The commands of the catalog, in the same form as the app makes them."""
         commands = self.folder / "commands"
         commands.mkdir()
-        node = self.root.parent / "node" / ("node.exe" if WINDOWS else "bin/node")
         for c in self.layout["commands"]:
             file = self.root / c["file"]
             self.true(f"{c['file']} is in the build", file.is_file())
-            program = [*([node] if c.get("with") == "node" else []), file, *c.get("args", ())]
+            program = [*([programs[c["with"]]] if "with" in c else []), file, *c.get("args", ())]
             if WINDOWS:
                 line = " ".join(f'"{p}"' for p in program)
                 (commands / f"{c['name']}.cmd").write_text(f"@{line} %*\r\n", "utf-8")
@@ -332,8 +365,7 @@ class Check:
                 line = " ".join(f"'{p}'" for p in program)
                 (commands / c["name"]).write_text(f'#!/bin/sh\nexec {line} "$@"\n')
                 (commands / c["name"]).chmod(0o755)
-        self._tools(commands, node.parent)
-        self.equal("version", self._shell(f"{name} --version").strip(), self.build["version"])
+        self._tools(commands, *(p.parent for p in programs.values()))
 
     def _tools(self, *folders):
         """The commands and the home folder that the package managers need."""
