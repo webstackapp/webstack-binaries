@@ -26,6 +26,9 @@ GLIBC = re.compile(
     r"(lib(c|m|mvec|pthread|dl|rt|resolv|util|anl|BrokenLocale|nsl|thread_db)\.so\.\d+"
     r"|(/\S+/)?ld-linux-x86-64\.so\.2|linux-vdso\.so\.1)$"
 )
+# The programs of Node, pnpm and Bun are files of the vendor. A desktop has the
+# first two libraries. The packages of the app install the third one.
+SYSTEM = ("libstdc++.so.6", "libgcc_s.so.1", "libatomic.so.1")
 # Modules that the config files of the app load.
 APACHE_MODULES = """access_compat alias auth_basic authn_core authn_file authz_core authz_host authz_user autoindex deflate
     dir env expires filter headers log_config mime negotiation proxy proxy_http remoteip rewrite setenvif ssl proxy_fcgi
@@ -42,7 +45,9 @@ def main():
     with tempfile.TemporaryDirectory(prefix="ws check ", ignore_cleanup_errors=True) as folder:
         os.environ["HOME"] = folder
         test = Check(item, root, Path(folder).resolve())
-        test.libraries()
+        # The other tools are scripts, with parts for all systems.
+        if any("with" not in c for c in test.layout.get("commands", [{}])):
+            test.libraries()
         getattr(test, item["package"])()
     print(f"{item['key']}: {test.count} checks passed", flush=True)
 
@@ -51,6 +56,7 @@ class Check:
     def __init__(self, item, root, folder):
         self.build, self.root, self.folder = item["build"], root, folder
         self.layout = self.build["layout"]
+        self.vendor = "node" in self.layout or "commands" in self.layout
         self.count = 0
         # No PATH: a build cannot use programs or DLL files of the system.
         self.env = {k: v for k, v in os.environ.items() if k in ("SYSTEMROOT", "TEMP", "TMP", "HOME", "LANG")}
@@ -103,7 +109,8 @@ class Check:
             name, _, goal = line.strip().partition(" => ")
             name = name.split(" (")[0]
             inside = goal and Path(goal.split(" (")[0]).resolve().is_relative_to(self.root)
-            if name != "statically linked" and not GLIBC.match(name) and not inside:
+            system = GLIBC.match(name) or self.vendor and name in SYSTEM
+            if name != "statically linked" and not system and not inside:
                 raise SystemExit(f"FAILED: {path} uses {line.strip()}")
 
     def _linked_macho(self, path):
@@ -264,6 +271,101 @@ class Check:
         listed = self.run(exe, "-d", f"sql:{database}", "-L")
         self.true("the certificate is in the database", re.search(r"^Test CA +C,, *$", listed, re.M), listed)
         self.run(exe, "-d", f"sql:{database}", "-D", "-n", "Test CA")
+
+    # --- Node and package managers ---
+
+    def node(self):
+        node = self.path("node")
+        self.equal("version", self.run(node, "--version").strip(), f"v{self.build['version']}")
+        self._tools(node.parent)
+        self.run(node, "-e", "require('https'); require('zlib').gzipSync('a'); new Intl.DateTimeFormat('it')")
+        self.true("npm", re.match(r"\d+\.\d+", self._shell("npm --version")))
+        self._package("npm install --offline --no-audit --no-fund", "npm run hello")
+        self.true("npx", re.match(r"\d+\.\d+", self._shell("npx --version")))
+        # The app adds its local certificate authority with this variable.
+        self.env["NODE_EXTRA_CA_CERTS"] = str(HERE / "data/ca.pem")
+        self.run(node, "-e", "require('https').globalAgent; require('tls').createSecureContext()")
+        self.equal("errors with the extra certificate", self.errors, "")
+
+        port, site = free_port(), self.site()
+        script = self.folder / "server.js"
+        script.write_text(
+            "const { createServer } = require('http'), { readFileSync } = require('fs')\n"
+            "createServer((_, res) => res.end(readFileSync(process.argv[3]))).listen(process.argv[2], '127.0.0.1')\n"
+        )
+        self.start(node, script, port, site / "index.html", port=port)
+        self.equal("page", self.get(port)[0], (site / "index.html").read_bytes())
+        self.server.kill()
+        self.server.wait()
+
+    def pnpm(self):
+        self._tool("pnpm")
+        self._package("pnpm install --offline", "pnpm run hello")
+
+    def yarn(self):
+        self._tool("yarn")
+        modern = not self.build["version"].startswith("1.")
+        if modern:
+            # A project without this file is a part of a project in a folder above.
+            (self.folder / "app/yarn.lock").write_text("")
+            (self.folder / "app/.yarnrc.yml").write_text("nodeLinker: node-modules\nenableTelemetry: false\n")
+        self._package("yarn install" if modern else "yarn install --offline", "yarn run hello")
+
+    def bun(self):
+        self._tool("bun")
+        self._shell("bunx --help")
+        self._package("bun install", "bun run hello")
+
+    def _tool(self, name):
+        """The commands of the catalog, in the same form as the app makes them."""
+        commands = self.folder / "commands"
+        commands.mkdir()
+        node = self.root.parent / "node" / ("node.exe" if WINDOWS else "bin/node")
+        for c in self.layout["commands"]:
+            file = self.root / c["file"]
+            self.true(f"{c['file']} is in the build", file.is_file())
+            program = [*([node] if c.get("with") == "node" else []), file, *c.get("args", ())]
+            if WINDOWS:
+                line = " ".join(f'"{p}"' for p in program)
+                (commands / f"{c['name']}.cmd").write_text(f"@{line} %*\r\n", "utf-8")
+            else:
+                line = " ".join(f"'{p}'" for p in program)
+                (commands / c["name"]).write_text(f'#!/bin/sh\nexec {line} "$@"\n')
+                (commands / c["name"]).chmod(0o755)
+        self._tools(commands, node.parent)
+        self.equal("version", self._shell(f"{name} --version").strip(), self.build["version"])
+
+    def _tools(self, *folders):
+        """The commands and the home folder that the package managers need."""
+        system = [r"C:\Windows\System32"] if WINDOWS else ["/usr/bin", "/bin"]
+        self.env["PATH"] = os.pathsep.join([*map(str, folders), *system])
+        self.env.update({"CI": "true", "NO_COLOR": "1", "YARN_ENABLE_IMMUTABLE_INSTALLS": "false"})
+        if WINDOWS:
+            local = {"USERPROFILE": "", "APPDATA": "AppData/Roaming", "LOCALAPPDATA": "AppData/Local"}
+            self.env.update({k: str(self.folder / v) for k, v in local.items()})
+            self.env.update({"PATHEXT": ".COM;.EXE;.BAT;.CMD", "COMSPEC": r"C:\Windows\System32\cmd.exe"})
+
+    def _shell(self, line):
+        folder = self.folder / "app"
+        folder.mkdir(exist_ok=True)
+        result = subprocess.run(line, shell=True, capture_output=True, env=self.env, timeout=300, cwd=folder)
+        text = result.stdout.decode("utf-8", "replace")
+        errors = result.stderr.decode("utf-8", "replace")
+        self.true(line, result.returncode == 0, f"exit code {result.returncode}\n{text}\n{errors}")
+        return text
+
+    def _package(self, install, script):
+        """Installs a package from a folder, with no network, and runs a script."""
+        (self.folder / "dep").mkdir()
+        (self.folder / "dep/package.json").write_text('{"name": "dep", "version": "1.0.0"}')
+        (self.folder / "dep/index.js").write_text("module.exports = 'it works'\n")
+        app = self.folder / "app"
+        app.mkdir(exist_ok=True)
+        (app / "hello.js").write_text("console.log(require('dep'))\n")
+        package = {"name": "app", "private": True, "scripts": {"hello": "node hello.js"}}
+        (app / "package.json").write_text(json.dumps({**package, "dependencies": {"dep": "file:../dep"}}))
+        self._shell(install)
+        self.true(script, "it works" in self._shell(script))
 
     # --- PHP ---
 

@@ -1,0 +1,41 @@
+id = "bun"
+name = "Bun"
+kind = "tool"
+licence = "MIT AND LGPL-2.0-only"
+# JavaScriptCore is a part of the program.
+licences = ["LGPL-2.0-only", "MIT"]
+
+[[line]]
+line = "1"
+
+# On x64, the `baseline` files work without AVX2, which old processors and some
+# virtual machines do not have.
+[platform.darwin-arm64]
+method = "vendor"
+index = "https://registry.npmjs.org/bun/latest"
+file = '"version":"(?P<version>[\d.]+)"'
+url = "https://github.com/oven-sh/bun/releases/download/bun-v{version}/bun-darwin-aarch64.zip"
+checksums = "https://github.com/oven-sh/bun/releases/download/bun-v{version}/SHASUMS256.txt"
+notices = "https://github.com/oven-sh/bun/blob/bun-v{version}/LICENSE.md"
+strip = 1
+layout = { commands = [{ name = "bun", file = "bun" }, { name = "bunx", file = "bun", args = ["x"] }] }
+
+[platform.linux-x64]
+method = "vendor"
+index = "https://registry.npmjs.org/bun/latest"
+file = '"version":"(?P<version>[\d.]+)"'
+url = "https://github.com/oven-sh/bun/releases/download/bun-v{version}/bun-linux-x64-baseline.zip"
+checksums = "https://github.com/oven-sh/bun/releases/download/bun-v{version}/SHASUMS256.txt"
+notices = "https://github.com/oven-sh/bun/blob/bun-v{version}/LICENSE.md"
+strip = 1
+layout = { commands = [{ name = "bun", file = "bun" }, { name = "bunx", file = "bun", args = ["x"] }] }
+
+[platform.windows-x64]
+method = "vendor"
+index = "https://registry.npmjs.org/bun/latest"
+file = '"version":"(?P<version>[\d.]+)"'
+url = "https://github.com/oven-sh/bun/releases/download/bun-v{version}/bun-windows-x64-baseline.zip"
+checksums = "https://github.com/oven-sh/bun/releases/download/bun-v{version}/SHASUMS256.txt"
+notices = "https://github.com/oven-sh/bun/blob/bun-v{version}/LICENSE.md"
+strip = 1
+layout = { commands = [{ name = "bun", file = "bun.exe" }, { name = "bunx", file = "bun.exe", args = ["x"] }] }

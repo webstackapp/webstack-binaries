@@ -1,6 +1,7 @@
 """Files that the app downloads from the vendor (D-047). The build only checks
 the file and writes its SHA256 and its size."""
 
+import base64
 import hashlib
 import re
 import tarfile
@@ -10,26 +11,32 @@ from urllib.parse import unquote, urljoin
 from . import pe
 from .common import Failure, Result, fetch, get, sha256_of, version_key
 
+FORMATS = {".tar.xz": "tar.xz", ".tar.gz": "tar.gz", ".tgz": "tar.gz", ".zip": "zip"}
+
 
 def lock(target):
     settings = target.settings
-    page = get(settings["index"]).decode("utf-8")
+    index = settings["index"].format(line=target.name)
+    page = get(index).decode("utf-8")
     versions = {m["version"]: m[0] for m in re.finditer(settings["file"], page)}
+    versions = {v: file for v, file in versions.items() if f"{v}.".startswith(f"{target.name}.")}
     if not versions:
-        raise Failure(f"no file in {settings['index']}")
+        raise Failure(f"no file of the line {target.name} in {index}")
     version = max(versions, key=version_key)
     if "url" in settings:
         url = settings["url"].format(version=version)
     else:
         links = re.findall(r'href="([^"]+)"', page)
-        url = next(urljoin(settings["index"], u) for u in links if unquote(u).endswith(versions[version]))
+        url = next(urljoin(index, u) for u in links if unquote(u).endswith(versions[version]))
     path = fetch(url, None)
-    if "checksums" in settings:
+    if settings.get("checksums"):
         # The file has the hash in capital letters or not, for some algorithms.
+        # The npm registry has it in base64.
         text = get(settings["checksums"].format(version=version, url=url)).decode("utf-8").lower()
         with open(path, "rb") as f:
-            sha512 = hashlib.file_digest(f, "sha512").hexdigest()
-        if sha512 not in text and sha256_of(path) not in text:
+            sha512 = hashlib.file_digest(f, "sha512")
+        known = sha512.hexdigest(), base64.b64encode(sha512.digest()).decode().lower(), sha256_of(path)
+        if not any(k in text for k in known):
             raise Failure(f"{url} does not agree with the checksums of the vendor")
     record = {"name": target.package, "version": version, "url": url, "sha256": path.name}
     return {"version": version, "main": [target.package], "inputs": [record]}
@@ -51,16 +58,14 @@ def build(target, lock, work, out):
         "notices": settings["notices"].format(version=record["version"]),
         "sources": [],
     }
-    requires = pe.requires(path) if target.platform == "windows-x64" else []
+    requires = pe.requires(path) if target.platform == "windows-x64" and artifact["format"] == "zip" else []
     return Result({target.package: component}, used=[target.package], artifacts=[artifact], requires=requires)
 
 
 def describe(path, name):
     """The catalog fields of an archive that has its final content."""
-    for form in ("tar.xz", "tar.gz", "zip"):
-        if name.endswith(f".{form}"):
-            break
-    else:
+    form = next((form for ending, form in FORMATS.items() if name.endswith(ending)), None)
+    if not form:
         raise Failure(f"{name} has a format that the app cannot unpack")
     if form == "zip":
         with zipfile.ZipFile(path) as archive:

@@ -281,6 +281,8 @@ def unpack(path, root, strip=0):
                     goal = root.joinpath(*parts)
                     goal.parent.mkdir(parents=True, exist_ok=True)
                     goal.write_bytes(archive.read(info))
+                    if info.external_attr >> 16 & 0o100:
+                        goal.chmod(0o755)
         return
     with tempfile.TemporaryDirectory(prefix="wsb-") as folder:
         if path.name.endswith(".zst"):

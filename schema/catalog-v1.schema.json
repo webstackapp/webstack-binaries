@@ -141,6 +141,23 @@
         "server": { "$ref": "#/$defs/path" },
         "modules": { "$ref": "#/$defs/path" },
         "certutil": { "$ref": "#/$defs/path" },
+        "node": { "$ref": "#/$defs/path" },
+        "commands": {
+          "description": "The commands of a tool. The app starts `file` with the program `with` of the project, or directly.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "file"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+              "file": { "$ref": "#/$defs/path" },
+              "with": { "enum": ["node", "php"] },
+              "args": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
         "stop": {
           "type": "object",
           "required": ["method"],

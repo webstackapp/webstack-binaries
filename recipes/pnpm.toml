@@ -1,0 +1,79 @@
+id = "pnpm"
+name = "pnpm"
+kind = "tool"
+licence = "MIT"
+licences = ["MIT"]
+
+# From pnpm 12, the program is native and does not need Node. The vendor has no
+# file with checksums for it.
+[[line]]
+line = "12"
+
+[line.darwin-arm64]
+url = "https://github.com/pnpm/pnpm/releases/download/v{version}/pnpm-darwin-arm64.tar.gz"
+checksums = ""
+strip = 0
+layout = { commands = [{ name = "pnpm", file = "pnpm" }, { name = "pnpx", file = "pnpm", args = ["dlx"] }] }
+
+[line.linux-x64]
+url = "https://github.com/pnpm/pnpm/releases/download/v{version}/pnpm-linux-x64.tar.gz"
+checksums = ""
+strip = 0
+layout = { commands = [{ name = "pnpm", file = "pnpm" }, { name = "pnpx", file = "pnpm", args = ["dlx"] }] }
+
+[line.windows-x64]
+url = "https://github.com/pnpm/pnpm/releases/download/v{version}/pnpm-win32-x64.zip"
+checksums = ""
+strip = 0
+layout = { commands = [{ name = "pnpm", file = "pnpm.exe" }, { name = "pnpx", file = "pnpm.exe", args = ["dlx"] }] }
+
+[[line]]
+line = "11"
+
+[line.darwin-arm64]
+layout = { commands = [{ name = "pnpm", file = "bin/pnpm.mjs", with = "node" }, { name = "pnpx", file = "bin/pnpx.mjs", with = "node" }] }
+
+[line.linux-x64]
+layout = { commands = [{ name = "pnpm", file = "bin/pnpm.mjs", with = "node" }, { name = "pnpx", file = "bin/pnpx.mjs", with = "node" }] }
+
+[line.windows-x64]
+layout = { commands = [{ name = "pnpm", file = "bin/pnpm.mjs", with = "node" }, { name = "pnpx", file = "bin/pnpx.mjs", with = "node" }] }
+
+[[line]]
+line = "10"
+
+[[line]]
+line = "9"
+
+[[line]]
+line = "8"
+
+[platform.darwin-arm64]
+method = "vendor"
+index = "https://registry.npmjs.org/pnpm/latest-{line}"
+file = '"version":"(?P<version>[\d.]+)"'
+url = "https://registry.npmjs.org/pnpm/-/pnpm-{version}.tgz"
+checksums = "https://registry.npmjs.org/pnpm/{version}"
+notices = "https://github.com/pnpm/pnpm/blob/v{version}/LICENSE"
+strip = 1
+layout = { commands = [{ name = "pnpm", file = "bin/pnpm.cjs", with = "node" }, { name = "pnpx", file = "bin/pnpx.cjs", with = "node" }] }
+
+[platform.linux-x64]
+method = "vendor"
+index = "https://registry.npmjs.org/pnpm/latest-{line}"
+file = '"version":"(?P<version>[\d.]+)"'
+url = "https://registry.npmjs.org/pnpm/-/pnpm-{version}.tgz"
+checksums = "https://registry.npmjs.org/pnpm/{version}"
+notices = "https://github.com/pnpm/pnpm/blob/v{version}/LICENSE"
+strip = 1
+layout = { commands = [{ name = "pnpm", file = "bin/pnpm.cjs", with = "node" }, { name = "pnpx", file = "bin/pnpx.cjs", with = "node" }] }
+
+[platform.windows-x64]
+method = "vendor"
+index = "https://registry.npmjs.org/pnpm/latest-{line}"
+file = '"version":"(?P<version>[\d.]+)"'
+url = "https://registry.npmjs.org/pnpm/-/pnpm-{version}.tgz"
+checksums = "https://registry.npmjs.org/pnpm/{version}"
+notices = "https://github.com/pnpm/pnpm/blob/v{version}/LICENSE"
+strip = 1
+layout = { commands = [{ name = "pnpm", file = "bin/pnpm.cjs", with = "node" }, { name = "pnpx", file = "bin/pnpx.cjs", with = "node" }] }
