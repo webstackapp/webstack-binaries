@@ -1,0 +1,23 @@
+{
+  "version": "1.5.0",
+  "main": [
+    "bun"
+  ],
+  "inputs": [
+    {
+      "name": "bun",
+      "version": "1.5.0",
+      "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-darwin-aarch64.zip",
+      "sha256": "f194c2c97c18cf3b1e55b5be86bcc6f31d8fb614e196da266986df44027e6e67"
+    }
+  ],
+  "used": [
+    "bun"
+  ],
+  "components": {
+    "bun": {
+      "version": "1.5.0",
+      "licence": "MIT AND LGPL-2.0-only"
+    }
+  }
+}

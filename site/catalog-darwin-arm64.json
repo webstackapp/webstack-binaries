@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "platform": "darwin-arm64",
-  "sequence": 3,
-  "generated": "2026-12-22T18:39:45Z",
-  "expires": "2027-01-21T18:39:45Z",
+  "sequence": 4,
+  "generated": "2026-12-22T19:17:23Z",
+  "expires": "2027-01-21T19:17:23Z",
   "packages": [
     {
       "id": "apache",
@@ -49,6 +49,62 @@
               "source": {
                 "lock": "locks/darwin-arm64/apache-2.4.json",
                 "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/apache-2.4.72-1/sources-apache-2.4.72-1-darwin-arm64.tar"
+              },
+              "date": "2026-12-22"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bun",
+      "kind": "tool",
+      "name": "Bun",
+      "licence": "MIT AND LGPL-2.0-only",
+      "hosting": "vendor",
+      "lines": [
+        {
+          "line": "1",
+          "status": "active",
+          "builds": [
+            {
+              "version": "1.5.0",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-darwin-aarch64.zip",
+                  "target": ".",
+                  "size": 67869248,
+                  "unpacked_size": 138704976,
+                  "sha256": "f194c2c97c18cf3b1e55b5be86bcc6f31d8fb614e196da266986df44027e6e67",
+                  "format": "zip",
+                  "strip": 1
+                }
+              ],
+              "layout": {
+                "commands": [
+                  {
+                    "name": "bun",
+                    "file": "bun"
+                  },
+                  {
+                    "name": "bunx",
+                    "file": "bun",
+                    "args": [
+                      "x"
+                    ]
+                  }
+                ]
+              },
+              "licences": [
+                "LGPL-2.0-only",
+                "MIT"
+              ],
+              "notices": "https://github.com/oven-sh/bun/blob/bun-v1.5.0/LICENSE.md",
+              "source": {
+                "lock": "locks/darwin-arm64/bun-1.json"
               },
               "date": "2026-12-22"
             }
@@ -148,6 +204,55 @@
       ]
     },
     {
+      "id": "composer",
+      "kind": "tool",
+      "name": "Composer",
+      "licence": "MIT",
+      "hosting": "vendor",
+      "lines": [
+        {
+          "line": "2.2",
+          "status": "active",
+          "builds": [
+            {
+              "version": "2.2.34",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://getcomposer.org/download/2.2.34/composer.phar",
+                  "target": "composer.phar",
+                  "size": 2440934,
+                  "unpacked_size": 2440934,
+                  "sha256": "8ccdb1cb7916d8e383802388065308e2f3360f0d94f96490d1eb7a4b603fd3ef",
+                  "format": "file",
+                  "strip": 0
+                }
+              ],
+              "layout": {
+                "commands": [
+                  {
+                    "name": "composer",
+                    "file": "composer.phar",
+                    "with": "php"
+                  }
+                ]
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/composer/composer/blob/2.2.34/LICENSE",
+              "source": {
+                "lock": "locks/darwin-arm64/composer-2.2.json"
+              },
+              "date": "2026-12-22"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "nginx",
       "kind": "server",
       "name": "nginx",
@@ -234,6 +339,41 @@
               "notices": "https://github.com/nodejs/node/blob/v22.24.0/LICENSE",
               "source": {
                 "lock": "locks/darwin-arm64/node-22.json"
+              },
+              "date": "2026-12-22"
+            }
+          ]
+        },
+        {
+          "line": "18",
+          "eol": "2025-04-30",
+          "status": "eol",
+          "builds": [
+            {
+              "version": "18.20.8",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://nodejs.org/dist/v18.20.8/node-v18.20.8-darwin-arm64.tar.xz",
+                  "target": ".",
+                  "size": 20422972,
+                  "unpacked_size": 145655779,
+                  "sha256": "6626fb7526fb2d84c8200ab915496934f44f0cfa7bd6c73318322e43ce21457a",
+                  "format": "tar.xz",
+                  "strip": 1
+                }
+              ],
+              "layout": {
+                "node": "bin/node"
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/nodejs/node/blob/v18.20.8/LICENSE",
+              "source": {
+                "lock": "locks/darwin-arm64/node-18.json"
               },
               "date": "2026-12-22"
             }
@@ -4194,6 +4334,95 @@
               "notices": "https://github.com/pnpm/pnpm/blob/v12.30.1/LICENSE",
               "source": {
                 "lock": "locks/darwin-arm64/pnpm-12.json"
+              },
+              "date": "2026-12-22"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yarn",
+      "kind": "tool",
+      "name": "Yarn",
+      "licence": "BSD-2-Clause",
+      "hosting": "vendor",
+      "lines": [
+        {
+          "line": "3",
+          "status": "active",
+          "builds": [
+            {
+              "version": "3.8.7",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://registry.npmjs.org/@yarnpkg/cli-dist/-/cli-dist-3.8.7.tgz",
+                  "target": ".",
+                  "size": 887813,
+                  "unpacked_size": 2242967,
+                  "sha256": "fc06b5df6ee5f43580f7b786cf4bdfcd6de4108827ba7cf85776608b3ab34207",
+                  "format": "tar.gz",
+                  "strip": 1
+                }
+              ],
+              "layout": {
+                "commands": [
+                  {
+                    "name": "yarn",
+                    "file": "bin/yarn.js",
+                    "with": "node"
+                  }
+                ]
+              },
+              "licences": [
+                "BSD-2-Clause"
+              ],
+              "notices": "https://github.com/yarnpkg/berry/blob/@yarnpkg/cli/3.8.7/LICENSE.md",
+              "source": {
+                "lock": "locks/darwin-arm64/yarn-3.json"
+              },
+              "date": "2026-12-22"
+            }
+          ]
+        },
+        {
+          "line": "1",
+          "status": "active",
+          "builds": [
+            {
+              "version": "1.22.22",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://registry.npmjs.org/yarn/-/yarn-1.22.22.tgz",
+                  "target": ".",
+                  "size": 1238429,
+                  "unpacked_size": 5340487,
+                  "sha256": "c17d3797fb9a9115bf375e31bfd30058cac6bc9c3b8807a3d8cb2094794b51ca",
+                  "format": "tar.gz",
+                  "strip": 1
+                }
+              ],
+              "layout": {
+                "commands": [
+                  {
+                    "name": "yarn",
+                    "file": "bin/yarn.js",
+                    "with": "node"
+                  }
+                ]
+              },
+              "licences": [
+                "BSD-2-Clause"
+              ],
+              "notices": "https://github.com/yarnpkg/yarn/blob/v1.22.22/LICENSE",
+              "source": {
+                "lock": "locks/darwin-arm64/yarn-1.json"
               },
               "date": "2026-12-22"
             }

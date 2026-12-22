@@ -17,6 +17,14 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | pcre2 | 10.50 | BSD-3-Clause |
 
+## bun 1.5.0-1, darwin-arm64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| bun | 1.5.0 | MIT AND LGPL-2.0-only |
+
 ## caddy 2.11.9-1, darwin-arm64
 
 Hosting: vendor.
@@ -33,6 +41,14 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 |---|---|---|
 | nspr | 4.41 | MPL-2.0 |
 | nss | 3.135 | MPL-2.0 |
+
+## composer 2.2.34-1, darwin-arm64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| composer | 2.2.34 | MIT |
 
 ## nginx 1.31.11-1, darwin-arm64
 
@@ -51,6 +67,14 @@ Hosting: vendor.
 | Part | Version | Licence |
 |---|---|---|
 | node | 22.24.0 | MIT |
+
+## node 18.20.8-1, darwin-arm64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| node | 18.20.8 | MIT |
 
 ## php 8.5.14-1, darwin-arm64
 
@@ -647,6 +671,22 @@ Hosting: vendor.
 |---|---|---|
 | pnpm | 12.30.1 | MIT |
 
+## yarn 3.8.7-1, darwin-arm64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| yarn | 3.8.7 | BSD-2-Clause |
+
+## yarn 1.22.22-1, darwin-arm64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| yarn | 1.22.22 | BSD-2-Clause |
+
 ## apache 2.4.52-1, linux-x64
 
 Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/apache-2.4.52-1/sources-apache-2.4.52-1-linux-x64.tar).
@@ -690,6 +730,22 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | nspr | 2:4.35-0ubuntu0.22.04.1 | MPL-2.0 |
 | nss | 2:3.98-0ubuntu0.22.04.5 | MPL-2.0 |
 | sqlite3 | 3.37.2-2ubuntu0.10 | blessing |
+
+## composer 2.11.4-1, linux-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| composer | 2.11.4 | MIT |
+
+## composer 2.2.34-1, linux-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| composer | 2.2.34 | MIT |
 
 ## nginx 1.31.11-1, linux-x64
 
@@ -1530,6 +1586,22 @@ Hosting: vendor.
 | Part | Version | Licence |
 |---|---|---|
 | caddy | 2.11.9 | Apache-2.0 |
+
+## composer 2.11.4-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| composer | 2.11.4 | MIT |
+
+## composer 2.2.34-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| composer | 2.2.34 | MIT |
 
 ## nginx 1.31.11-1, windows-x64
 

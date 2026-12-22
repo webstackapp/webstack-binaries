@@ -1,0 +1,23 @@
+{
+  "version": "18.20.8",
+  "main": [
+    "node"
+  ],
+  "inputs": [
+    {
+      "name": "node",
+      "version": "18.20.8",
+      "url": "https://nodejs.org/dist/v18.20.8/node-v18.20.8-darwin-arm64.tar.xz",
+      "sha256": "6626fb7526fb2d84c8200ab915496934f44f0cfa7bd6c73318322e43ce21457a"
+    }
+  ],
+  "used": [
+    "node"
+  ],
+  "components": {
+    "node": {
+      "version": "18.20.8",
+      "licence": "MIT"
+    }
+  }
+}

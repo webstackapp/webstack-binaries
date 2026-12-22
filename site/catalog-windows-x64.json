@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "platform": "windows-x64",
-  "sequence": 2,
-  "generated": "2026-12-22T18:39:45Z",
-  "expires": "2027-01-21T18:39:45Z",
+  "sequence": 3,
+  "generated": "2026-12-22T19:17:23Z",
+  "expires": "2027-01-21T19:17:23Z",
   "packages": [
     {
       "id": "apache",
@@ -154,6 +154,95 @@
                 "lock": "locks/windows-x64/caddy-2.json"
               },
               "date": "2026-12-21"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composer",
+      "kind": "tool",
+      "name": "Composer",
+      "licence": "MIT",
+      "hosting": "vendor",
+      "lines": [
+        {
+          "line": "2",
+          "status": "active",
+          "builds": [
+            {
+              "version": "2.11.4",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://getcomposer.org/download/2.11.4/composer.phar",
+                  "target": "composer.phar",
+                  "size": 3846884,
+                  "unpacked_size": 3846884,
+                  "sha256": "564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de",
+                  "format": "file",
+                  "strip": 0
+                }
+              ],
+              "layout": {
+                "commands": [
+                  {
+                    "name": "composer",
+                    "file": "composer.phar",
+                    "with": "php"
+                  }
+                ]
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/composer/composer/blob/2.11.4/LICENSE",
+              "source": {
+                "lock": "locks/windows-x64/composer-2.json"
+              },
+              "date": "2026-12-22"
+            }
+          ]
+        },
+        {
+          "line": "2.2",
+          "status": "active",
+          "builds": [
+            {
+              "version": "2.2.34",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://getcomposer.org/download/2.2.34/composer.phar",
+                  "target": "composer.phar",
+                  "size": 2440934,
+                  "unpacked_size": 2440934,
+                  "sha256": "8ccdb1cb7916d8e383802388065308e2f3360f0d94f96490d1eb7a4b603fd3ef",
+                  "format": "file",
+                  "strip": 0
+                }
+              ],
+              "layout": {
+                "commands": [
+                  {
+                    "name": "composer",
+                    "file": "composer.phar",
+                    "with": "php"
+                  }
+                ]
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/composer/composer/blob/2.2.34/LICENSE",
+              "source": {
+                "lock": "locks/windows-x64/composer-2.2.json"
+              },
+              "date": "2026-12-22"
             }
           ]
         }

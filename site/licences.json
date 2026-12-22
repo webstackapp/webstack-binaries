@@ -37,6 +37,19 @@
     }
   },
   {
+    "package": "bun",
+    "platform": "darwin-arm64",
+    "version": "1.5.0-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "bun": {
+        "version": "1.5.0",
+        "licence": "MIT AND LGPL-2.0-only"
+      }
+    }
+  },
+  {
     "package": "caddy",
     "platform": "darwin-arm64",
     "version": "2.11.9-1",
@@ -63,6 +76,19 @@
       "nss": {
         "version": "3.135",
         "licence": "MPL-2.0"
+      }
+    }
+  },
+  {
+    "package": "composer",
+    "platform": "darwin-arm64",
+    "version": "2.2.34-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "composer": {
+        "version": "2.2.34",
+        "licence": "MIT"
       }
     }
   },
@@ -96,6 +122,19 @@
     "components": {
       "node": {
         "version": "22.24.0",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "node",
+    "platform": "darwin-arm64",
+    "version": "18.20.8-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "node": {
+        "version": "18.20.8",
         "licence": "MIT"
       }
     }
@@ -2253,6 +2292,32 @@
     }
   },
   {
+    "package": "yarn",
+    "platform": "darwin-arm64",
+    "version": "3.8.7-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "yarn": {
+        "version": "3.8.7",
+        "licence": "BSD-2-Clause"
+      }
+    }
+  },
+  {
+    "package": "yarn",
+    "platform": "darwin-arm64",
+    "version": "1.22.22-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "yarn": {
+        "version": "1.22.22",
+        "licence": "BSD-2-Clause"
+      }
+    }
+  },
+  {
     "package": "apache",
     "platform": "linux-x64",
     "version": "2.4.52-1",
@@ -2349,6 +2414,32 @@
       "sqlite3": {
         "version": "3.37.2-2ubuntu0.10",
         "licence": "blessing"
+      }
+    }
+  },
+  {
+    "package": "composer",
+    "platform": "linux-x64",
+    "version": "2.11.4-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "composer": {
+        "version": "2.11.4",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "composer",
+    "platform": "linux-x64",
+    "version": "2.2.34-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "composer": {
+        "version": "2.2.34",
+        "licence": "MIT"
       }
     }
   },
@@ -5196,6 +5287,32 @@
       "caddy": {
         "version": "2.11.9",
         "licence": "Apache-2.0"
+      }
+    }
+  },
+  {
+    "package": "composer",
+    "platform": "windows-x64",
+    "version": "2.11.4-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "composer": {
+        "version": "2.11.4",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "composer",
+    "platform": "windows-x64",
+    "version": "2.2.34-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "composer": {
+        "version": "2.2.34",
+        "licence": "MIT"
       }
     }
   },
