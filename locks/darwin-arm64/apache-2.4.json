@@ -1,0 +1,103 @@
+{
+  "version": "2.4.72",
+  "main": [
+    "httpd"
+  ],
+  "inputs": [
+    {
+      "name": "apr",
+      "version": "1.7.6",
+      "url": "https://ghcr.io/v2/homebrew/core/apr/blobs/sha256:58a68eee9f289319c41100b42bddbaa265366c093e0c0f83e4295c7a535d7395",
+      "sha256": "58a68eee9f289319c41100b42bddbaa265366c093e0c0f83e4295c7a535d7395",
+      "licence": "Apache-2.0"
+    },
+    {
+      "name": "apr-util",
+      "version": "1.6.6",
+      "url": "https://ghcr.io/v2/homebrew/core/apr-util/blobs/sha256:f62ab082561dd6956e950bf71b4057645c27dfb2e0c2bc36335e103932a1668b",
+      "sha256": "f62ab082561dd6956e950bf71b4057645c27dfb2e0c2bc36335e103932a1668b",
+      "licence": "Apache-2.0"
+    },
+    {
+      "name": "brotli",
+      "version": "1.2.1",
+      "url": "https://ghcr.io/v2/homebrew/core/brotli/blobs/sha256:7b92f3978056e44ac3f4bb6f5fc1ec31278a6b5972706236e8988e7c255cb3d4",
+      "sha256": "7b92f3978056e44ac3f4bb6f5fc1ec31278a6b5972706236e8988e7c255cb3d4",
+      "licence": "MIT"
+    },
+    {
+      "name": "ca-certificates",
+      "version": "2026-12-03",
+      "url": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac",
+      "sha256": "e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac",
+      "licence": "MPL-2.0"
+    },
+    {
+      "name": "httpd",
+      "version": "2.4.72",
+      "url": "https://ghcr.io/v2/homebrew/core/httpd/blobs/sha256:f159d8f8b625e9512d1b5712f399ea72aebdbfcdc43c7c9576bf4404868fca29",
+      "sha256": "f159d8f8b625e9512d1b5712f399ea72aebdbfcdc43c7c9576bf4404868fca29",
+      "licence": "Apache-2.0"
+    },
+    {
+      "name": "libnghttp2",
+      "version": "1.72.0",
+      "url": "https://ghcr.io/v2/homebrew/core/libnghttp2/blobs/sha256:066d2dc9a61119231661882d4ea63be12aa91ce75337c833e64e3486ffc4b0d4",
+      "sha256": "066d2dc9a61119231661882d4ea63be12aa91ce75337c833e64e3486ffc4b0d4",
+      "licence": "MIT"
+    },
+    {
+      "name": "openssl@4",
+      "version": "4.1.1",
+      "url": "https://ghcr.io/v2/homebrew/core/openssl/4/blobs/sha256:5113ce59c9aa7434c1bc3fd30e0c6d8d37454e345d1dba5fbe2d0492a88fc8b9",
+      "sha256": "5113ce59c9aa7434c1bc3fd30e0c6d8d37454e345d1dba5fbe2d0492a88fc8b9",
+      "licence": "Apache-2.0"
+    },
+    {
+      "name": "pcre2",
+      "version": "10.50",
+      "url": "https://ghcr.io/v2/homebrew/core/pcre2/blobs/sha256:5b3afb3d71d965685599d42dbebd99fdef88dcbd21a016589bbdb1bbfec9e6d0",
+      "sha256": "5b3afb3d71d965685599d42dbebd99fdef88dcbd21a016589bbdb1bbfec9e6d0",
+      "licence": "BSD-3-Clause"
+    }
+  ],
+  "used": [
+    "apr",
+    "apr-util",
+    "brotli",
+    "httpd",
+    "libnghttp2",
+    "openssl@4",
+    "pcre2"
+  ],
+  "components": {
+    "apr": {
+      "version": "1.7.6",
+      "licence": "Apache-2.0"
+    },
+    "apr-util": {
+      "version": "1.6.6",
+      "licence": "Apache-2.0"
+    },
+    "brotli": {
+      "version": "1.2.1",
+      "licence": "MIT"
+    },
+    "httpd": {
+      "version": "2.4.72",
+      "licence": "Apache-2.0"
+    },
+    "libnghttp2": {
+      "version": "1.72.0",
+      "licence": "MIT"
+    },
+    "openssl@4": {
+      "version": "4.1.1",
+      "licence": "Apache-2.0"
+    },
+    "pcre2": {
+      "version": "10.50",
+      "licence": "BSD-3-Clause"
+    }
+  }
+}

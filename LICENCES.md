@@ -3,6 +3,20 @@
 The newest build of each package and the parts in it. The licences are SPDX
 expressions. For `vendor`, the app downloads the file of the vendor.
 
+## apache 2.4.72-1, darwin-arm64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/apache-2.4.72-1/sources-apache-2.4.72-1-darwin-arm64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| apr | 1.7.6 | Apache-2.0 |
+| apr-util | 1.6.6 | Apache-2.0 |
+| brotli | 1.2.1 | MIT |
+| httpd | 2.4.72 | Apache-2.0 |
+| libnghttp2 | 1.72.0 | MIT |
+| openssl@4 | 4.1.1 | Apache-2.0 |
+| pcre2 | 10.50 | BSD-3-Clause |
+
 ## caddy 2.11.9-1, darwin-arm64
 
 Hosting: vendor.
@@ -506,6 +520,60 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | unixodbc | 2.3.14 | LGPL-2.1-or-later |
 | webp | 1.6.0 | BSD-3-Clause |
 | xdebug@7.2 | 3.1.6 | Xdebug-1.03 |
+| xz | 5.8.5 | 0BSD |
+| zstd | 1.6.0 | BSD-3-Clause |
+
+## php 7.1.33-1, darwin-arm64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.1.33-1/sources-php-7.1.33-1-darwin-arm64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| aom | 3.15.3 | BSD-2-Clause |
+| aspell | 0.60.8.3_1 | LGPL-2.1-only |
+| brotli | 1.2.1 | MIT |
+| ca-certificates | 2026-12-03 | MPL-2.0 |
+| curl | 8.24.0 | curl |
+| dav1d | 1.5.5 | BSD-2-Clause |
+| fontconfig | 2.18.4 | MIT |
+| freetds | 1.6.5 | LGPL-2.0-or-later |
+| freetype | 2.15.0 | FTL |
+| gd | 2.3.3_6 | GD |
+| gettext | 1.0 | LGPL-2.1-or-later |
+| gmp | 6.3.0 | LGPL-3.0-or-later OR GPL-2.0-or-later |
+| icu4c@79 | 79.1 | Unicode-3.0 |
+| igbinary@7.1 | 3.2.16 | BSD-3-Clause |
+| jpeg | 10 | IJG |
+| jpeg-turbo | 3.2.2 | IJG AND Zlib AND BSD-3-Clause |
+| krb5 | 1.22.5 | MIT |
+| libavif | 1.4.2 | BSD-2-Clause |
+| libnghttp2 | 1.72.0 | MIT |
+| libnghttp3 | 1.20.0 | MIT |
+| libngtcp2 | 1.27.0 | MIT |
+| libpng | 1.6.59 | libpng-2.0 |
+| libpq | 19.0 | PostgreSQL |
+| libpsl | 0.23.3 | MIT |
+| libssh2 | 1.11.1_7 | BSD-3-Clause |
+| libtiff | 4.7.2 | libtiff |
+| libtool | 2.6.2 | LGPL-2.0-or-later |
+| libvmaf | 3.2.1 | BSD-2-Clause-Patent |
+| libx11 | 1.8.14 | MIT |
+| libxau | 1.0.12 | MIT |
+| libxcb | 1.17.0 | MIT |
+| libxdmcp | 1.1.5 | MIT |
+| libxpm | 3.5.20 | MIT |
+| libzip | 1.12.1 | BSD-3-Clause |
+| lz4 | 1.11.1 | BSD-2-Clause |
+| msgpack@7.1 | 3.0.1 | BSD-3-Clause |
+| openldap | 2.7.2 | OLDAP-2.8 |
+| openssl@4 | 4.1.1 | Apache-2.0 |
+| php@7.1 | 7.1.33_20 | PHP-3.01 AND Zend-2.0 |
+| phpredis@7.1 | 5.3.7 | PHP-3.01 |
+| sqlite | 3.55.0 | blessing |
+| tidy-html5 | 5.8.0 | Zlib |
+| unixodbc | 2.3.14 | LGPL-2.1-or-later |
+| webp | 1.6.0 | BSD-3-Clause |
+| xdebug@7.1 | 2.9.8 | Xdebug-1.03 |
 | xz | 5.8.5 | 0BSD |
 | zstd | 1.6.0 | BSD-3-Clause |
 

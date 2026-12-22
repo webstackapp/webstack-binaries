@@ -1,5 +1,42 @@
 [
   {
+    "package": "apache",
+    "platform": "darwin-arm64",
+    "version": "2.4.72-1",
+    "hosting": "rehosted",
+    "sources": "https://github.com/webstackapp/webstack-binaries/releases/download/apache-2.4.72-1/sources-apache-2.4.72-1-darwin-arm64.tar",
+    "components": {
+      "apr": {
+        "version": "1.7.6",
+        "licence": "Apache-2.0"
+      },
+      "apr-util": {
+        "version": "1.6.6",
+        "licence": "Apache-2.0"
+      },
+      "brotli": {
+        "version": "1.2.1",
+        "licence": "MIT"
+      },
+      "httpd": {
+        "version": "2.4.72",
+        "licence": "Apache-2.0"
+      },
+      "libnghttp2": {
+        "version": "1.72.0",
+        "licence": "MIT"
+      },
+      "openssl@4": {
+        "version": "4.1.1",
+        "licence": "Apache-2.0"
+      },
+      "pcre2": {
+        "version": "10.50",
+        "licence": "BSD-3-Clause"
+      }
+    }
+  },
+  {
     "package": "caddy",
     "platform": "darwin-arm64",
     "version": "2.11.9-1",
@@ -1783,6 +1820,203 @@
       },
       "xdebug@7.2": {
         "version": "3.1.6",
+        "licence": "Xdebug-1.03"
+      },
+      "xz": {
+        "version": "5.8.5",
+        "licence": "0BSD"
+      },
+      "zstd": {
+        "version": "1.6.0",
+        "licence": "BSD-3-Clause"
+      }
+    }
+  },
+  {
+    "package": "php",
+    "platform": "darwin-arm64",
+    "version": "7.1.33-1",
+    "hosting": "rehosted",
+    "sources": "https://github.com/webstackapp/webstack-binaries/releases/download/php-7.1.33-1/sources-php-7.1.33-1-darwin-arm64.tar",
+    "components": {
+      "aom": {
+        "version": "3.15.3",
+        "licence": "BSD-2-Clause"
+      },
+      "aspell": {
+        "version": "0.60.8.3_1",
+        "licence": "LGPL-2.1-only"
+      },
+      "brotli": {
+        "version": "1.2.1",
+        "licence": "MIT"
+      },
+      "ca-certificates": {
+        "version": "2026-12-03",
+        "licence": "MPL-2.0"
+      },
+      "curl": {
+        "version": "8.24.0",
+        "licence": "curl"
+      },
+      "dav1d": {
+        "version": "1.5.5",
+        "licence": "BSD-2-Clause"
+      },
+      "fontconfig": {
+        "version": "2.18.4",
+        "licence": "MIT"
+      },
+      "freetds": {
+        "version": "1.6.5",
+        "licence": "LGPL-2.0-or-later"
+      },
+      "freetype": {
+        "version": "2.15.0",
+        "licence": "FTL"
+      },
+      "gd": {
+        "version": "2.3.3_6",
+        "licence": "GD"
+      },
+      "gettext": {
+        "version": "1.0",
+        "licence": "LGPL-2.1-or-later"
+      },
+      "gmp": {
+        "version": "6.3.0",
+        "licence": "LGPL-3.0-or-later OR GPL-2.0-or-later"
+      },
+      "icu4c@79": {
+        "version": "79.1",
+        "licence": "Unicode-3.0"
+      },
+      "igbinary@7.1": {
+        "version": "3.2.16",
+        "licence": "BSD-3-Clause"
+      },
+      "jpeg": {
+        "version": "10",
+        "licence": "IJG"
+      },
+      "jpeg-turbo": {
+        "version": "3.2.2",
+        "licence": "IJG AND Zlib AND BSD-3-Clause"
+      },
+      "krb5": {
+        "version": "1.22.5",
+        "licence": "MIT"
+      },
+      "libavif": {
+        "version": "1.4.2",
+        "licence": "BSD-2-Clause"
+      },
+      "libnghttp2": {
+        "version": "1.72.0",
+        "licence": "MIT"
+      },
+      "libnghttp3": {
+        "version": "1.20.0",
+        "licence": "MIT"
+      },
+      "libngtcp2": {
+        "version": "1.27.0",
+        "licence": "MIT"
+      },
+      "libpng": {
+        "version": "1.6.59",
+        "licence": "libpng-2.0"
+      },
+      "libpq": {
+        "version": "19.0",
+        "licence": "PostgreSQL"
+      },
+      "libpsl": {
+        "version": "0.23.3",
+        "licence": "MIT"
+      },
+      "libssh2": {
+        "version": "1.11.1_7",
+        "licence": "BSD-3-Clause"
+      },
+      "libtiff": {
+        "version": "4.7.2",
+        "licence": "libtiff"
+      },
+      "libtool": {
+        "version": "2.6.2",
+        "licence": "LGPL-2.0-or-later"
+      },
+      "libvmaf": {
+        "version": "3.2.1",
+        "licence": "BSD-2-Clause-Patent"
+      },
+      "libx11": {
+        "version": "1.8.14",
+        "licence": "MIT"
+      },
+      "libxau": {
+        "version": "1.0.12",
+        "licence": "MIT"
+      },
+      "libxcb": {
+        "version": "1.17.0",
+        "licence": "MIT"
+      },
+      "libxdmcp": {
+        "version": "1.1.5",
+        "licence": "MIT"
+      },
+      "libxpm": {
+        "version": "3.5.20",
+        "licence": "MIT"
+      },
+      "libzip": {
+        "version": "1.12.1",
+        "licence": "BSD-3-Clause"
+      },
+      "lz4": {
+        "version": "1.11.1",
+        "licence": "BSD-2-Clause"
+      },
+      "msgpack@7.1": {
+        "version": "3.0.1",
+        "licence": "BSD-3-Clause"
+      },
+      "openldap": {
+        "version": "2.7.2",
+        "licence": "OLDAP-2.8"
+      },
+      "openssl@4": {
+        "version": "4.1.1",
+        "licence": "Apache-2.0"
+      },
+      "php@7.1": {
+        "version": "7.1.33_20",
+        "licence": "PHP-3.01 AND Zend-2.0"
+      },
+      "phpredis@7.1": {
+        "version": "5.3.7",
+        "licence": "PHP-3.01"
+      },
+      "sqlite": {
+        "version": "3.55.0",
+        "licence": "blessing"
+      },
+      "tidy-html5": {
+        "version": "5.8.0",
+        "licence": "Zlib"
+      },
+      "unixodbc": {
+        "version": "2.3.14",
+        "licence": "LGPL-2.1-or-later"
+      },
+      "webp": {
+        "version": "1.6.0",
+        "licence": "BSD-3-Clause"
+      },
+      "xdebug@7.1": {
+        "version": "2.9.8",
         "licence": "Xdebug-1.03"
       },
       "xz": {
