@@ -1,0 +1,23 @@
+{
+  "version": "22.24.0",
+  "main": [
+    "node"
+  ],
+  "inputs": [
+    {
+      "name": "node",
+      "version": "22.24.0",
+      "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-x64.tar.xz",
+      "sha256": "d97f6cf3dcda8aac8401ffc168b0e6b6debb387a10816752e40e4bc88de33fa2"
+    }
+  ],
+  "used": [
+    "node"
+  ],
+  "components": {
+    "node": {
+      "version": "22.24.0",
+      "licence": "MIT"
+    }
+  }
+}

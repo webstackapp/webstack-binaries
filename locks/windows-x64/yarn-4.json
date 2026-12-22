@@ -1,0 +1,23 @@
+{
+  "version": "4.19.0",
+  "main": [
+    "yarn"
+  ],
+  "inputs": [
+    {
+      "name": "yarn",
+      "version": "4.19.0",
+      "url": "https://registry.npmjs.org/@yarnpkg/cli-dist/-/cli-dist-4.19.0.tgz",
+      "sha256": "96a5c3ec72472c44e16042caded154ad4c5cf267ab42ed337a9aa1f501a4f735"
+    }
+  ],
+  "used": [
+    "yarn"
+  ],
+  "components": {
+    "yarn": {
+      "version": "4.19.0",
+      "licence": "BSD-2-Clause"
+    }
+  }
+}

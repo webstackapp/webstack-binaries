@@ -1,0 +1,23 @@
+{
+  "version": "1.22.22",
+  "main": [
+    "yarn"
+  ],
+  "inputs": [
+    {
+      "name": "yarn",
+      "version": "1.22.22",
+      "url": "https://registry.npmjs.org/yarn/-/yarn-1.22.22.tgz",
+      "sha256": "c17d3797fb9a9115bf375e31bfd30058cac6bc9c3b8807a3d8cb2094794b51ca"
+    }
+  ],
+  "used": [
+    "yarn"
+  ],
+  "components": {
+    "yarn": {
+      "version": "1.22.22",
+      "licence": "BSD-2-Clause"
+    }
+  }
+}

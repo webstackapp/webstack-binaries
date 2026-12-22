@@ -1,0 +1,23 @@
+{
+  "version": "16.20.2",
+  "main": [
+    "node"
+  ],
+  "inputs": [
+    {
+      "name": "node",
+      "version": "16.20.2",
+      "url": "https://nodejs.org/dist/v16.20.2/node-v16.20.2-win-x64.zip",
+      "sha256": "f8bb35f6c08dc7bf14ac753509c06ed1a7ebf5b390cd3fbdc8f8c1aedd020ec3"
+    }
+  ],
+  "used": [
+    "node"
+  ],
+  "components": {
+    "node": {
+      "version": "16.20.2",
+      "licence": "MIT"
+    }
+  }
+}

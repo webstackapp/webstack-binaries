@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "platform": "linux-x64",
-  "sequence": 1,
-  "generated": "2026-12-21T23:59:30Z",
-  "expires": "2027-01-20T23:59:30Z",
+  "sequence": 2,
+  "generated": "2026-12-22T18:39:45Z",
+  "expires": "2027-01-21T18:39:45Z",
   "packages": [
     {
       "id": "apache",
@@ -53,6 +53,62 @@
                 "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/apache-2.4.52-1/sources-apache-2.4.52-1-linux-x64.tar"
               },
               "date": "2026-12-21"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bun",
+      "kind": "tool",
+      "name": "Bun",
+      "licence": "MIT AND LGPL-2.0-only",
+      "hosting": "vendor",
+      "lines": [
+        {
+          "line": "1",
+          "status": "active",
+          "builds": [
+            {
+              "version": "1.5.0",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64-baseline.zip",
+                  "size": 79855524,
+                  "unpacked_size": 159201928,
+                  "sha256": "95e57eecbe15d4570b0353bad0e9eee33656c8a4e533aee867781adbe2da701d",
+                  "format": "zip",
+                  "strip": 1,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "commands": [
+                  {
+                    "name": "bun",
+                    "file": "bun"
+                  },
+                  {
+                    "name": "bunx",
+                    "file": "bun",
+                    "args": [
+                      "x"
+                    ]
+                  }
+                ]
+              },
+              "licences": [
+                "LGPL-2.0-only",
+                "MIT"
+              ],
+              "notices": "https://github.com/oven-sh/bun/blob/bun-v1.5.0/LICENSE.md",
+              "source": {
+                "lock": "locks/linux-x64/bun-1.json"
+              },
+              "date": "2026-12-22"
             }
           ]
         }
@@ -210,6 +266,225 @@
                 "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/nginx-1.31.11-1/sources-nginx-1.31.11-1-linux-x64.tar"
               },
               "date": "2026-12-21"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "node",
+      "kind": "runtime",
+      "name": "Node.js",
+      "licence": "MIT",
+      "hosting": "vendor",
+      "lines": [
+        {
+          "line": "26",
+          "eol": "2029-04-30",
+          "status": "active",
+          "builds": [
+            {
+              "version": "26.15.1",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://nodejs.org/dist/v26.15.1/node-v26.15.1-linux-x64.tar.xz",
+                  "size": 34979808,
+                  "unpacked_size": 227992599,
+                  "sha256": "382e7f8a496c242fcfa2063d23d7904cb5b0629a6cb059e26548f047511e41ae",
+                  "format": "tar.xz",
+                  "strip": 1,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "node": "bin/node"
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/nodejs/node/blob/v26.15.1/LICENSE",
+              "source": {
+                "lock": "locks/linux-x64/node-26.json"
+              },
+              "date": "2026-12-22"
+            }
+          ]
+        },
+        {
+          "line": "24",
+          "eol": "2028-04-30",
+          "status": "security",
+          "builds": [
+            {
+              "version": "24.24.0",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.xz",
+                  "size": 32331820,
+                  "unpacked_size": 201911816,
+                  "sha256": "e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17",
+                  "format": "tar.xz",
+                  "strip": 1,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "node": "bin/node"
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/nodejs/node/blob/v24.24.0/LICENSE",
+              "source": {
+                "lock": "locks/linux-x64/node-24.json"
+              },
+              "date": "2026-12-22"
+            }
+          ]
+        },
+        {
+          "line": "22",
+          "eol": "2027-04-30",
+          "status": "security",
+          "builds": [
+            {
+              "version": "22.24.0",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-x64.tar.xz",
+                  "size": 31188248,
+                  "unpacked_size": 196212465,
+                  "sha256": "d97f6cf3dcda8aac8401ffc168b0e6b6debb387a10816752e40e4bc88de33fa2",
+                  "format": "tar.xz",
+                  "strip": 1,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "node": "bin/node"
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/nodejs/node/blob/v22.24.0/LICENSE",
+              "source": {
+                "lock": "locks/linux-x64/node-22.json"
+              },
+              "date": "2026-12-22"
+            }
+          ]
+        },
+        {
+          "line": "20",
+          "eol": "2026-04-30",
+          "status": "eol",
+          "builds": [
+            {
+              "version": "20.20.2",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://nodejs.org/dist/v20.20.2/node-v20.20.2-linux-x64.tar.xz",
+                  "size": 26169540,
+                  "unpacked_size": 160074810,
+                  "sha256": "df770b2a6f130ed8627c9782c988fda9669fa23898329a61a871e32f965e007d",
+                  "format": "tar.xz",
+                  "strip": 1,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "node": "bin/node"
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/nodejs/node/blob/v20.20.2/LICENSE",
+              "source": {
+                "lock": "locks/linux-x64/node-20.json"
+              },
+              "date": "2026-12-22"
+            }
+          ]
+        },
+        {
+          "line": "18",
+          "eol": "2025-04-30",
+          "status": "eol",
+          "builds": [
+            {
+              "version": "18.20.8",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://nodejs.org/dist/v18.20.8/node-v18.20.8-linux-x64.tar.xz",
+                  "size": 24011112,
+                  "unpacked_size": 153997791,
+                  "sha256": "5467ee62d6af1411d46b6a10e3fb5cacc92734dbcef465fea14e7b90993001c9",
+                  "format": "tar.xz",
+                  "strip": 1,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "node": "bin/node"
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/nodejs/node/blob/v18.20.8/LICENSE",
+              "source": {
+                "lock": "locks/linux-x64/node-18.json"
+              },
+              "date": "2026-12-22"
+            }
+          ]
+        },
+        {
+          "line": "16",
+          "eol": "2023-09-11",
+          "status": "eol",
+          "builds": [
+            {
+              "version": "16.20.2",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://nodejs.org/dist/v16.20.2/node-v16.20.2-linux-x64.tar.xz",
+                  "size": 22556484,
+                  "unpacked_size": 98461985,
+                  "sha256": "874463523f26ed528634580247f403d200ba17a31adf2de98a7b124c6eb33d87",
+                  "format": "tar.xz",
+                  "strip": 1,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "node": "bin/node"
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/nodejs/node/blob/v16.20.2/LICENSE",
+              "source": {
+                "lock": "locks/linux-x64/node-16.json"
+              },
+              "date": "2026-12-22"
             }
           ]
         }
@@ -3744,6 +4019,370 @@
           "eol": "2019-01-10",
           "status": "unavailable",
           "reason": "PHP 7.0 does not support OpenSSL 3, which the Linux builds use."
+        }
+      ]
+    },
+    {
+      "id": "pnpm",
+      "kind": "tool",
+      "name": "pnpm",
+      "licence": "MIT",
+      "hosting": "vendor",
+      "lines": [
+        {
+          "line": "12",
+          "status": "active",
+          "builds": [
+            {
+              "version": "12.30.1",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/pnpm/pnpm/releases/download/v12.30.1/pnpm-linux-x64.tar.gz",
+                  "size": 28797556,
+                  "unpacked_size": 68768546,
+                  "sha256": "49bb526fbc273538be733746d044ac016f20b12c74bf57dd35f5296c433ca2c2",
+                  "format": "tar.gz",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "commands": [
+                  {
+                    "name": "pnpm",
+                    "file": "pnpm"
+                  },
+                  {
+                    "name": "pnpx",
+                    "file": "pnpm",
+                    "args": [
+                      "dlx"
+                    ]
+                  }
+                ]
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/pnpm/pnpm/blob/v12.30.1/LICENSE",
+              "source": {
+                "lock": "locks/linux-x64/pnpm-12.json"
+              },
+              "date": "2026-12-22"
+            }
+          ]
+        },
+        {
+          "line": "11",
+          "status": "active",
+          "builds": [
+            {
+              "version": "11.29.1",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://registry.npmjs.org/pnpm/-/pnpm-11.29.1.tgz",
+                  "size": 5904604,
+                  "unpacked_size": 23655802,
+                  "sha256": "80db3c56a93e915268e9e0f44cf98df41be811a0014bc01bbb9c1a732fc211cf",
+                  "format": "tar.gz",
+                  "strip": 1,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "commands": [
+                  {
+                    "name": "pnpm",
+                    "file": "bin/pnpm.mjs",
+                    "with": "node"
+                  },
+                  {
+                    "name": "pnpx",
+                    "file": "bin/pnpx.mjs",
+                    "with": "node"
+                  }
+                ]
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/pnpm/pnpm/blob/v11.29.1/LICENSE",
+              "source": {
+                "lock": "locks/linux-x64/pnpm-11.json"
+              },
+              "date": "2026-12-22"
+            }
+          ]
+        },
+        {
+          "line": "10",
+          "status": "active",
+          "builds": [
+            {
+              "version": "10.34.10",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://registry.npmjs.org/pnpm/-/pnpm-10.34.10.tgz",
+                  "size": 4913888,
+                  "unpacked_size": 20020974,
+                  "sha256": "e1e379211d52c551571212c14ec5def5de6634ca3833e522088ae0ef9b796bc9",
+                  "format": "tar.gz",
+                  "strip": 1,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "commands": [
+                  {
+                    "name": "pnpm",
+                    "file": "bin/pnpm.cjs",
+                    "with": "node"
+                  },
+                  {
+                    "name": "pnpx",
+                    "file": "bin/pnpx.cjs",
+                    "with": "node"
+                  }
+                ]
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/pnpm/pnpm/blob/v10.34.10/LICENSE",
+              "source": {
+                "lock": "locks/linux-x64/pnpm-10.json"
+              },
+              "date": "2026-12-22"
+            }
+          ]
+        },
+        {
+          "line": "9",
+          "status": "active",
+          "builds": [
+            {
+              "version": "9.15.9",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://registry.npmjs.org/pnpm/-/pnpm-9.15.9.tgz",
+                  "size": 4311450,
+                  "unpacked_size": 17420406,
+                  "sha256": "cf86a7ad764406395d4286a6d09d730711720acc6d93e9dce9ac7ac4dc4a28a7",
+                  "format": "tar.gz",
+                  "strip": 1,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "commands": [
+                  {
+                    "name": "pnpm",
+                    "file": "bin/pnpm.cjs",
+                    "with": "node"
+                  },
+                  {
+                    "name": "pnpx",
+                    "file": "bin/pnpx.cjs",
+                    "with": "node"
+                  }
+                ]
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/pnpm/pnpm/blob/v9.15.9/LICENSE",
+              "source": {
+                "lock": "locks/linux-x64/pnpm-9.json"
+              },
+              "date": "2026-12-22"
+            }
+          ]
+        },
+        {
+          "line": "8",
+          "status": "active",
+          "builds": [
+            {
+              "version": "8.15.9",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://registry.npmjs.org/pnpm/-/pnpm-8.15.9.tgz",
+                  "size": 3827587,
+                  "unpacked_size": 15146658,
+                  "sha256": "daa27a0b541bc635323ff96c2ded995467ff9fe6d69ff67021558aa9ad9dcc36",
+                  "format": "tar.gz",
+                  "strip": 1,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "commands": [
+                  {
+                    "name": "pnpm",
+                    "file": "bin/pnpm.cjs",
+                    "with": "node"
+                  },
+                  {
+                    "name": "pnpx",
+                    "file": "bin/pnpx.cjs",
+                    "with": "node"
+                  }
+                ]
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/pnpm/pnpm/blob/v8.15.9/LICENSE",
+              "source": {
+                "lock": "locks/linux-x64/pnpm-8.json"
+              },
+              "date": "2026-12-22"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yarn",
+      "kind": "tool",
+      "name": "Yarn",
+      "licence": "BSD-2-Clause",
+      "hosting": "vendor",
+      "lines": [
+        {
+          "line": "4",
+          "status": "active",
+          "builds": [
+            {
+              "version": "4.19.0",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://registry.npmjs.org/@yarnpkg/cli-dist/-/cli-dist-4.19.0.tgz",
+                  "size": 1311947,
+                  "unpacked_size": 3702857,
+                  "sha256": "96a5c3ec72472c44e16042caded154ad4c5cf267ab42ed337a9aa1f501a4f735",
+                  "format": "tar.gz",
+                  "strip": 1,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "commands": [
+                  {
+                    "name": "yarn",
+                    "file": "bin/yarn.js",
+                    "with": "node"
+                  }
+                ]
+              },
+              "licences": [
+                "BSD-2-Clause"
+              ],
+              "notices": "https://github.com/yarnpkg/berry/blob/@yarnpkg/cli/4.19.0/LICENSE.md",
+              "source": {
+                "lock": "locks/linux-x64/yarn-4.json"
+              },
+              "date": "2026-12-22"
+            }
+          ]
+        },
+        {
+          "line": "3",
+          "status": "active",
+          "builds": [
+            {
+              "version": "3.8.7",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://registry.npmjs.org/@yarnpkg/cli-dist/-/cli-dist-3.8.7.tgz",
+                  "size": 887813,
+                  "unpacked_size": 2242967,
+                  "sha256": "fc06b5df6ee5f43580f7b786cf4bdfcd6de4108827ba7cf85776608b3ab34207",
+                  "format": "tar.gz",
+                  "strip": 1,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "commands": [
+                  {
+                    "name": "yarn",
+                    "file": "bin/yarn.js",
+                    "with": "node"
+                  }
+                ]
+              },
+              "licences": [
+                "BSD-2-Clause"
+              ],
+              "notices": "https://github.com/yarnpkg/berry/blob/@yarnpkg/cli/3.8.7/LICENSE.md",
+              "source": {
+                "lock": "locks/linux-x64/yarn-3.json"
+              },
+              "date": "2026-12-22"
+            }
+          ]
+        },
+        {
+          "line": "1",
+          "status": "active",
+          "builds": [
+            {
+              "version": "1.22.22",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://registry.npmjs.org/yarn/-/yarn-1.22.22.tgz",
+                  "size": 1238429,
+                  "unpacked_size": 5340487,
+                  "sha256": "c17d3797fb9a9115bf375e31bfd30058cac6bc9c3b8807a3d8cb2094794b51ca",
+                  "format": "tar.gz",
+                  "strip": 1,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "commands": [
+                  {
+                    "name": "yarn",
+                    "file": "bin/yarn.js",
+                    "with": "node"
+                  }
+                ]
+              },
+              "licences": [
+                "BSD-2-Clause"
+              ],
+              "notices": "https://github.com/yarnpkg/yarn/blob/v1.22.22/LICENSE",
+              "source": {
+                "lock": "locks/linux-x64/yarn-1.json"
+              },
+              "date": "2026-12-22"
+            }
+          ]
         }
       ]
     }

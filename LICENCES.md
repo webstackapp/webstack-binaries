@@ -44,6 +44,14 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | pcre2 | 10.50 | BSD-3-Clause |
 
+## node 22.24.0-1, darwin-arm64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| node | 22.24.0 | MIT |
+
 ## php 8.5.14-1, darwin-arm64
 
 Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.5.14-1/sources-php-8.5.14-1-darwin-arm64.tar).
@@ -631,6 +639,14 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | xz | 5.8.5 | 0BSD |
 | zstd | 1.6.0 | BSD-3-Clause |
 
+## pnpm 12.30.1-1, darwin-arm64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| pnpm | 12.30.1 | MIT |
+
 ## apache 2.4.52-1, linux-x64
 
 Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/apache-2.4.52-1/sources-apache-2.4.52-1-linux-x64.tar).
@@ -648,6 +664,14 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | pcre3 | 2:8.39-13ubuntu0.22.04.1 | BSD-3-Clause |
 | util-linux | 2.37.2-4ubuntu3.6 | BSD-3-Clause |
 | zlib | 1:1.2.11.dfsg-2ubuntu9.2 | Zlib |
+
+## bun 1.5.0-1, linux-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| bun | 1.5.0 | MIT AND LGPL-2.0-only |
 
 ## caddy 2.11.9-1, linux-x64
 
@@ -679,6 +703,54 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | nginx | 1.31.11 | BSD-2-Clause |
 | openssl | 3.6.5 | Apache-2.0 |
 | pcre2 | 10.49 | BSD-3-Clause |
+
+## node 26.15.1-1, linux-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| node | 26.15.1 | MIT |
+
+## node 24.24.0-1, linux-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| node | 24.24.0 | MIT |
+
+## node 22.24.0-1, linux-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| node | 22.24.0 | MIT |
+
+## node 20.20.2-1, linux-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| node | 20.20.2 | MIT |
+
+## node 18.20.8-1, linux-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| node | 18.20.8 | MIT |
+
+## node 16.20.2-1, linux-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| node | 16.20.2 | MIT |
 
 ## php 8.5.13-1, linux-x64
 
@@ -1371,6 +1443,70 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | xz-utils | 5.2.5-2ubuntu1.2 | 0BSD |
 | zlib | 1:1.2.11.dfsg-2ubuntu9.2 | Zlib |
 
+## pnpm 12.30.1-1, linux-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| pnpm | 12.30.1 | MIT |
+
+## pnpm 11.29.1-1, linux-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| pnpm | 11.29.1 | MIT |
+
+## pnpm 10.34.10-1, linux-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| pnpm | 10.34.10 | MIT |
+
+## pnpm 9.15.9-1, linux-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| pnpm | 9.15.9 | MIT |
+
+## pnpm 8.15.9-1, linux-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| pnpm | 8.15.9 | MIT |
+
+## yarn 4.19.0-1, linux-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| yarn | 4.19.0 | BSD-2-Clause |
+
+## yarn 3.8.7-1, linux-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| yarn | 3.8.7 | BSD-2-Clause |
+
+## yarn 1.22.22-1, linux-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| yarn | 1.22.22 | BSD-2-Clause |
+
 ## apache 2.4.72-1, windows-x64
 
 Hosting: vendor.
@@ -1378,6 +1514,14 @@ Hosting: vendor.
 | Part | Version | Licence |
 |---|---|---|
 | apache | 2.4.72 | Apache-2.0 |
+
+## bun 1.5.0-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| bun | 1.5.0 | MIT AND LGPL-2.0-only |
 
 ## caddy 2.11.9-1, windows-x64
 
@@ -1394,6 +1538,54 @@ Hosting: vendor.
 | Part | Version | Licence |
 |---|---|---|
 | nginx | 1.31.11 | BSD-2-Clause |
+
+## node 26.15.1-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| node | 26.15.1 | MIT |
+
+## node 24.24.0-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| node | 24.24.0 | MIT |
+
+## node 22.24.0-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| node | 22.24.0 | MIT |
+
+## node 20.20.2-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| node | 20.20.2 | MIT |
+
+## node 18.20.8-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| node | 18.20.8 | MIT |
+
+## node 16.20.2-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| node | 16.20.2 | MIT |
 
 ## php 8.5.14-1, windows-x64
 
@@ -1526,3 +1718,67 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | php | 7.0.33 | PHP-3.01 AND Zend-2.0 |
 | redis | 4.2.0 | PHP-3.01 |
 | xdebug | 2.6.1 | Xdebug-1.03 |
+
+## pnpm 12.30.1-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| pnpm | 12.30.1 | MIT |
+
+## pnpm 11.29.1-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| pnpm | 11.29.1 | MIT |
+
+## pnpm 10.34.10-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| pnpm | 10.34.10 | MIT |
+
+## pnpm 9.15.9-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| pnpm | 9.15.9 | MIT |
+
+## pnpm 8.15.9-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| pnpm | 8.15.9 | MIT |
+
+## yarn 4.19.0-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| yarn | 4.19.0 | BSD-2-Clause |
+
+## yarn 3.8.7-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| yarn | 3.8.7 | BSD-2-Clause |
+
+## yarn 1.22.22-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| yarn | 1.22.22 | BSD-2-Clause |

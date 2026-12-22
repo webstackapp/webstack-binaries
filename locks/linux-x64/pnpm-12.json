@@ -1,0 +1,23 @@
+{
+  "version": "12.30.1",
+  "main": [
+    "pnpm"
+  ],
+  "inputs": [
+    {
+      "name": "pnpm",
+      "version": "12.30.1",
+      "url": "https://github.com/pnpm/pnpm/releases/download/v12.30.1/pnpm-linux-x64.tar.gz",
+      "sha256": "49bb526fbc273538be733746d044ac016f20b12c74bf57dd35f5296c433ca2c2"
+    }
+  ],
+  "used": [
+    "pnpm"
+  ],
+  "components": {
+    "pnpm": {
+      "version": "12.30.1",
+      "licence": "MIT"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "version": "1.5.0",
+  "main": [
+    "bun"
+  ],
+  "inputs": [
+    {
+      "name": "bun",
+      "version": "1.5.0",
+      "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64-baseline.zip",
+      "sha256": "95e57eecbe15d4570b0353bad0e9eee33656c8a4e533aee867781adbe2da701d"
+    }
+  ],
+  "used": [
+    "bun"
+  ],
+  "components": {
+    "bun": {
+      "version": "1.5.0",
+      "licence": "MIT AND LGPL-2.0-only"
+    }
+  }
+}

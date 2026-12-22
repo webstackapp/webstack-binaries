@@ -88,6 +88,19 @@
     }
   },
   {
+    "package": "node",
+    "platform": "darwin-arm64",
+    "version": "22.24.0-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "node": {
+        "version": "22.24.0",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
     "package": "php",
     "platform": "darwin-arm64",
     "version": "8.5.14-1",
@@ -2227,6 +2240,19 @@
     }
   },
   {
+    "package": "pnpm",
+    "platform": "darwin-arm64",
+    "version": "12.30.1-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "pnpm": {
+        "version": "12.30.1",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
     "package": "apache",
     "platform": "linux-x64",
     "version": "2.4.52-1",
@@ -2276,6 +2302,19 @@
       "zlib": {
         "version": "1:1.2.11.dfsg-2ubuntu9.2",
         "licence": "Zlib"
+      }
+    }
+  },
+  {
+    "package": "bun",
+    "platform": "linux-x64",
+    "version": "1.5.0-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "bun": {
+        "version": "1.5.0",
+        "licence": "MIT AND LGPL-2.0-only"
       }
     }
   },
@@ -2343,6 +2382,84 @@
       "pcre2": {
         "version": "10.49",
         "licence": "BSD-3-Clause"
+      }
+    }
+  },
+  {
+    "package": "node",
+    "platform": "linux-x64",
+    "version": "26.15.1-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "node": {
+        "version": "26.15.1",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "node",
+    "platform": "linux-x64",
+    "version": "24.24.0-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "node": {
+        "version": "24.24.0",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "node",
+    "platform": "linux-x64",
+    "version": "22.24.0-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "node": {
+        "version": "22.24.0",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "node",
+    "platform": "linux-x64",
+    "version": "20.20.2-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "node": {
+        "version": "20.20.2",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "node",
+    "platform": "linux-x64",
+    "version": "18.20.8-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "node": {
+        "version": "18.20.8",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "node",
+    "platform": "linux-x64",
+    "version": "16.20.2-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "node": {
+        "version": "16.20.2",
+        "licence": "MIT"
       }
     }
   },
@@ -4940,6 +5057,110 @@
     }
   },
   {
+    "package": "pnpm",
+    "platform": "linux-x64",
+    "version": "12.30.1-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "pnpm": {
+        "version": "12.30.1",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "pnpm",
+    "platform": "linux-x64",
+    "version": "11.29.1-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "pnpm": {
+        "version": "11.29.1",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "pnpm",
+    "platform": "linux-x64",
+    "version": "10.34.10-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "pnpm": {
+        "version": "10.34.10",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "pnpm",
+    "platform": "linux-x64",
+    "version": "9.15.9-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "pnpm": {
+        "version": "9.15.9",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "pnpm",
+    "platform": "linux-x64",
+    "version": "8.15.9-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "pnpm": {
+        "version": "8.15.9",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "yarn",
+    "platform": "linux-x64",
+    "version": "4.19.0-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "yarn": {
+        "version": "4.19.0",
+        "licence": "BSD-2-Clause"
+      }
+    }
+  },
+  {
+    "package": "yarn",
+    "platform": "linux-x64",
+    "version": "3.8.7-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "yarn": {
+        "version": "3.8.7",
+        "licence": "BSD-2-Clause"
+      }
+    }
+  },
+  {
+    "package": "yarn",
+    "platform": "linux-x64",
+    "version": "1.22.22-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "yarn": {
+        "version": "1.22.22",
+        "licence": "BSD-2-Clause"
+      }
+    }
+  },
+  {
     "package": "apache",
     "platform": "windows-x64",
     "version": "2.4.72-1",
@@ -4949,6 +5170,19 @@
       "apache": {
         "version": "2.4.72",
         "licence": "Apache-2.0"
+      }
+    }
+  },
+  {
+    "package": "bun",
+    "platform": "windows-x64",
+    "version": "1.5.0-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "bun": {
+        "version": "1.5.0",
+        "licence": "MIT AND LGPL-2.0-only"
       }
     }
   },
@@ -4975,6 +5209,84 @@
       "nginx": {
         "version": "1.31.11",
         "licence": "BSD-2-Clause"
+      }
+    }
+  },
+  {
+    "package": "node",
+    "platform": "windows-x64",
+    "version": "26.15.1-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "node": {
+        "version": "26.15.1",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "node",
+    "platform": "windows-x64",
+    "version": "24.24.0-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "node": {
+        "version": "24.24.0",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "node",
+    "platform": "windows-x64",
+    "version": "22.24.0-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "node": {
+        "version": "22.24.0",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "node",
+    "platform": "windows-x64",
+    "version": "20.20.2-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "node": {
+        "version": "20.20.2",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "node",
+    "platform": "windows-x64",
+    "version": "18.20.8-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "node": {
+        "version": "18.20.8",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "node",
+    "platform": "windows-x64",
+    "version": "16.20.2-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "node": {
+        "version": "16.20.2",
+        "licence": "MIT"
       }
     }
   },
@@ -5294,6 +5606,110 @@
       "xdebug": {
         "version": "2.6.1",
         "licence": "Xdebug-1.03"
+      }
+    }
+  },
+  {
+    "package": "pnpm",
+    "platform": "windows-x64",
+    "version": "12.30.1-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "pnpm": {
+        "version": "12.30.1",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "pnpm",
+    "platform": "windows-x64",
+    "version": "11.29.1-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "pnpm": {
+        "version": "11.29.1",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "pnpm",
+    "platform": "windows-x64",
+    "version": "10.34.10-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "pnpm": {
+        "version": "10.34.10",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "pnpm",
+    "platform": "windows-x64",
+    "version": "9.15.9-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "pnpm": {
+        "version": "9.15.9",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "pnpm",
+    "platform": "windows-x64",
+    "version": "8.15.9-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "pnpm": {
+        "version": "8.15.9",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "yarn",
+    "platform": "windows-x64",
+    "version": "4.19.0-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "yarn": {
+        "version": "4.19.0",
+        "licence": "BSD-2-Clause"
+      }
+    }
+  },
+  {
+    "package": "yarn",
+    "platform": "windows-x64",
+    "version": "3.8.7-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "yarn": {
+        "version": "3.8.7",
+        "licence": "BSD-2-Clause"
+      }
+    }
+  },
+  {
+    "package": "yarn",
+    "platform": "windows-x64",
+    "version": "1.22.22-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "yarn": {
+        "version": "1.22.22",
+        "licence": "BSD-2-Clause"
       }
     }
   }

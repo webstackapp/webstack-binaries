@@ -1,0 +1,23 @@
+{
+  "version": "3.8.7",
+  "main": [
+    "yarn"
+  ],
+  "inputs": [
+    {
+      "name": "yarn",
+      "version": "3.8.7",
+      "url": "https://registry.npmjs.org/@yarnpkg/cli-dist/-/cli-dist-3.8.7.tgz",
+      "sha256": "fc06b5df6ee5f43580f7b786cf4bdfcd6de4108827ba7cf85776608b3ab34207"
+    }
+  ],
+  "used": [
+    "yarn"
+  ],
+  "components": {
+    "yarn": {
+      "version": "3.8.7",
+      "licence": "BSD-2-Clause"
+    }
+  }
+}

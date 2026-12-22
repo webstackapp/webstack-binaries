@@ -1,0 +1,23 @@
+{
+  "version": "9.15.9",
+  "main": [
+    "pnpm"
+  ],
+  "inputs": [
+    {
+      "name": "pnpm",
+      "version": "9.15.9",
+      "url": "https://registry.npmjs.org/pnpm/-/pnpm-9.15.9.tgz",
+      "sha256": "cf86a7ad764406395d4286a6d09d730711720acc6d93e9dce9ac7ac4dc4a28a7"
+    }
+  ],
+  "used": [
+    "pnpm"
+  ],
+  "components": {
+    "pnpm": {
+      "version": "9.15.9",
+      "licence": "MIT"
+    }
+  }
+}
