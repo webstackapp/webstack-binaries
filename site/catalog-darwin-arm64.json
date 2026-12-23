@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "platform": "darwin-arm64",
-  "sequence": 9,
-  "generated": "2026-12-23T12:26:16Z",
-  "expires": "2027-01-22T12:26:16Z",
+  "sequence": 10,
+  "generated": "2026-12-23T13:42:39Z",
+  "expires": "2027-01-22T13:42:39Z",
   "packages": [
     {
       "id": "apache",
@@ -7460,6 +7460,195 @@
               "notices": "https://github.com/pnpm/pnpm/blob/v8.15.9/LICENSE",
               "source": {
                 "lock": "locks/darwin-arm64/pnpm-8.json"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "postgresql",
+      "kind": "service",
+      "name": "PostgreSQL",
+      "licence": "PostgreSQL",
+      "hosting": "rehosted",
+      "lines": [
+        {
+          "line": "17",
+          "eol": "2029-11-08",
+          "status": "active",
+          "builds": [
+            {
+              "version": "17.12",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-17.12-1/postgresql-17.12-1-darwin-arm64.tar.zst",
+                  "mirrors": [],
+                  "size": 19758606,
+                  "unpacked_size": 74632455,
+                  "sha256": "749f1888e1e223015a41ed422a9aa5c2ae63c1428d1f3d159cd19ea4a57ea732",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "server": "Cellar/postgresql@17/17.12/bin/postgres",
+                "init": "Cellar/postgresql@17/17.12/bin/initdb",
+                "client": "Cellar/postgresql@17/17.12/bin/psql",
+                "dump": "Cellar/postgresql@17/17.12/bin/pg_dump",
+                "restore": "Cellar/postgresql@17/17.12/bin/pg_restore",
+                "stop": {
+                  "method": "command",
+                  "command": [
+                    "Cellar/postgresql@17/17.12/bin/pg_ctl",
+                    "stop",
+                    "-D",
+                    "{data}",
+                    "-m",
+                    "fast",
+                    "-W"
+                  ]
+                }
+              },
+              "licences": [
+                "Apache-2.0",
+                "BSD-2-Clause",
+                "BSD-3-Clause",
+                "GPL-3.0-or-later",
+                "LGPL-2.1-or-later",
+                "MIT",
+                "PostgreSQL",
+                "Unicode-3.0"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/darwin-arm64/postgresql-17.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-17.12-1/sources-postgresql-17.12-1-darwin-arm64.tar"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
+        {
+          "line": "18",
+          "eol": "2030-11-14",
+          "status": "active",
+          "builds": [
+            {
+              "version": "18.7",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-18.7-1/postgresql-18.7-1-darwin-arm64.tar.zst",
+                  "mirrors": [],
+                  "size": 19905232,
+                  "unpacked_size": 75324881,
+                  "sha256": "12a793bcefe70d6930721c56418003ffd9ca11768ae69fa79e1f9c47c850e8d4",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "server": "Cellar/postgresql@18/18.7/bin/postgres",
+                "init": "Cellar/postgresql@18/18.7/bin/initdb",
+                "client": "Cellar/postgresql@18/18.7/bin/psql",
+                "dump": "Cellar/postgresql@18/18.7/bin/pg_dump",
+                "restore": "Cellar/postgresql@18/18.7/bin/pg_restore",
+                "stop": {
+                  "method": "command",
+                  "command": [
+                    "Cellar/postgresql@18/18.7/bin/pg_ctl",
+                    "stop",
+                    "-D",
+                    "{data}",
+                    "-m",
+                    "fast",
+                    "-W"
+                  ]
+                }
+              },
+              "licences": [
+                "Apache-2.0",
+                "BSD-2-Clause",
+                "BSD-3-Clause",
+                "GPL-3.0-or-later",
+                "LGPL-2.1-or-later",
+                "MIT",
+                "PostgreSQL",
+                "Unicode-3.0"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/darwin-arm64/postgresql-18.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-18.7-1/sources-postgresql-18.7-1-darwin-arm64.tar"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
+        {
+          "line": "19",
+          "eol": "2031-11-19",
+          "status": "active",
+          "builds": [
+            {
+              "version": "19.0",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-19.0-1/postgresql-19.0-1-darwin-arm64.tar.zst",
+                  "mirrors": [],
+                  "size": 20090056,
+                  "unpacked_size": 75931775,
+                  "sha256": "56786c3d83387d3f037f010324d44bd7b9615f392348217858aaed90ab15bcf1",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "server": "Cellar/postgresql@19/19.0/bin/postgres",
+                "init": "Cellar/postgresql@19/19.0/bin/initdb",
+                "client": "Cellar/postgresql@19/19.0/bin/psql",
+                "dump": "Cellar/postgresql@19/19.0/bin/pg_dump",
+                "restore": "Cellar/postgresql@19/19.0/bin/pg_restore",
+                "stop": {
+                  "method": "command",
+                  "command": [
+                    "Cellar/postgresql@19/19.0/bin/pg_ctl",
+                    "stop",
+                    "-D",
+                    "{data}",
+                    "-m",
+                    "fast",
+                    "-W"
+                  ]
+                }
+              },
+              "licences": [
+                "Apache-2.0",
+                "BSD-2-Clause",
+                "BSD-3-Clause",
+                "GPL-3.0-or-later",
+                "LGPL-2.1-or-later",
+                "MIT",
+                "PostgreSQL",
+                "Unicode-3.0"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/darwin-arm64/postgresql-19.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-19.0-1/sources-postgresql-19.0-1-darwin-arm64.tar"
               },
               "date": "2026-12-23"
             }
