@@ -539,7 +539,9 @@ class Check:
 
     def _start_postgresql(self, data, port):
         if not WINDOWS:
-            return self.start(self.path("server"), "-D", data, port=port)
+            self.start(self.path("server"), "-D", data, port=port)
+            # The port opens before the server accepts a client.
+            return self._wait_postgresql(data)
         # The account of the runner is an administrator, which the server
         # refuses. `pg_ctl` starts it with fewer rights, and ends when it is ready.
         control = self.root / self.layout["stop"]["command"][0]
@@ -548,6 +550,14 @@ class Check:
             args = [str(control), "start", "-w", "-D", str(data)]
             code = subprocess.call(args, stdout=file, stderr=file, env=self.env, cwd=self.folder, timeout=60)
         self.true("the server starts", code == 0, log.read_text("utf-8", "replace"))
+
+    def _wait_postgresql(self, data):
+        """Waits for the status in the last line of `postmaster.pid`."""
+        end = time.monotonic() + 20
+        while not (data / "postmaster.pid").read_text("utf-8").rstrip().endswith("\nready"):
+            if time.monotonic() > end:
+                raise SystemExit("FAILED: the server does not become ready")
+            time.sleep(0.1)
 
     def _stop_postgresql(self, data):
         if not WINDOWS:
