@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "platform": "darwin-arm64",
-  "sequence": 7,
-  "generated": "2026-12-23T07:55:33Z",
-  "expires": "2027-01-22T07:55:33Z",
+  "sequence": 8,
+  "generated": "2026-12-23T11:30:14Z",
+  "expires": "2027-01-22T11:30:14Z",
   "packages": [
     {
       "id": "apache",
@@ -293,6 +293,174 @@
       ]
     },
     {
+      "id": "mariadb",
+      "kind": "service",
+      "name": "MariaDB",
+      "licence": "GPL-2.0-only",
+      "hosting": "rehosted",
+      "lines": [
+        {
+          "line": "10.11",
+          "eol": "2028-02-16",
+          "status": "active",
+          "builds": [
+            {
+              "version": "10.11.20",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-10.11.20-1/mariadb-10.11.20-1-darwin-arm64.tar.zst",
+                  "mirrors": [],
+                  "size": 9658874,
+                  "unpacked_size": 58207938,
+                  "sha256": "e4b06f1c6d5a5d68981eb897dc27ecffec1c4a9426311b781320850d172568c4",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "server": "bin/mariadbd",
+                "client": "bin/mariadb",
+                "dump": "bin/mariadb-dump",
+                "share": "share",
+                "stop": {
+                  "method": "signal"
+                },
+                "init_sql": [
+                  "share/mysql_system_tables.sql",
+                  "share/mysql_performance_tables.sql",
+                  "share/mysql_system_tables_data.sql",
+                  "share/fill_help_tables.sql",
+                  "share/maria_add_gis_sp_bootstrap.sql",
+                  "share/mysql_sys_schema.sql"
+                ]
+              },
+              "licences": [
+                "Apache-2.0",
+                "BSD-3-Clause",
+                "GPL-2.0-only"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/darwin-arm64/mariadb-10.11.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-10.11.20-1/sources-mariadb-10.11.20-1-darwin-arm64.tar"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
+        {
+          "line": "11.4",
+          "eol": "2029-05-29",
+          "status": "active",
+          "builds": [
+            {
+              "version": "11.4.14",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-11.4.14-1/mariadb-11.4.14-1-darwin-arm64.tar.zst",
+                  "mirrors": [],
+                  "size": 9693245,
+                  "unpacked_size": 57772452,
+                  "sha256": "2bad1f59fa801f0921a1d0d54b40fc5c61bc18dab45100558ff8800cfe2e1b7f",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "server": "bin/mariadbd",
+                "client": "bin/mariadb",
+                "dump": "bin/mariadb-dump",
+                "share": "share",
+                "stop": {
+                  "method": "signal"
+                },
+                "init_sql": [
+                  "share/mariadb_system_tables.sql",
+                  "share/mariadb_performance_tables.sql",
+                  "share/mariadb_system_tables_data.sql",
+                  "share/fill_help_tables.sql",
+                  "share/maria_add_gis_sp_bootstrap.sql",
+                  "share/mariadb_sys_schema.sql"
+                ]
+              },
+              "licences": [
+                "Apache-2.0",
+                "BSD-3-Clause",
+                "GPL-2.0-only"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/darwin-arm64/mariadb-11.4.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-11.4.14-1/sources-mariadb-11.4.14-1-darwin-arm64.tar"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
+        {
+          "line": "12.3",
+          "eol": "2029-06-12",
+          "status": "active",
+          "builds": [
+            {
+              "version": "12.3.4",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-12.3.4-1/mariadb-12.3.4-1-darwin-arm64.tar.zst",
+                  "mirrors": [],
+                  "size": 10093423,
+                  "unpacked_size": 60362329,
+                  "sha256": "d15e602a7b488278bbd70ba53833c1912c31f2514972c1bef15525b22d273c93",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "server": "bin/mariadbd",
+                "client": "bin/mariadb",
+                "dump": "bin/mariadb-dump",
+                "share": "share",
+                "stop": {
+                  "method": "signal"
+                },
+                "init_sql": [
+                  "share/mariadb_system_tables.sql",
+                  "share/mariadb_performance_tables.sql",
+                  "share/mariadb_system_tables_data.sql",
+                  "share/fill_help_tables.sql",
+                  "share/maria_add_gis_sp_bootstrap.sql",
+                  "share/mariadb_sys_schema.sql"
+                ]
+              },
+              "licences": [
+                "Apache-2.0",
+                "BSD-3-Clause",
+                "GPL-2.0-only"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/darwin-arm64/mariadb-12.3.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-12.3.4-1/sources-mariadb-12.3.4-1-darwin-arm64.tar"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "nginx",
       "kind": "server",
       "name": "nginx",
@@ -451,6 +619,42 @@
                 "lock": "locks/darwin-arm64/node-22.json"
               },
               "date": "2026-12-22"
+            }
+          ]
+        },
+        {
+          "line": "20",
+          "eol": "2026-04-30",
+          "status": "eol",
+          "builds": [
+            {
+              "version": "20.20.2",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://nodejs.org/dist/v20.20.2/node-v20.20.2-darwin-arm64.tar.xz",
+                  "target": ".",
+                  "mirrors": [],
+                  "size": 21694528,
+                  "unpacked_size": 150972256,
+                  "sha256": "6375a1d4421bc04ab284ba89459df788a78c49c89e83c463d0eede47e2efc07b",
+                  "format": "tar.xz",
+                  "strip": 1
+                }
+              ],
+              "layout": {
+                "node": "bin/node"
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/nodejs/node/blob/v20.20.2/LICENSE",
+              "source": {
+                "lock": "locks/darwin-arm64/node-20.json"
+              },
+              "date": "2026-12-23"
             }
           ]
         },
@@ -3350,6 +3554,349 @@
           "eol": "2025-12-31",
           "status": "eol",
           "builds": [
+            {
+              "version": "8.1.34",
+              "revision": 3,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/php-8.1.34-3/php-8.1.34-3-darwin-arm64.tar.zst",
+                  "mirrors": [],
+                  "size": 28506714,
+                  "unpacked_size": 104715977,
+                  "sha256": "275bbdf169c0a610a75ead5d94c6322accd2e76849d57dd34f78b9ebf684a8c7",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "fpm": "sbin/php-fpm",
+                "cgi": null,
+                "cafile": "share/cacert.pem",
+                "bin": "bin",
+                "php": "bin/php",
+                "ext_dir": "ext",
+                "openssl_conf": "share/openssl.cnf"
+              },
+              "licences": [
+                "0BSD",
+                "Apache-2.0",
+                "BSD-2-Clause",
+                "BSD-2-Clause-Patent",
+                "BSD-3-Clause",
+                "FTL",
+                "GD",
+                "IJG",
+                "ISC",
+                "LGPL-2.0-or-later",
+                "LGPL-2.1-only",
+                "LGPL-2.1-or-later",
+                "LGPL-3.0-or-later",
+                "MIT",
+                "MPL-2.0",
+                "OLDAP-2.8",
+                "PHP-3.01",
+                "PostgreSQL",
+                "Unicode-3.0",
+                "Xdebug-1.03",
+                "Zend-2.0",
+                "Zlib",
+                "blessing",
+                "curl",
+                "libpng-2.0",
+                "libtiff"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/darwin-arm64/php-8.1.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/php-8.1.34-3/sources-php-8.1.34-3-darwin-arm64.tar"
+              },
+              "extensions": [
+                {
+                  "name": "bcmath",
+                  "type": "builtin"
+                },
+                {
+                  "name": "bz2",
+                  "type": "builtin"
+                },
+                {
+                  "name": "calendar",
+                  "type": "builtin"
+                },
+                {
+                  "name": "core",
+                  "type": "builtin"
+                },
+                {
+                  "name": "ctype",
+                  "type": "builtin"
+                },
+                {
+                  "name": "curl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "date",
+                  "type": "builtin"
+                },
+                {
+                  "name": "dba",
+                  "type": "builtin"
+                },
+                {
+                  "name": "dom",
+                  "type": "builtin"
+                },
+                {
+                  "name": "exif",
+                  "type": "builtin"
+                },
+                {
+                  "name": "ffi",
+                  "type": "builtin"
+                },
+                {
+                  "name": "fileinfo",
+                  "type": "builtin"
+                },
+                {
+                  "name": "filter",
+                  "type": "builtin"
+                },
+                {
+                  "name": "ftp",
+                  "type": "builtin"
+                },
+                {
+                  "name": "gd",
+                  "type": "builtin"
+                },
+                {
+                  "name": "gettext",
+                  "type": "builtin"
+                },
+                {
+                  "name": "gmp",
+                  "type": "builtin"
+                },
+                {
+                  "name": "hash",
+                  "type": "builtin"
+                },
+                {
+                  "name": "iconv",
+                  "type": "builtin"
+                },
+                {
+                  "name": "json",
+                  "type": "builtin"
+                },
+                {
+                  "name": "ldap",
+                  "type": "builtin"
+                },
+                {
+                  "name": "libxml",
+                  "type": "builtin"
+                },
+                {
+                  "name": "mbstring",
+                  "type": "builtin"
+                },
+                {
+                  "name": "mysqli",
+                  "type": "builtin"
+                },
+                {
+                  "name": "mysqlnd",
+                  "type": "builtin"
+                },
+                {
+                  "name": "odbc",
+                  "type": "builtin"
+                },
+                {
+                  "name": "openssl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pcntl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pcre",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_dblib",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_mysql",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_odbc",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_pgsql",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_sqlite",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pgsql",
+                  "type": "builtin"
+                },
+                {
+                  "name": "phar",
+                  "type": "builtin"
+                },
+                {
+                  "name": "posix",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pspell",
+                  "type": "builtin"
+                },
+                {
+                  "name": "readline",
+                  "type": "builtin"
+                },
+                {
+                  "name": "reflection",
+                  "type": "builtin"
+                },
+                {
+                  "name": "session",
+                  "type": "builtin"
+                },
+                {
+                  "name": "shmop",
+                  "type": "builtin"
+                },
+                {
+                  "name": "simplexml",
+                  "type": "builtin"
+                },
+                {
+                  "name": "soap",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sockets",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sodium",
+                  "type": "builtin"
+                },
+                {
+                  "name": "spl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sqlite3",
+                  "type": "builtin"
+                },
+                {
+                  "name": "standard",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sysvmsg",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sysvsem",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sysvshm",
+                  "type": "builtin"
+                },
+                {
+                  "name": "tidy",
+                  "type": "builtin"
+                },
+                {
+                  "name": "tokenizer",
+                  "type": "builtin"
+                },
+                {
+                  "name": "xml",
+                  "type": "builtin"
+                },
+                {
+                  "name": "xmlreader",
+                  "type": "builtin"
+                },
+                {
+                  "name": "xmlwriter",
+                  "type": "builtin"
+                },
+                {
+                  "name": "xsl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "zip",
+                  "type": "builtin"
+                },
+                {
+                  "name": "zlib",
+                  "type": "builtin"
+                },
+                {
+                  "name": "opcache",
+                  "type": "zend",
+                  "file": "ext/opcache.so",
+                  "default": true
+                },
+                {
+                  "name": "igbinary",
+                  "type": "php",
+                  "file": "ext/igbinary.so",
+                  "default": true
+                },
+                {
+                  "name": "msgpack",
+                  "type": "php",
+                  "file": "ext/msgpack.so",
+                  "default": true
+                },
+                {
+                  "name": "intl",
+                  "type": "php",
+                  "file": "ext/intl.so",
+                  "default": true
+                },
+                {
+                  "name": "redis",
+                  "type": "php",
+                  "file": "ext/redis.so",
+                  "default": false
+                },
+                {
+                  "name": "xdebug",
+                  "type": "zend",
+                  "file": "ext/xdebug.so",
+                  "default": false
+                }
+              ],
+              "date": "2026-12-23"
+            },
             {
               "version": "8.1.34",
               "revision": 1,
@@ -6704,6 +7251,106 @@
               "notices": "https://github.com/pnpm/pnpm/blob/v9.15.9/LICENSE",
               "source": {
                 "lock": "locks/darwin-arm64/pnpm-9.json"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
+        {
+          "line": "8",
+          "status": "active",
+          "builds": [
+            {
+              "version": "8.15.9",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://registry.npmjs.org/pnpm/-/pnpm-8.15.9.tgz",
+                  "target": ".",
+                  "mirrors": [],
+                  "size": 3827587,
+                  "unpacked_size": 15146658,
+                  "sha256": "daa27a0b541bc635323ff96c2ded995467ff9fe6d69ff67021558aa9ad9dcc36",
+                  "format": "tar.gz",
+                  "strip": 1
+                }
+              ],
+              "layout": {
+                "commands": [
+                  {
+                    "name": "pnpm",
+                    "file": "bin/pnpm.cjs",
+                    "with": "node"
+                  },
+                  {
+                    "name": "pnpx",
+                    "file": "bin/pnpx.cjs",
+                    "with": "node"
+                  }
+                ]
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/pnpm/pnpm/blob/v8.15.9/LICENSE",
+              "source": {
+                "lock": "locks/darwin-arm64/pnpm-8.json"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "valkey",
+      "kind": "service",
+      "name": "Valkey",
+      "licence": "BSD-3-Clause",
+      "hosting": "rehosted",
+      "lines": [
+        {
+          "line": "9",
+          "status": "active",
+          "builds": [
+            {
+              "version": "9.2.2",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/valkey-9.2.2-1/valkey-9.2.2-1-darwin-arm64.tar.zst",
+                  "mirrors": [],
+                  "size": 3574043,
+                  "unpacked_size": 9524130,
+                  "sha256": "902855c1c62e284312832c2be3999b4e09922e6c3dd9a5dfe6aefdc634746b3f",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "server": "bin/valkey-server",
+                "client": "bin/valkey-cli",
+                "stop": {
+                  "method": "signal"
+                }
+              },
+              "licences": [
+                "Apache-2.0",
+                "BSD-2-Clause",
+                "BSD-3-Clause",
+                "BSL-1.0",
+                "CC0-1.0",
+                "MIT"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/darwin-arm64/valkey-9.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/valkey-9.2.2-1/sources-valkey-9.2.2-1-darwin-arm64.tar"
               },
               "date": "2026-12-23"
             }

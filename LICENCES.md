@@ -58,6 +58,36 @@ Hosting: vendor.
 |---|---|---|
 | composer | 2.2.34 | MIT |
 
+## mariadb 10.11.20-1, darwin-arm64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-10.11.20-1/sources-mariadb-10.11.20-1-darwin-arm64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| mariadb@10.11 | 10.11.20 | GPL-2.0-only |
+| openssl@4 | 4.1.1 | Apache-2.0 |
+| pcre2 | 10.50 | BSD-3-Clause |
+
+## mariadb 11.4.14-1, darwin-arm64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-11.4.14-1/sources-mariadb-11.4.14-1-darwin-arm64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| mariadb@11.4 | 11.4.14 | GPL-2.0-only |
+| openssl@4 | 4.1.1 | Apache-2.0 |
+| pcre2 | 10.50 | BSD-3-Clause |
+
+## mariadb 12.3.4-1, darwin-arm64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-12.3.4-1/sources-mariadb-12.3.4-1-darwin-arm64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| mariadb@12.3 | 12.3.4 | GPL-2.0-only |
+| openssl@4 | 4.1.1 | Apache-2.0 |
+| pcre2 | 10.50 | BSD-3-Clause |
+
 ## nginx 1.31.11-1, darwin-arm64
 
 Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/nginx-1.31.11-1/sources-nginx-1.31.11-1-darwin-arm64.tar).
@@ -91,6 +121,14 @@ Hosting: vendor.
 | Part | Version | Licence |
 |---|---|---|
 | node | 22.24.0 | MIT |
+
+## node 20.20.2-1, darwin-arm64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| node | 20.20.2 | MIT |
 
 ## node 18.20.8-1, darwin-arm64
 
@@ -317,9 +355,9 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | xz | 5.8.5 | 0BSD |
 | zstd | 1.6.0 | BSD-3-Clause |
 
-## php 8.1.34-1, darwin-arm64
+## php 8.1.34-3, darwin-arm64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.1.34-1/sources-php-8.1.34-1-darwin-arm64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.1.34-3/sources-php-8.1.34-3-darwin-arm64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
@@ -360,7 +398,7 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | pcre2 | 10.50 | BSD-3-Clause |
 | php@8.1 | 8.1.34_7 | PHP-3.01 AND Zend-2.0 |
-| phpredis@8.1 | 6.3.0 | PHP-3.01 |
+| phpredis@8.1 | 6.4.0 | PHP-3.01 |
 | sqlite | 3.55.0 | blessing |
 | tidy-html5 | 5.8.0 | Zlib |
 | unixodbc | 2.3.14 | LGPL-2.1-or-later |
@@ -726,6 +764,23 @@ Hosting: vendor.
 | Part | Version | Licence |
 |---|---|---|
 | pnpm | 9.15.9 | MIT |
+
+## pnpm 8.15.9-1, darwin-arm64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| pnpm | 8.15.9 | MIT |
+
+## valkey 9.2.2-1, darwin-arm64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/valkey-9.2.2-1/sources-valkey-9.2.2-1-darwin-arm64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| openssl@4 | 4.1.1 | Apache-2.0 |
+| valkey | 9.2.2 | BSD-3-Clause AND BSD-2-Clause AND BSL-1.0 AND MIT AND (CC0-1.0 OR BSD-2-Clause) |
 
 ## yarn 4.19.0-1, darwin-arm64
 

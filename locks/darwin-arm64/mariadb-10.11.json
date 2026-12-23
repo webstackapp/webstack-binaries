@@ -1,0 +1,125 @@
+{
+  "version": "10.11.20",
+  "main": [
+    "mariadb@10.11"
+  ],
+  "inputs": [
+    {
+      "name": "ca-certificates",
+      "version": "2026-12-03",
+      "url": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac",
+      "sha256": "e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac",
+      "licence": "MPL-2.0"
+    },
+    {
+      "name": "groonga",
+      "version": "16.2.0_1",
+      "url": "https://ghcr.io/v2/homebrew/core/groonga/blobs/sha256:757c4369b6cad530ab5f6c90beab3a410d1e05a3194b9427794817b7e22bc0be",
+      "sha256": "757c4369b6cad530ab5f6c90beab3a410d1e05a3194b9427794817b7e22bc0be",
+      "licence": "LGPL-2.1-or-later"
+    },
+    {
+      "name": "lz4",
+      "version": "1.11.1",
+      "url": "https://ghcr.io/v2/homebrew/core/lz4/blobs/sha256:69c0c38e660f81b36bbd165a77d7619d2b8b6b175bf670a4840aaaaddd86a520",
+      "sha256": "69c0c38e660f81b36bbd165a77d7619d2b8b6b175bf670a4840aaaaddd86a520",
+      "licence": "BSD-2-Clause"
+    },
+    {
+      "name": "lzo",
+      "version": "2.10",
+      "url": "https://ghcr.io/v2/homebrew/core/lzo/blobs/sha256:6bb0401c41a18fd37071ec9591fe053a808f07552ff7ea22542faa470eb8e589",
+      "sha256": "6bb0401c41a18fd37071ec9591fe053a808f07552ff7ea22542faa470eb8e589",
+      "licence": "GPL-2.0-or-later"
+    },
+    {
+      "name": "mariadb@10.11",
+      "version": "10.11.20",
+      "url": "https://ghcr.io/v2/homebrew/core/mariadb/10.11/blobs/sha256:2c47db682699f6444df0986ce90671f16f1674ae69f675e798b6aa3b8cb1f0c7",
+      "sha256": "2c47db682699f6444df0986ce90671f16f1674ae69f675e798b6aa3b8cb1f0c7",
+      "licence": "GPL-2.0-only"
+    },
+    {
+      "name": "mecab",
+      "version": "0.996",
+      "url": "https://ghcr.io/v2/homebrew/core/mecab/blobs/sha256:bf11401bae781f9ff7eb147a4c1c6b563bf2f34a8322e0ed5ed4ab5b96de7056",
+      "sha256": "bf11401bae781f9ff7eb147a4c1c6b563bf2f34a8322e0ed5ed4ab5b96de7056",
+      "licence": "GPL-2.0-only OR LGPL-2.1-only OR BSD-3-Clause"
+    },
+    {
+      "name": "mecab-ipadic",
+      "version": "2.7.0-20070801",
+      "url": "https://ghcr.io/v2/homebrew/core/mecab-ipadic/blobs/sha256:b0b12716ef5436fca113fb97c824e532b50b86ef59cb5b035498d00f54579286",
+      "sha256": "b0b12716ef5436fca113fb97c824e532b50b86ef59cb5b035498d00f54579286",
+      "licence": "NAIST-2003"
+    },
+    {
+      "name": "msgpack",
+      "version": "7.0.2",
+      "url": "https://ghcr.io/v2/homebrew/core/msgpack/blobs/sha256:e096ebf62c431777d00dde83182ee02212b2f0053d5dbb7abbff5800832771b9",
+      "sha256": "e096ebf62c431777d00dde83182ee02212b2f0053d5dbb7abbff5800832771b9",
+      "licence": "BSL-1.0"
+    },
+    {
+      "name": "onigmo",
+      "version": "6.2.0",
+      "url": "https://ghcr.io/v2/homebrew/core/onigmo/blobs/sha256:7dfc12c6ac3db48e2927137723a4d9ee1cf0b48d3188b142231b87add252e101",
+      "sha256": "7dfc12c6ac3db48e2927137723a4d9ee1cf0b48d3188b142231b87add252e101",
+      "licence": "BSD-2-Clause"
+    },
+    {
+      "name": "openssl@4",
+      "version": "4.1.1",
+      "url": "https://ghcr.io/v2/homebrew/core/openssl/4/blobs/sha256:5113ce59c9aa7434c1bc3fd30e0c6d8d37454e345d1dba5fbe2d0492a88fc8b9",
+      "sha256": "5113ce59c9aa7434c1bc3fd30e0c6d8d37454e345d1dba5fbe2d0492a88fc8b9",
+      "licence": "Apache-2.0"
+    },
+    {
+      "name": "pcre2",
+      "version": "10.50",
+      "url": "https://ghcr.io/v2/homebrew/core/pcre2/blobs/sha256:5b3afb3d71d965685599d42dbebd99fdef88dcbd21a016589bbdb1bbfec9e6d0",
+      "sha256": "5b3afb3d71d965685599d42dbebd99fdef88dcbd21a016589bbdb1bbfec9e6d0",
+      "licence": "BSD-3-Clause"
+    },
+    {
+      "name": "simdjson",
+      "version": "5.5.0",
+      "url": "https://ghcr.io/v2/homebrew/core/simdjson/blobs/sha256:2bf29f7fddb92575ad174394481a676855538c34aad7ba941b89166cddcc0f33",
+      "sha256": "2bf29f7fddb92575ad174394481a676855538c34aad7ba941b89166cddcc0f33",
+      "licence": "Apache-2.0"
+    },
+    {
+      "name": "xz",
+      "version": "5.8.5",
+      "url": "https://ghcr.io/v2/homebrew/core/xz/blobs/sha256:b0519a63e2489668884ccf7260a35a8357f65c72b44659ef993f424bcdd428bd",
+      "sha256": "b0519a63e2489668884ccf7260a35a8357f65c72b44659ef993f424bcdd428bd",
+      "licence": "0BSD AND GPL-2.0-or-later"
+    },
+    {
+      "name": "zstd",
+      "version": "1.6.0",
+      "url": "https://ghcr.io/v2/homebrew/core/zstd/blobs/sha256:7c49194de54641895c5c965446472552d4619e30170eb8fd9d10eef223919730",
+      "sha256": "7c49194de54641895c5c965446472552d4619e30170eb8fd9d10eef223919730",
+      "licence": "(BSD-3-Clause OR GPL-2.0-only) AND BSD-2-Clause AND MIT"
+    }
+  ],
+  "used": [
+    "mariadb@10.11",
+    "openssl@4",
+    "pcre2"
+  ],
+  "components": {
+    "mariadb@10.11": {
+      "version": "10.11.20",
+      "licence": "GPL-2.0-only"
+    },
+    "openssl@4": {
+      "version": "4.1.1",
+      "licence": "Apache-2.0"
+    },
+    "pcre2": {
+      "version": "10.50",
+      "licence": "BSD-3-Clause"
+    }
+  }
+}

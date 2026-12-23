@@ -1,0 +1,23 @@
+{
+  "version": "20.20.2",
+  "main": [
+    "node"
+  ],
+  "inputs": [
+    {
+      "name": "node",
+      "version": "20.20.2",
+      "url": "https://nodejs.org/dist/v20.20.2/node-v20.20.2-darwin-arm64.tar.xz",
+      "sha256": "6375a1d4421bc04ab284ba89459df788a78c49c89e83c463d0eede47e2efc07b"
+    }
+  ],
+  "used": [
+    "node"
+  ],
+  "components": {
+    "node": {
+      "version": "20.20.2",
+      "licence": "MIT"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "version": "9.2.2",
+  "main": [
+    "valkey"
+  ],
+  "inputs": [
+    {
+      "name": "ca-certificates",
+      "version": "2026-12-03",
+      "url": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac",
+      "sha256": "e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac",
+      "licence": "MPL-2.0"
+    },
+    {
+      "name": "openssl@4",
+      "version": "4.1.1",
+      "url": "https://ghcr.io/v2/homebrew/core/openssl/4/blobs/sha256:5113ce59c9aa7434c1bc3fd30e0c6d8d37454e345d1dba5fbe2d0492a88fc8b9",
+      "sha256": "5113ce59c9aa7434c1bc3fd30e0c6d8d37454e345d1dba5fbe2d0492a88fc8b9",
+      "licence": "Apache-2.0"
+    },
+    {
+      "name": "valkey",
+      "version": "9.2.2",
+      "url": "https://ghcr.io/v2/homebrew/core/valkey/blobs/sha256:55069981c7c8168ac9fc0ca58939fe10a33b572d618b91cf9e2fc941f0b51115",
+      "sha256": "55069981c7c8168ac9fc0ca58939fe10a33b572d618b91cf9e2fc941f0b51115",
+      "licence": "BSD-3-Clause AND BSD-2-Clause AND BSL-1.0 AND MIT AND (CC0-1.0 OR BSD-2-Clause)"
+    }
+  ],
+  "used": [
+    "openssl@4",
+    "valkey"
+  ],
+  "components": {
+    "openssl@4": {
+      "version": "4.1.1",
+      "licence": "Apache-2.0"
+    },
+    "valkey": {
+      "version": "9.2.2",
+      "licence": "BSD-3-Clause AND BSD-2-Clause AND BSL-1.0 AND MIT AND (CC0-1.0 OR BSD-2-Clause)"
+    }
+  }
+}
