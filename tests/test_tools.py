@@ -13,7 +13,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
-from wsb import build, bundle, catalog, common, conda, deb, detect, pe, recipe, test, vendor  # noqa: E402
+from wsb import brew, build, bundle, catalog, common, conda, deb, detect, pe, recipe, test, vendor  # noqa: E402
 from wsb.common import PLATFORMS, Failure, read_json, version_key, write_json  # noqa: E402
 
 NOW = datetime(2026, 12, 21, 3, 0, tzinfo=UTC)
@@ -248,6 +248,25 @@ class Files(unittest.TestCase):
         self.assertEqual(len(new), len(data))
         strings = [s for s in new.split(b"\0") if s]
         self.assertEqual(strings, [b"\x01", b"/data/web stack/etc/a.conf", b"/data/web stack:/data/web stack", b"end"])
+
+    def test_brew_patches_in_a_loop(self):
+        one, two, main = "1" * 64, "2" * 64, "0" * 64
+        (self.folder / ".brew").mkdir()
+        (self.folder / ".brew/a.rb").write_text(
+            f'class A < Formula\n  url "https://a.org/a.tar.gz"\n  sha256 "{main}"\n\n'
+            f"  # pairs = %w[\n  #   001 <checksum>\n  # ]\n  pairs = %w[\n    001 {one}\n    002 {two}\n  ]\n\n"
+            "  pairs.each_slice(2) do |p, checksum|\n    patch :p0 do\n"
+            '      url "https://a.org/a-#{p}"\n      mirror "https://b.org/a-#{p}"\n      sha256 checksum\n'
+            "    end\n  end\nend\n"
+        )
+        self.assertEqual(
+            brew._sources(self.folder)[1:],
+            [
+                {"url": "https://a.org/a.tar.gz", "mirrors": [], "sha256": main},
+                {"url": "https://a.org/a-001", "mirrors": ["https://b.org/a-001"], "sha256": one},
+                {"url": "https://a.org/a-002", "mirrors": ["https://b.org/a-002"], "sha256": two},
+            ],
+        )
 
     def test_conda_sources(self):
         recipe_folder = self.folder / "info/recipe"

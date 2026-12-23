@@ -238,6 +238,7 @@ def _sources(keg):
     text = text.split("\n  def ", 1)[0]
     text = re.sub(r"^( +)(bottle|head|livecheck|resource .*|test) do\n.*?^\1end\n", "", text, flags=re.M | re.S)
     text = re.sub(r"^\s*(head|homepage) .*\n", "", text, flags=re.M)
+    text = _unroll(text)
     sources = [{"file": formula}]
     entry = re.compile(r'^\s*url "([^"]+)"(.*?)(?=^\s*(?:url "|end$|license|depends_on)|\Z)', re.M | re.S)
     for url, rest in entry.findall(text):
@@ -251,6 +252,23 @@ def _sources(keg):
     if len(sources) == 1:
         raise Failure(f"no source in {formula.name}")
     return sources
+
+
+def _unroll(text):
+    """Writes each patch of a formula that has a list of numbers and hashes, such
+    as readline and bash."""
+    lists = {name: words.split() for name, words in re.findall(r"^  (\w+) = %w\[\n(.*?)^  \]\n", text, re.M | re.S)}
+    loop = re.compile(r"^  (\w+)\.each_slice\(2\) do \|(\w+), (\w+)\|\n(.*?)^  end\n", re.M | re.S)
+
+    def patches(match):
+        name, number, checksum, body = match.groups()
+        words = lists.get(name, [])
+        return "".join(
+            body.replace(f"#{{{number}}}", n).replace(f"sha256 {checksum}\n", f'sha256 "{c}"\n')
+            for n, c in zip(words[::2], words[1::2], strict=True)
+        )
+
+    return loop.sub(patches, text)
 
 
 def _git_archive(repository, commit):
