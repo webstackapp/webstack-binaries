@@ -613,11 +613,13 @@ class Check:
         php, version = self.path("php"), self.build["version"]
         self.env["OPENSSL_CONF"] = str(self.path("openssl_conf"))
         self.env["PHP_INI_SCAN_DIR"] = ""  # not the files of a PHP of the system
+        self.env["MIBS"] = ""  # the app sets this: the macOS builds have no MIB files for `snmp`
         self.equal(
             "version",
             self.run(php, "-n", "-r", "echo PHP_MAJOR_VERSION, '.', PHP_MINOR_VERSION, '.', PHP_RELEASE_VERSION;"),
             version,
         )
+        self.equal("error text at the start", self.errors, "")
         extensions = self.build["extensions"]
         shared = [e for e in extensions if e["type"] != "builtin"]
         usual = self._ini("usual.ini", [e for e in shared if e["default"]])
