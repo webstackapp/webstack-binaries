@@ -6,6 +6,7 @@ It has its own file, with no other import than the standard library of Python
 3.10, because it also runs in containers with an old system. It starts programs
 in the same way as the app: with absolute paths, from a path with a space."""
 
+import ctypes
 import json
 import os
 import re
@@ -495,6 +496,9 @@ class Check:
             pass
 
     def postgresql(self):
+        if WINDOWS:
+            # `initdb` fails in a folder with a non-ASCII name, but not with the 8.3 name of the folder (D-056).
+            self.root = short_path(self.root)
         data, port = self.folder / "da ta", free_port()
         self.words = {"port": port, "data": data}
         version = self.run(self.path("server"), "--version")
@@ -652,6 +656,16 @@ SYSTEM_CA = [
 
 def posix(path):
     return Path(path).as_posix()
+
+
+def short_path(path):
+    """The 8.3 name of a folder on Windows."""
+    name = ctypes.create_unicode_buffer(1024)
+    if not ctypes.windll.kernel32.GetShortPathNameW(str(path), name, len(name)):
+        raise ctypes.WinError()
+    if not name.value.isascii():
+        raise SystemExit(f"FAILED: {path} has no 8.3 name")
+    return Path(name.value)
 
 
 def free_port():
