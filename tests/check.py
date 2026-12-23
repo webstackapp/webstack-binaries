@@ -59,7 +59,9 @@ class Check:
         self.vendor = "node" in self.layout or "commands" in self.layout or item["package"] == "mysql"
         self.count = 0
         # No PATH: a build cannot use programs or DLL files of the system.
-        self.env = {k: v for k, v in os.environ.items() if k in ("SYSTEMROOT", "TEMP", "TMP", "HOME", "LANG")}
+        # On Windows, `initdb` starts other programs with COMSPEC, and stops with an error if it finds no shell.
+        names = ("SYSTEMROOT", "COMSPEC", "TEMP", "TMP", "HOME", "LANG")
+        self.env = {k: v for k, v in os.environ.items() if k in names}
 
     def equal(self, name, found, wanted):
         if found != wanted:
