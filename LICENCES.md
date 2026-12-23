@@ -58,6 +58,14 @@ Hosting: vendor.
 |---|---|---|
 | composer | 2.2.34 | MIT |
 
+## mailpit 1.35.1-1, darwin-arm64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| mailpit | 1.35.1 | MIT |
+
 ## mariadb 10.11.20-1, darwin-arm64
 
 Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-10.11.20-1/sources-mariadb-10.11.20-1-darwin-arm64.tar).
@@ -78,6 +86,16 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | pcre2 | 10.50 | BSD-3-Clause |
 
+## mariadb 11.8.10-1, darwin-arm64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-11.8.10-1/sources-mariadb-11.8.10-1-darwin-arm64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| mariadb@11.8 | 11.8.10 | GPL-2.0-only |
+| openssl@4 | 4.1.1 | Apache-2.0 |
+| pcre2 | 10.50 | BSD-3-Clause |
+
 ## mariadb 12.3.4-1, darwin-arm64
 
 Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-12.3.4-1/sources-mariadb-12.3.4-1-darwin-arm64.tar).
@@ -87,6 +105,14 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | mariadb@12.3 | 12.3.4 | GPL-2.0-only |
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | pcre2 | 10.50 | BSD-3-Clause |
+
+## mysql 9.7.4.1-1, darwin-arm64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| mysql | 9.7.4.1 | GPL-2.0-only |
 
 ## nginx 1.31.11-1, darwin-arm64
 

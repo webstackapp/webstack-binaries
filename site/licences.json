@@ -106,6 +106,19 @@
     }
   },
   {
+    "package": "mailpit",
+    "platform": "darwin-arm64",
+    "version": "1.35.1-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "mailpit": {
+        "version": "1.35.1",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
     "package": "mariadb",
     "platform": "darwin-arm64",
     "version": "10.11.20-1",
@@ -150,6 +163,27 @@
   {
     "package": "mariadb",
     "platform": "darwin-arm64",
+    "version": "11.8.10-1",
+    "hosting": "rehosted",
+    "sources": "https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-11.8.10-1/sources-mariadb-11.8.10-1-darwin-arm64.tar",
+    "components": {
+      "mariadb@11.8": {
+        "version": "11.8.10",
+        "licence": "GPL-2.0-only"
+      },
+      "openssl@4": {
+        "version": "4.1.1",
+        "licence": "Apache-2.0"
+      },
+      "pcre2": {
+        "version": "10.50",
+        "licence": "BSD-3-Clause"
+      }
+    }
+  },
+  {
+    "package": "mariadb",
+    "platform": "darwin-arm64",
     "version": "12.3.4-1",
     "hosting": "rehosted",
     "sources": "https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-12.3.4-1/sources-mariadb-12.3.4-1-darwin-arm64.tar",
@@ -165,6 +199,19 @@
       "pcre2": {
         "version": "10.50",
         "licence": "BSD-3-Clause"
+      }
+    }
+  },
+  {
+    "package": "mysql",
+    "platform": "darwin-arm64",
+    "version": "9.7.4.1-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "mysql": {
+        "version": "9.7.4.1",
+        "licence": "GPL-2.0-only"
       }
     }
   },

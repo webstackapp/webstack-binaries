@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "platform": "darwin-arm64",
-  "sequence": 8,
-  "generated": "2026-12-23T11:30:14Z",
-  "expires": "2027-01-22T11:30:14Z",
+  "sequence": 9,
+  "generated": "2026-12-23T12:26:16Z",
+  "expires": "2027-01-22T12:26:16Z",
   "packages": [
     {
       "id": "apache",
@@ -293,6 +293,53 @@
       ]
     },
     {
+      "id": "mailpit",
+      "kind": "service",
+      "name": "Mailpit",
+      "licence": "MIT",
+      "hosting": "vendor",
+      "lines": [
+        {
+          "line": "1",
+          "status": "active",
+          "builds": [
+            {
+              "version": "1.35.1",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/axllent/mailpit/releases/download/v1.35.1/mailpit-darwin-arm64.tar.gz",
+                  "target": ".",
+                  "mirrors": [],
+                  "size": 10549683,
+                  "unpacked_size": 28167805,
+                  "sha256": "b4a10f859ceaef30f19aa320571a4ea0c885d127e67dcede2bb4da66dd15443a",
+                  "format": "tar.gz",
+                  "strip": 0
+                }
+              ],
+              "layout": {
+                "server": "mailpit",
+                "stop": {
+                  "method": "signal"
+                }
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/axllent/mailpit/blob/v1.35.1/LICENSE",
+              "source": {
+                "lock": "locks/darwin-arm64/mailpit-1.json"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "mariadb",
       "kind": "service",
       "name": "MariaDB",
@@ -406,6 +453,59 @@
           ]
         },
         {
+          "line": "11.8",
+          "eol": "2028-06-04",
+          "status": "active",
+          "builds": [
+            {
+              "version": "11.8.10",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-11.8.10-1/mariadb-11.8.10-1-darwin-arm64.tar.zst",
+                  "mirrors": [],
+                  "size": 9751292,
+                  "unpacked_size": 58358844,
+                  "sha256": "9c3a472d8bc2fcf5f58bc2ae80e3324b9ba043e40e6517ee0942eb7f3d2b4308",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "server": "bin/mariadbd",
+                "client": "bin/mariadb",
+                "dump": "bin/mariadb-dump",
+                "share": "share",
+                "stop": {
+                  "method": "signal"
+                },
+                "init_sql": [
+                  "share/mariadb_system_tables.sql",
+                  "share/mariadb_performance_tables.sql",
+                  "share/mariadb_system_tables_data.sql",
+                  "share/fill_help_tables.sql",
+                  "share/maria_add_gis_sp_bootstrap.sql",
+                  "share/mariadb_sys_schema.sql"
+                ]
+              },
+              "licences": [
+                "Apache-2.0",
+                "BSD-3-Clause",
+                "GPL-2.0-only"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/darwin-arm64/mariadb-11.8.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-11.8.10-1/sources-mariadb-11.8.10-1-darwin-arm64.tar"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
+        {
           "line": "12.3",
           "eol": "2029-06-12",
           "status": "active",
@@ -453,6 +553,69 @@
               "source": {
                 "lock": "locks/darwin-arm64/mariadb-12.3.json",
                 "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-12.3.4-1/sources-mariadb-12.3.4-1-darwin-arm64.tar"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mysql",
+      "kind": "service",
+      "name": "MySQL",
+      "licence": "GPL-2.0-only",
+      "hosting": "vendor",
+      "lines": [
+        {
+          "line": "9.7",
+          "eol": "2034-04-30",
+          "status": "active",
+          "builds": [
+            {
+              "version": "9.7.4.1",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://cdn.mysql.com/Downloads/MySQL-9.7/mysql-9.7.4.1-macos15-arm64.tar.gz",
+                  "target": ".",
+                  "mirrors": [
+                    "https://cdn.mysql.com/archives/mysql-9.7/mysql-9.7.4.1-macos15-arm64.tar.gz"
+                  ],
+                  "size": 174446064,
+                  "unpacked_size": 306598666,
+                  "sha256": "bc0740b4d46f437209ed36d257dd08109e643ca892f01beeb549f5564f94ff26",
+                  "format": "tar.gz",
+                  "strip": 1,
+                  "exclude": [
+                    "*.a",
+                    "bin/*-debug",
+                    "docs",
+                    "include",
+                    "lib/mecab",
+                    "lib/plugin/debug",
+                    "lib/plugin/libpluginmecab.so",
+                    "man"
+                  ]
+                }
+              ],
+              "layout": {
+                "server": "bin/mysqld",
+                "client": "bin/mysql",
+                "dump": "bin/mysqldump",
+                "share": "share",
+                "stop": {
+                  "method": "signal"
+                }
+              },
+              "licences": [
+                "GPL-2.0-only"
+              ],
+              "notices": "https://github.com/mysql/mysql-server/blob/mysql-9.7.4.1/LICENSE",
+              "source": {
+                "lock": "locks/darwin-arm64/mysql-9.7.json"
               },
               "date": "2026-12-23"
             }
