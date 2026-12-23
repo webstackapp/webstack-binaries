@@ -1737,6 +1737,47 @@ Hosting: vendor.
 |---|---|---|
 | pnpm | 8.15.9 | MIT |
 
+## postgresql 15.20-1, linux-x64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-15.20-1/sources-postgresql-15.20-1-linux-x64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| audit | 1:3.0.7-1ubuntu0.1 | LGPL-2.1-or-later |
+| cyrus-sasl2 | 2.1.27+dfsg2-3ubuntu1.4 | BSD-3-Clause-Attribution |
+| e2fsprogs | 1.46.5-2ubuntu1.2 | MIT |
+| gcc-12 | 12.3.0-1ubuntu1~22.04.5 | GPL-3.0-or-later WITH GCC-exception-3.1 |
+| gmp | 2:6.2.1+dfsg-3ubuntu1 | LGPL-3.0-or-later |
+| gnutls28 | 3.7.3-4ubuntu1.9 | LGPL-2.1-or-later |
+| icu | 70.1-2ubuntu1.2 | ICU |
+| keyutils | 1.6.1-2ubuntu3 | LGPL-2.1-or-later |
+| krb5 | 1.19.2-2ubuntu0.13 | MIT |
+| libcap-ng | 0.7.9-2.2build3 | LGPL-2.1-or-later |
+| libcap2 | 1:2.44-1ubuntu0.22.04.3 | BSD-3-Clause |
+| libffi | 3.4.2-4 | MIT |
+| libgcrypt20 | 1.9.4-3ubuntu3.3 | LGPL-2.1-or-later |
+| libgpg-error | 1.43-3 | LGPL-2.1-or-later |
+| libidn2 | 2.3.2-2build1 | LGPL-3.0-or-later |
+| libtasn1-6 | 4.18.0-4ubuntu0.2 | LGPL-2.1-or-later |
+| libunistring | 1.0-1 | LGPL-3.0-or-later |
+| libxml2 | 2.9.13+dfsg-1ubuntu0.14 | MIT |
+| libxslt | 1.1.34-4ubuntu0.22.04.5 | MIT |
+| libzstd | 1.4.8+dfsg-3build1 | BSD-3-Clause |
+| lz4 | 1.9.3-2build2 | BSD-2-Clause |
+| ncurses | 6.3-2ubuntu0.4 | X11-distribute-modifications-variant |
+| nettle | 3.7.3-1build2 | LGPL-3.0-or-later |
+| openldap | 2.5.20+dfsg-0ubuntu0.22.04.1 | OLDAP-2.8 |
+| openssl | 3.0.2-0ubuntu1.31 | Apache-2.0 |
+| p11-kit | 0.24.0-6ubuntu0.1 | BSD-3-Clause |
+| pam | 1.4.0-11ubuntu2.8 | BSD-3-Clause |
+| postgresql-15 | 15.20-1.pgdg22.04+1 | PostgreSQL |
+| postgresql-19 | 19.0-2.pgdg22.04+1 | PostgreSQL |
+| readline | 8.1.2-1 | GPL-3.0-or-later |
+| systemd | 249.11-0ubuntu3.23 | LGPL-2.1-or-later |
+| util-linux | 2.37.2-4ubuntu3.6 | BSD-3-Clause |
+| xz-utils | 5.2.5-2ubuntu1.2 | 0BSD |
+| zlib | 1:1.2.11.dfsg-2ubuntu9.2 | Zlib |
+
 ## postgresql 16.16-1, linux-x64
 
 Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-16.16-1/sources-postgresql-16.16-1-linux-x64.tar).

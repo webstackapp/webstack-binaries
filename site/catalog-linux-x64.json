@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "platform": "linux-x64",
-  "sequence": 4,
-  "generated": "2026-12-23T10:31:01Z",
-  "expires": "2027-01-22T10:31:01Z",
+  "sequence": 5,
+  "generated": "2026-12-23T10:43:17Z",
+  "expires": "2027-01-22T10:43:17Z",
   "packages": [
     {
       "id": "apache",
@@ -4812,6 +4812,73 @@
       "licence": "PostgreSQL",
       "hosting": "rehosted",
       "lines": [
+        {
+          "line": "15",
+          "eol": "2027-11-11",
+          "status": "active",
+          "builds": [
+            {
+              "version": "15.20",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-15.20-1/postgresql-15.20-1-linux-x64.tar.zst",
+                  "mirrors": [],
+                  "size": 28144618,
+                  "unpacked_size": 92028056,
+                  "sha256": "bdf6c21357f5fd5aa8fe7d8e8caaeabab034ef355deee0f81c7e9dd11a3645dc",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "server": "lib/postgresql/15/bin/postgres",
+                "init": "lib/postgresql/15/bin/initdb",
+                "client": "lib/postgresql/15/bin/psql",
+                "dump": "lib/postgresql/15/bin/pg_dump",
+                "restore": "lib/postgresql/15/bin/pg_restore",
+                "stop": {
+                  "method": "command",
+                  "command": [
+                    "lib/postgresql/15/bin/pg_ctl",
+                    "stop",
+                    "-D",
+                    "{data}",
+                    "-m",
+                    "fast",
+                    "-W"
+                  ]
+                }
+              },
+              "licences": [
+                "0BSD",
+                "Apache-2.0",
+                "BSD-2-Clause",
+                "BSD-3-Clause",
+                "BSD-3-Clause-Attribution",
+                "GPL-3.0-or-later",
+                "GPL-3.0-or-later WITH GCC-exception-3.1",
+                "ICU",
+                "LGPL-2.1-or-later",
+                "LGPL-3.0-or-later",
+                "MIT",
+                "OLDAP-2.8",
+                "PostgreSQL",
+                "X11-distribute-modifications-variant",
+                "Zlib"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/linux-x64/postgresql-15.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-15.20-1/sources-postgresql-15.20-1-linux-x64.tar"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
         {
           "line": "16",
           "eol": "2028-11-09",
