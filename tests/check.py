@@ -524,7 +524,9 @@ class Check:
         for line in ("CREATE ROLE shop LOGIN PASSWORD 'pass'", "CREATE DATABASE shop OWNER shop"):
             self.run(*query, "-c", line)
         self.env.update(shop)
-        self.run(*query, "-c", "CREATE EXTENSION pg_trgm; CREATE TABLE t (name text); INSERT INTO t VALUES ('CAFFÈ')")
+        # As in the app: on Windows, the arguments of a program are not UTF-8.
+        sql = "CREATE EXTENSION pg_trgm; CREATE TABLE t (name text); INSERT INTO t VALUES ('CAFFÈ');"
+        self.run(*query, input=sql.encode())
         dump = self.folder / "dump.sql"
         self.run(self.path("dump"), "--no-owner", f"--file={dump}")
         self.run(*query, "-c", "DROP TABLE t; DROP EXTENSION pg_trgm")
