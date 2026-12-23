@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "platform": "darwin-arm64",
-  "sequence": 11,
-  "generated": "2026-12-23T14:07:12Z",
-  "expires": "2027-01-22T14:07:12Z",
+  "sequence": 12,
+  "generated": "2026-12-23T14:23:33Z",
+  "expires": "2027-01-22T14:23:33Z",
   "packages": [
     {
       "id": "apache",
@@ -7528,6 +7528,66 @@
       "licence": "PostgreSQL",
       "hosting": "rehosted",
       "lines": [
+        {
+          "line": "15",
+          "eol": "2027-11-11",
+          "status": "active",
+          "builds": [
+            {
+              "version": "15.20",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-15.20-1/postgresql-15.20-1-darwin-arm64.tar.zst",
+                  "mirrors": [],
+                  "size": 19445331,
+                  "unpacked_size": 80685401,
+                  "sha256": "a9b9ac70aad905f2d0c58fe2c2e6805e658160708f9db1783e6f24c321285f01",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "server": "Cellar/postgresql@15/15.20/bin/postgres",
+                "init": "Cellar/postgresql@15/15.20/bin/initdb",
+                "client": "Cellar/postgresql@15/15.20/bin/psql",
+                "dump": "Cellar/postgresql@15/15.20/bin/pg_dump",
+                "restore": "Cellar/postgresql@15/15.20/bin/pg_restore",
+                "stop": {
+                  "method": "command",
+                  "command": [
+                    "Cellar/postgresql@15/15.20/bin/pg_ctl",
+                    "stop",
+                    "-D",
+                    "{data}",
+                    "-m",
+                    "fast",
+                    "-W"
+                  ]
+                }
+              },
+              "licences": [
+                "Apache-2.0",
+                "BSD-2-Clause",
+                "BSD-3-Clause",
+                "GPL-3.0-or-later",
+                "LGPL-2.1-or-later",
+                "MIT",
+                "PostgreSQL",
+                "Unicode-3.0"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/darwin-arm64/postgresql-15.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-15.20-1/sources-postgresql-15.20-1-darwin-arm64.tar"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
         {
           "line": "17",
           "eol": "2029-11-08",

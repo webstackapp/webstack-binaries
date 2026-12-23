@@ -807,6 +807,21 @@ Hosting: vendor.
 |---|---|---|
 | pnpm | 8.15.9 | MIT |
 
+## postgresql 15.20-1, darwin-arm64
+
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-15.20-1/sources-postgresql-15.20-1-darwin-arm64.tar).
+
+| Part | Version | Licence |
+|---|---|---|
+| gettext | 1.0 | LGPL-2.1-or-later |
+| icu4c@79 | 79.1 | Unicode-3.0 |
+| krb5 | 1.22.5 | MIT |
+| lz4 | 1.11.1 | BSD-2-Clause |
+| openssl@4 | 4.1.1 | Apache-2.0 |
+| postgresql@15 | 15.20 | PostgreSQL |
+| readline | 8.3.6 | GPL-3.0-or-later |
+| zstd | 1.6.0 | BSD-3-Clause |
+
 ## postgresql 17.12-1, darwin-arm64
 
 Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-17.12-1/sources-postgresql-17.12-1-darwin-arm64.tar).

@@ -2534,6 +2534,47 @@
   {
     "package": "postgresql",
     "platform": "darwin-arm64",
+    "version": "15.20-1",
+    "hosting": "rehosted",
+    "sources": "https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-15.20-1/sources-postgresql-15.20-1-darwin-arm64.tar",
+    "components": {
+      "gettext": {
+        "version": "1.0",
+        "licence": "LGPL-2.1-or-later"
+      },
+      "icu4c@79": {
+        "version": "79.1",
+        "licence": "Unicode-3.0"
+      },
+      "krb5": {
+        "version": "1.22.5",
+        "licence": "MIT"
+      },
+      "lz4": {
+        "version": "1.11.1",
+        "licence": "BSD-2-Clause"
+      },
+      "openssl@4": {
+        "version": "4.1.1",
+        "licence": "Apache-2.0"
+      },
+      "postgresql@15": {
+        "version": "15.20",
+        "licence": "PostgreSQL"
+      },
+      "readline": {
+        "version": "8.3.6",
+        "licence": "GPL-3.0-or-later"
+      },
+      "zstd": {
+        "version": "1.6.0",
+        "licence": "BSD-3-Clause"
+      }
+    }
+  },
+  {
+    "package": "postgresql",
+    "platform": "darwin-arm64",
     "version": "17.12-1",
     "hosting": "rehosted",
     "sources": "https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-17.12-1/sources-postgresql-17.12-1-darwin-arm64.tar",
