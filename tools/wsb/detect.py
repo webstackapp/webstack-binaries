@@ -46,6 +46,9 @@ def detect(data, plan, targets, force=False):
                     }
                 )
                 write_json(plan / "locks" / f"{target.key}.json", lock)
+    # GitHub has few macOS runners. The jobs run in this order, a limited number
+    # at a time, so jobs that wait for macOS must not hold up the others.
+    items.sort(key=lambda item: item["platform"].startswith("darwin"))
     write_json(plan / "plan.json", {"items": items, "failed": failed})
     return items, failed
 
