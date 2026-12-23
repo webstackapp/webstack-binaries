@@ -1,0 +1,23 @@
+{
+  "version": "16.16",
+  "main": [
+    "postgresql"
+  ],
+  "inputs": [
+    {
+      "name": "postgresql",
+      "version": "16.16",
+      "url": "https://get.enterprisedb.com/postgresql/postgresql-16.16-4-windows-x64-binaries.zip",
+      "sha256": "0e826c1a89861d42ebd2cbbb39a98a6ee500e5a4777851b28649351813a9dd96"
+    }
+  ],
+  "used": [
+    "postgresql"
+  ],
+  "components": {
+    "postgresql": {
+      "version": "16.16",
+      "licence": "PostgreSQL"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "version": "10.11.20",
+  "main": [
+    "mariadb"
+  ],
+  "inputs": [
+    {
+      "name": "mariadb",
+      "version": "10.11.20",
+      "url": "https://archive.mariadb.org/mariadb-10.11.20/winx64-packages/mariadb-10.11.20-winx64.zip",
+      "sha256": "aad30008fd9ce30c12366edc6414920d8596e69d7db94de50c63642a6e2982c3"
+    }
+  ],
+  "used": [
+    "mariadb"
+  ],
+  "components": {
+    "mariadb": {
+      "version": "10.11.20",
+      "licence": "GPL-2.0-only"
+    }
+  }
+}

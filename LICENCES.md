@@ -1667,6 +1667,62 @@ Hosting: vendor.
 |---|---|---|
 | composer | 2.2.34 | MIT |
 
+## mailpit 1.35.1-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| mailpit | 1.35.1 | MIT |
+
+## mariadb 10.11.20-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| mariadb | 10.11.20 | GPL-2.0-only |
+
+## mariadb 11.4.14-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| mariadb | 11.4.14 | GPL-2.0-only |
+
+## mariadb 11.8.10-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| mariadb | 11.8.10 | GPL-2.0-only |
+
+## mariadb 12.3.4-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| mariadb | 12.3.4 | GPL-2.0-only |
+
+## mysql 8.4.13.1-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| mysql | 8.4.13.1 | GPL-2.0-only |
+
+## mysql 9.7.4.1-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| mysql | 9.7.4.1 | GPL-2.0-only |
+
 ## nginx 1.31.11-1, windows-x64
 
 Hosting: vendor.
@@ -1894,6 +1950,54 @@ Hosting: vendor.
 | Part | Version | Licence |
 |---|---|---|
 | pnpm | 8.15.9 | MIT |
+
+## postgresql 15.20-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| postgresql | 15.20 | PostgreSQL |
+
+## postgresql 16.16-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| postgresql | 16.16 | PostgreSQL |
+
+## postgresql 17.12-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| postgresql | 17.12 | PostgreSQL |
+
+## postgresql 18.7-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| postgresql | 18.7 | PostgreSQL |
+
+## postgresql 19.0-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| postgresql | 19.0 | PostgreSQL |
+
+## redis 8.12.2-1, windows-x64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| redis | 8.12.2 | RSALv2 OR SSPL-1.0 OR AGPL-3.0-only |
 
 ## yarn 4.19.0-1, windows-x64
 

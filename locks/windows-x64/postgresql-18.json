@@ -1,0 +1,23 @@
+{
+  "version": "18.7",
+  "main": [
+    "postgresql"
+  ],
+  "inputs": [
+    {
+      "name": "postgresql",
+      "version": "18.7",
+      "url": "https://get.enterprisedb.com/postgresql/postgresql-18.7-4-windows-x64-binaries.zip",
+      "sha256": "c9bf7cec5fc3943bd89a3212db22d23394b1b14fa021432395bd1cbd05e77347"
+    }
+  ],
+  "used": [
+    "postgresql"
+  ],
+  "components": {
+    "postgresql": {
+      "version": "18.7",
+      "licence": "PostgreSQL"
+    }
+  }
+}

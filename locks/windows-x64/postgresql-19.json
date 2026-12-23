@@ -1,0 +1,23 @@
+{
+  "version": "19.0",
+  "main": [
+    "postgresql"
+  ],
+  "inputs": [
+    {
+      "name": "postgresql",
+      "version": "19.0",
+      "url": "https://get.enterprisedb.com/postgresql/postgresql-19.0-4-windows-x64-binaries.zip",
+      "sha256": "f46b3a4e94a932a3627e0ebc88935a13ed61cee9f6c476b6860635a76eb37e80"
+    }
+  ],
+  "used": [
+    "postgresql"
+  ],
+  "components": {
+    "postgresql": {
+      "version": "19.0",
+      "licence": "PostgreSQL"
+    }
+  }
+}

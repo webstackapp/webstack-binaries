@@ -1,0 +1,23 @@
+{
+  "version": "8.12.2",
+  "main": [
+    "redis"
+  ],
+  "inputs": [
+    {
+      "name": "redis",
+      "version": "8.12.2",
+      "url": "https://github.com/redis-windows/redis-windows/releases/download/8.12.2/Redis-8.12.2-Windows-x64-msys2.zip",
+      "sha256": "885bbe7c561448d65b7330a74b173a215a9003ef6299eaf765d6e0f9f775c16a"
+    }
+  ],
+  "used": [
+    "redis"
+  ],
+  "components": {
+    "redis": {
+      "version": "8.12.2",
+      "licence": "RSALv2 OR SSPL-1.0 OR AGPL-3.0-only"
+    }
+  }
+}

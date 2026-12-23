@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "platform": "windows-x64",
-  "sequence": 4,
-  "generated": "2026-12-23T10:13:21Z",
-  "expires": "2027-01-22T10:13:21Z",
+  "sequence": 5,
+  "generated": "2026-12-23T10:16:13Z",
+  "expires": "2027-01-22T10:16:13Z",
   "packages": [
     {
       "id": "apache",
@@ -243,6 +243,509 @@
                 "lock": "locks/windows-x64/composer-2.2.json"
               },
               "date": "2026-12-22"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mailpit",
+      "kind": "service",
+      "name": "Mailpit",
+      "licence": "MIT",
+      "hosting": "vendor",
+      "lines": [
+        {
+          "line": "1",
+          "status": "active",
+          "builds": [
+            {
+              "version": "1.35.1",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/axllent/mailpit/releases/download/v1.35.1/mailpit-windows-amd64.zip",
+                  "target": ".",
+                  "mirrors": [],
+                  "size": 11399149,
+                  "unpacked_size": 29881067,
+                  "sha256": "9d2c3cff5066130b4ec441a6d4e8bc53bc291ad9eaaab640ae120f912d708d27",
+                  "format": "zip",
+                  "strip": 0
+                }
+              ],
+              "layout": {
+                "server": "mailpit.exe",
+                "stop": {
+                  "method": "terminate"
+                }
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/axllent/mailpit/blob/v1.35.1/LICENSE",
+              "source": {
+                "lock": "locks/windows-x64/mailpit-1.json"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mariadb",
+      "kind": "service",
+      "name": "MariaDB",
+      "licence": "GPL-2.0-only",
+      "hosting": "vendor",
+      "lines": [
+        {
+          "line": "10.11",
+          "eol": "2028-02-16",
+          "status": "active",
+          "builds": [
+            {
+              "version": "10.11.20",
+              "revision": 1,
+              "requires": [
+                {
+                  "id": "vcredist-x64",
+                  "min_version": "14.44"
+                }
+              ],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://archive.mariadb.org/mariadb-10.11.20/winx64-packages/mariadb-10.11.20-winx64.zip",
+                  "target": ".",
+                  "mirrors": [],
+                  "size": 94138206,
+                  "unpacked_size": 108842861,
+                  "sha256": "aad30008fd9ce30c12366edc6414920d8596e69d7db94de50c63642a6e2982c3",
+                  "format": "zip",
+                  "strip": 1,
+                  "exclude": [
+                    "*.jar",
+                    "*.lib",
+                    "*.pdb",
+                    "bin/aria_*",
+                    "bin/*backup.exe",
+                    "bin/*ldb.exe",
+                    "bin/*wizard.exe",
+                    "bin/myisam*",
+                    "bin/sst_dump.exe",
+                    "include",
+                    "lib/plugin/ha_rocksdb.dll"
+                  ]
+                }
+              ],
+              "layout": {
+                "server": "bin/mariadbd.exe",
+                "client": "bin/mariadb.exe",
+                "dump": "bin/mariadb-dump.exe",
+                "share": "share",
+                "init_sql": [
+                  "share/mysql_system_tables.sql",
+                  "share/mysql_performance_tables.sql",
+                  "share/mysql_system_tables_data.sql",
+                  "share/fill_help_tables.sql",
+                  "share/maria_add_gis_sp_bootstrap.sql",
+                  "share/mysql_sys_schema.sql"
+                ],
+                "stop": {
+                  "method": "command",
+                  "command": [
+                    "bin/mariadb-admin.exe",
+                    "--no-defaults",
+                    "--host=127.0.0.1",
+                    "--port={port}",
+                    "--user={user}",
+                    "shutdown"
+                  ]
+                }
+              },
+              "licences": [
+                "GPL-2.0-only"
+              ],
+              "notices": "https://github.com/MariaDB/server/blob/mariadb-10.11.20/COPYING",
+              "source": {
+                "lock": "locks/windows-x64/mariadb-10.11.json"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
+        {
+          "line": "11.4",
+          "eol": "2029-05-29",
+          "status": "active",
+          "builds": [
+            {
+              "version": "11.4.14",
+              "revision": 1,
+              "requires": [
+                {
+                  "id": "vcredist-x64",
+                  "min_version": "14.44"
+                }
+              ],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://archive.mariadb.org/mariadb-11.4.14/winx64-packages/mariadb-11.4.14-winx64.zip",
+                  "target": ".",
+                  "mirrors": [],
+                  "size": 97165882,
+                  "unpacked_size": 109270136,
+                  "sha256": "9d9b410eb7b65f6616f29d933d76ee90cf7af4ba179a2d437e0f09f5bf6650df",
+                  "format": "zip",
+                  "strip": 1,
+                  "exclude": [
+                    "*.jar",
+                    "*.lib",
+                    "*.pdb",
+                    "bin/aria_*",
+                    "bin/*backup.exe",
+                    "bin/*ldb.exe",
+                    "bin/*wizard.exe",
+                    "bin/myisam*",
+                    "bin/sst_dump.exe",
+                    "include",
+                    "lib/plugin/ha_rocksdb.dll"
+                  ]
+                }
+              ],
+              "layout": {
+                "server": "bin/mariadbd.exe",
+                "client": "bin/mariadb.exe",
+                "dump": "bin/mariadb-dump.exe",
+                "share": "share",
+                "init_sql": [
+                  "share/mariadb_system_tables.sql",
+                  "share/mariadb_performance_tables.sql",
+                  "share/mariadb_system_tables_data.sql",
+                  "share/fill_help_tables.sql",
+                  "share/maria_add_gis_sp_bootstrap.sql",
+                  "share/mariadb_sys_schema.sql"
+                ],
+                "stop": {
+                  "method": "command",
+                  "command": [
+                    "bin/mariadb-admin.exe",
+                    "--no-defaults",
+                    "--host=127.0.0.1",
+                    "--port={port}",
+                    "--user={user}",
+                    "shutdown"
+                  ]
+                }
+              },
+              "licences": [
+                "GPL-2.0-only"
+              ],
+              "notices": "https://github.com/MariaDB/server/blob/mariadb-11.4.14/COPYING",
+              "source": {
+                "lock": "locks/windows-x64/mariadb-11.4.json"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
+        {
+          "line": "11.8",
+          "eol": "2028-06-04",
+          "status": "active",
+          "builds": [
+            {
+              "version": "11.8.10",
+              "revision": 1,
+              "requires": [
+                {
+                  "id": "vcredist-x64",
+                  "min_version": "14.44"
+                }
+              ],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://archive.mariadb.org/mariadb-11.8.10/winx64-packages/mariadb-11.8.10-winx64.zip",
+                  "target": ".",
+                  "mirrors": [],
+                  "size": 99027722,
+                  "unpacked_size": 111763487,
+                  "sha256": "05d04b46763ea3dc9111bfc82dc061e0a158c682a73d31ba34b13f2653c88d17",
+                  "format": "zip",
+                  "strip": 1,
+                  "exclude": [
+                    "*.jar",
+                    "*.lib",
+                    "*.pdb",
+                    "bin/aria_*",
+                    "bin/*backup.exe",
+                    "bin/*ldb.exe",
+                    "bin/*wizard.exe",
+                    "bin/myisam*",
+                    "bin/sst_dump.exe",
+                    "include",
+                    "lib/plugin/ha_rocksdb.dll"
+                  ]
+                }
+              ],
+              "layout": {
+                "server": "bin/mariadbd.exe",
+                "client": "bin/mariadb.exe",
+                "dump": "bin/mariadb-dump.exe",
+                "share": "share",
+                "init_sql": [
+                  "share/mariadb_system_tables.sql",
+                  "share/mariadb_performance_tables.sql",
+                  "share/mariadb_system_tables_data.sql",
+                  "share/fill_help_tables.sql",
+                  "share/maria_add_gis_sp_bootstrap.sql",
+                  "share/mariadb_sys_schema.sql"
+                ],
+                "stop": {
+                  "method": "command",
+                  "command": [
+                    "bin/mariadb-admin.exe",
+                    "--no-defaults",
+                    "--host=127.0.0.1",
+                    "--port={port}",
+                    "--user={user}",
+                    "shutdown"
+                  ]
+                }
+              },
+              "licences": [
+                "GPL-2.0-only"
+              ],
+              "notices": "https://github.com/MariaDB/server/blob/mariadb-11.8.10/COPYING",
+              "source": {
+                "lock": "locks/windows-x64/mariadb-11.8.json"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
+        {
+          "line": "12.3",
+          "eol": "2029-06-12",
+          "status": "active",
+          "builds": [
+            {
+              "version": "12.3.4",
+              "revision": 1,
+              "requires": [
+                {
+                  "id": "vcredist-x64",
+                  "min_version": "14.44"
+                }
+              ],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://archive.mariadb.org/mariadb-12.3.4/winx64-packages/mariadb-12.3.4-winx64.zip",
+                  "target": ".",
+                  "mirrors": [],
+                  "size": 106623921,
+                  "unpacked_size": 113666565,
+                  "sha256": "178020ae8ff7d0caf77b5a3ad7e33e574e13001352d31b02503f97224e4b1f77",
+                  "format": "zip",
+                  "strip": 1,
+                  "exclude": [
+                    "*.jar",
+                    "*.lib",
+                    "*.pdb",
+                    "bin/aria_*",
+                    "bin/*backup.exe",
+                    "bin/*ldb.exe",
+                    "bin/*wizard.exe",
+                    "bin/myisam*",
+                    "bin/sst_dump.exe",
+                    "include",
+                    "lib/plugin/ha_rocksdb.dll"
+                  ]
+                }
+              ],
+              "layout": {
+                "server": "bin/mariadbd.exe",
+                "client": "bin/mariadb.exe",
+                "dump": "bin/mariadb-dump.exe",
+                "share": "share",
+                "init_sql": [
+                  "share/mariadb_system_tables.sql",
+                  "share/mariadb_performance_tables.sql",
+                  "share/mariadb_system_tables_data.sql",
+                  "share/fill_help_tables.sql",
+                  "share/maria_add_gis_sp_bootstrap.sql",
+                  "share/mariadb_sys_schema.sql"
+                ],
+                "stop": {
+                  "method": "command",
+                  "command": [
+                    "bin/mariadb-admin.exe",
+                    "--no-defaults",
+                    "--host=127.0.0.1",
+                    "--port={port}",
+                    "--user={user}",
+                    "shutdown"
+                  ]
+                }
+              },
+              "licences": [
+                "GPL-2.0-only"
+              ],
+              "notices": "https://github.com/MariaDB/server/blob/mariadb-12.3.4/COPYING",
+              "source": {
+                "lock": "locks/windows-x64/mariadb-12.3.json"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mysql",
+      "kind": "service",
+      "name": "MySQL",
+      "licence": "GPL-2.0-only",
+      "hosting": "vendor",
+      "lines": [
+        {
+          "line": "8.4",
+          "eol": "2032-04-30",
+          "status": "active",
+          "builds": [
+            {
+              "version": "8.4.13.1",
+              "revision": 1,
+              "requires": [
+                {
+                  "id": "vcredist-x64",
+                  "min_version": "14.29"
+                }
+              ],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13.1-winx64.zip",
+                  "target": ".",
+                  "mirrors": [
+                    "https://cdn.mysql.com/archives/mysql-8.4/mysql-8.4.13.1-winx64.zip"
+                  ],
+                  "size": 281355352,
+                  "unpacked_size": 267279445,
+                  "sha256": "b96b13299bd0e74deaf543ae77d7aea5dac57bfae24ae30902d8899912a43382",
+                  "format": "zip",
+                  "strip": 1,
+                  "exclude": [
+                    "*.lib",
+                    "*.pdb",
+                    "bin/*-debug.dll",
+                    "docs",
+                    "include",
+                    "lib/mecab",
+                    "lib/plugin/debug",
+                    "lib/plugin/libpluginmecab.dll"
+                  ]
+                }
+              ],
+              "layout": {
+                "server": "bin/mysqld.exe",
+                "client": "bin/mysql.exe",
+                "dump": "bin/mysqldump.exe",
+                "share": "share",
+                "stop": {
+                  "method": "command",
+                  "command": [
+                    "bin/mysqladmin.exe",
+                    "--no-defaults",
+                    "--host=127.0.0.1",
+                    "--port={port}",
+                    "--user={user}",
+                    "shutdown"
+                  ]
+                }
+              },
+              "licences": [
+                "GPL-2.0-only"
+              ],
+              "notices": "https://github.com/mysql/mysql-server/blob/mysql-8.4.13.1/LICENSE",
+              "source": {
+                "lock": "locks/windows-x64/mysql-8.4.json"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
+        {
+          "line": "9.7",
+          "eol": "2034-04-30",
+          "status": "active",
+          "builds": [
+            {
+              "version": "9.7.4.1",
+              "revision": 1,
+              "requires": [
+                {
+                  "id": "vcredist-x64",
+                  "min_version": "14.44"
+                }
+              ],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://cdn.mysql.com/Downloads/MySQL-9.7/mysql-9.7.4.1-winx64.zip",
+                  "target": ".",
+                  "mirrors": [
+                    "https://cdn.mysql.com/archives/mysql-9.7/mysql-9.7.4.1-winx64.zip"
+                  ],
+                  "size": 344069278,
+                  "unpacked_size": 291655426,
+                  "sha256": "1989c9a63674c01b0851523f6eaf21f1f4e233e678858423b5b9b6a24420b546",
+                  "format": "zip",
+                  "strip": 1,
+                  "exclude": [
+                    "*.lib",
+                    "*.pdb",
+                    "bin/*-debug.dll",
+                    "docs",
+                    "include",
+                    "lib/mecab",
+                    "lib/plugin/debug",
+                    "lib/plugin/libpluginmecab.dll"
+                  ]
+                }
+              ],
+              "layout": {
+                "server": "bin/mysqld.exe",
+                "client": "bin/mysql.exe",
+                "dump": "bin/mysqldump.exe",
+                "share": "share",
+                "stop": {
+                  "method": "command",
+                  "command": [
+                    "bin/mysqladmin.exe",
+                    "--no-defaults",
+                    "--host=127.0.0.1",
+                    "--port={port}",
+                    "--user={user}",
+                    "shutdown"
+                  ]
+                }
+              },
+              "licences": [
+                "GPL-2.0-only"
+              ],
+              "notices": "https://github.com/mysql/mysql-server/blob/mysql-9.7.4.1/LICENSE",
+              "source": {
+                "lock": "locks/windows-x64/mysql-9.7.json"
+              },
+              "date": "2026-12-23"
             }
           ]
         }
@@ -7893,6 +8396,422 @@
                 "lock": "locks/windows-x64/pnpm-8.json"
               },
               "date": "2026-12-22"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "postgresql",
+      "kind": "service",
+      "name": "PostgreSQL",
+      "licence": "PostgreSQL",
+      "hosting": "vendor",
+      "lines": [
+        {
+          "line": "15",
+          "eol": "2027-11-11",
+          "status": "active",
+          "builds": [
+            {
+              "version": "15.20",
+              "revision": 1,
+              "requires": [
+                {
+                  "id": "vcredist-x64",
+                  "min_version": "14.44"
+                }
+              ],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://get.enterprisedb.com/postgresql/postgresql-15.20-4-windows-x64-binaries.zip",
+                  "target": ".",
+                  "mirrors": [],
+                  "size": 376090444,
+                  "unpacked_size": 90102590,
+                  "sha256": "7a46d3448bc08273fad5006a66d3ec1d93ceaf3690ab6a2cf5a3b1de937ec911",
+                  "format": "zip",
+                  "strip": 1,
+                  "exclude": [
+                    "*.a",
+                    "*.lib",
+                    "*.pdb",
+                    "StackBuilder",
+                    "bin/stackbuilder.exe",
+                    "bin/wx*.dll",
+                    "doc",
+                    "include",
+                    "lib/pgxs",
+                    "pgAdmin 4",
+                    "symbols"
+                  ]
+                }
+              ],
+              "layout": {
+                "server": "bin/postgres.exe",
+                "init": "bin/initdb.exe",
+                "client": "bin/psql.exe",
+                "dump": "bin/pg_dump.exe",
+                "restore": "bin/pg_restore.exe",
+                "stop": {
+                  "method": "command",
+                  "command": [
+                    "bin/pg_ctl.exe",
+                    "stop",
+                    "-D",
+                    "{data}",
+                    "-m",
+                    "fast",
+                    "-W"
+                  ]
+                }
+              },
+              "licences": [
+                "PostgreSQL"
+              ],
+              "notices": "https://www.postgresql.org/about/licence/",
+              "source": {
+                "lock": "locks/windows-x64/postgresql-15.json"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
+        {
+          "line": "16",
+          "eol": "2028-11-09",
+          "status": "active",
+          "builds": [
+            {
+              "version": "16.16",
+              "revision": 1,
+              "requires": [
+                {
+                  "id": "vcredist-x64",
+                  "min_version": "14.44"
+                }
+              ],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://get.enterprisedb.com/postgresql/postgresql-16.16-4-windows-x64-binaries.zip",
+                  "target": ".",
+                  "mirrors": [],
+                  "size": 378074150,
+                  "unpacked_size": 95501473,
+                  "sha256": "0e826c1a89861d42ebd2cbbb39a98a6ee500e5a4777851b28649351813a9dd96",
+                  "format": "zip",
+                  "strip": 1,
+                  "exclude": [
+                    "*.a",
+                    "*.lib",
+                    "*.pdb",
+                    "StackBuilder",
+                    "bin/stackbuilder.exe",
+                    "bin/wx*.dll",
+                    "doc",
+                    "include",
+                    "lib/pgxs",
+                    "pgAdmin 4",
+                    "symbols"
+                  ]
+                }
+              ],
+              "layout": {
+                "server": "bin/postgres.exe",
+                "init": "bin/initdb.exe",
+                "client": "bin/psql.exe",
+                "dump": "bin/pg_dump.exe",
+                "restore": "bin/pg_restore.exe",
+                "stop": {
+                  "method": "command",
+                  "command": [
+                    "bin/pg_ctl.exe",
+                    "stop",
+                    "-D",
+                    "{data}",
+                    "-m",
+                    "fast",
+                    "-W"
+                  ]
+                }
+              },
+              "licences": [
+                "PostgreSQL"
+              ],
+              "notices": "https://www.postgresql.org/about/licence/",
+              "source": {
+                "lock": "locks/windows-x64/postgresql-16.json"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
+        {
+          "line": "17",
+          "eol": "2029-11-08",
+          "status": "active",
+          "builds": [
+            {
+              "version": "17.12",
+              "revision": 1,
+              "requires": [
+                {
+                  "id": "vcredist-x64",
+                  "min_version": "14.44"
+                }
+              ],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://get.enterprisedb.com/postgresql/postgresql-17.12-4-windows-x64-binaries.zip",
+                  "target": ".",
+                  "mirrors": [],
+                  "size": 386261230,
+                  "unpacked_size": 96930746,
+                  "sha256": "a8cc32b7b87f849fe02f53a07a08f5f3fea1941bd607d347f1454e0502806a08",
+                  "format": "zip",
+                  "strip": 1,
+                  "exclude": [
+                    "*.a",
+                    "*.lib",
+                    "*.pdb",
+                    "StackBuilder",
+                    "bin/stackbuilder.exe",
+                    "bin/wx*.dll",
+                    "doc",
+                    "include",
+                    "lib/pgxs",
+                    "pgAdmin 4",
+                    "symbols"
+                  ]
+                }
+              ],
+              "layout": {
+                "server": "bin/postgres.exe",
+                "init": "bin/initdb.exe",
+                "client": "bin/psql.exe",
+                "dump": "bin/pg_dump.exe",
+                "restore": "bin/pg_restore.exe",
+                "stop": {
+                  "method": "command",
+                  "command": [
+                    "bin/pg_ctl.exe",
+                    "stop",
+                    "-D",
+                    "{data}",
+                    "-m",
+                    "fast",
+                    "-W"
+                  ]
+                }
+              },
+              "licences": [
+                "PostgreSQL"
+              ],
+              "notices": "https://www.postgresql.org/about/licence/",
+              "source": {
+                "lock": "locks/windows-x64/postgresql-17.json"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
+        {
+          "line": "18",
+          "eol": "2030-11-14",
+          "status": "active",
+          "builds": [
+            {
+              "version": "18.7",
+              "revision": 1,
+              "requires": [
+                {
+                  "id": "vcredist-x64",
+                  "min_version": "14.44"
+                }
+              ],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://get.enterprisedb.com/postgresql/postgresql-18.7-4-windows-x64-binaries.zip",
+                  "target": ".",
+                  "mirrors": [],
+                  "size": 389514203,
+                  "unpacked_size": 103910782,
+                  "sha256": "c9bf7cec5fc3943bd89a3212db22d23394b1b14fa021432395bd1cbd05e77347",
+                  "format": "zip",
+                  "strip": 1,
+                  "exclude": [
+                    "*.a",
+                    "*.lib",
+                    "*.pdb",
+                    "StackBuilder",
+                    "bin/stackbuilder.exe",
+                    "bin/wx*.dll",
+                    "doc",
+                    "include",
+                    "lib/pgxs",
+                    "pgAdmin 4",
+                    "symbols"
+                  ]
+                }
+              ],
+              "layout": {
+                "server": "bin/postgres.exe",
+                "init": "bin/initdb.exe",
+                "client": "bin/psql.exe",
+                "dump": "bin/pg_dump.exe",
+                "restore": "bin/pg_restore.exe",
+                "stop": {
+                  "method": "command",
+                  "command": [
+                    "bin/pg_ctl.exe",
+                    "stop",
+                    "-D",
+                    "{data}",
+                    "-m",
+                    "fast",
+                    "-W"
+                  ]
+                }
+              },
+              "licences": [
+                "PostgreSQL"
+              ],
+              "notices": "https://www.postgresql.org/about/licence/",
+              "source": {
+                "lock": "locks/windows-x64/postgresql-18.json"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
+        {
+          "line": "19",
+          "eol": "2031-11-19",
+          "status": "active",
+          "builds": [
+            {
+              "version": "19.0",
+              "revision": 1,
+              "requires": [
+                {
+                  "id": "vcredist-x64",
+                  "min_version": "14.44"
+                }
+              ],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://get.enterprisedb.com/postgresql/postgresql-19.0-4-windows-x64-binaries.zip",
+                  "target": ".",
+                  "mirrors": [],
+                  "size": 68540492,
+                  "unpacked_size": 107390953,
+                  "sha256": "f46b3a4e94a932a3627e0ebc88935a13ed61cee9f6c476b6860635a76eb37e80",
+                  "format": "zip",
+                  "strip": 1,
+                  "exclude": [
+                    "*.a",
+                    "*.lib",
+                    "*.pdb",
+                    "StackBuilder",
+                    "bin/stackbuilder.exe",
+                    "bin/wx*.dll",
+                    "doc",
+                    "include",
+                    "lib/pgxs",
+                    "pgAdmin 4",
+                    "symbols"
+                  ]
+                }
+              ],
+              "layout": {
+                "server": "bin/postgres.exe",
+                "init": "bin/initdb.exe",
+                "client": "bin/psql.exe",
+                "dump": "bin/pg_dump.exe",
+                "restore": "bin/pg_restore.exe",
+                "stop": {
+                  "method": "command",
+                  "command": [
+                    "bin/pg_ctl.exe",
+                    "stop",
+                    "-D",
+                    "{data}",
+                    "-m",
+                    "fast",
+                    "-W"
+                  ]
+                }
+              },
+              "licences": [
+                "PostgreSQL"
+              ],
+              "notices": "https://www.postgresql.org/about/licence/",
+              "source": {
+                "lock": "locks/windows-x64/postgresql-19.json"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "redis",
+      "kind": "service",
+      "name": "Redis",
+      "licence": "RSALv2 OR SSPL-1.0 OR AGPL-3.0-only",
+      "hosting": "vendor",
+      "lines": [
+        {
+          "line": "8",
+          "status": "active",
+          "builds": [
+            {
+              "version": "8.12.2",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/redis-windows/redis-windows/releases/download/8.12.2/Redis-8.12.2-Windows-x64-msys2.zip",
+                  "target": ".",
+                  "mirrors": [],
+                  "size": 16070695,
+                  "unpacked_size": 44416069,
+                  "sha256": "885bbe7c561448d65b7330a74b173a215a9003ef6299eaf765d6e0f9f775c16a",
+                  "format": "zip",
+                  "strip": 1
+                }
+              ],
+              "layout": {
+                "server": "redis-server.exe",
+                "client": "redis-cli.exe",
+                "stop": {
+                  "method": "command",
+                  "command": [
+                    "redis-cli.exe",
+                    "-h",
+                    "127.0.0.1",
+                    "-p",
+                    "{port}",
+                    "shutdown",
+                    "save"
+                  ]
+                }
+              },
+              "licences": [
+                "RSALv2"
+              ],
+              "notices": "https://github.com/redis/redis/blob/8.12.2/LICENSE.txt",
+              "source": {
+                "lock": "locks/windows-x64/redis-8.json"
+              },
+              "date": "2026-12-23"
             }
           ]
         }

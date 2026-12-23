@@ -1,0 +1,23 @@
+{
+  "version": "8.4.13.1",
+  "main": [
+    "mysql"
+  ],
+  "inputs": [
+    {
+      "name": "mysql",
+      "version": "8.4.13.1",
+      "url": "https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13.1-winx64.zip",
+      "sha256": "b96b13299bd0e74deaf543ae77d7aea5dac57bfae24ae30902d8899912a43382"
+    }
+  ],
+  "used": [
+    "mysql"
+  ],
+  "components": {
+    "mysql": {
+      "version": "8.4.13.1",
+      "licence": "GPL-2.0-only"
+    }
+  }
+}

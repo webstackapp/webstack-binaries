@@ -1,0 +1,23 @@
+{
+  "version": "15.20",
+  "main": [
+    "postgresql"
+  ],
+  "inputs": [
+    {
+      "name": "postgresql",
+      "version": "15.20",
+      "url": "https://get.enterprisedb.com/postgresql/postgresql-15.20-4-windows-x64-binaries.zip",
+      "sha256": "7a46d3448bc08273fad5006a66d3ec1d93ceaf3690ab6a2cf5a3b1de937ec911"
+    }
+  ],
+  "used": [
+    "postgresql"
+  ],
+  "components": {
+    "postgresql": {
+      "version": "15.20",
+      "licence": "PostgreSQL"
+    }
+  }
+}

@@ -5421,6 +5421,97 @@
     }
   },
   {
+    "package": "mailpit",
+    "platform": "windows-x64",
+    "version": "1.35.1-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "mailpit": {
+        "version": "1.35.1",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "mariadb",
+    "platform": "windows-x64",
+    "version": "10.11.20-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "mariadb": {
+        "version": "10.11.20",
+        "licence": "GPL-2.0-only"
+      }
+    }
+  },
+  {
+    "package": "mariadb",
+    "platform": "windows-x64",
+    "version": "11.4.14-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "mariadb": {
+        "version": "11.4.14",
+        "licence": "GPL-2.0-only"
+      }
+    }
+  },
+  {
+    "package": "mariadb",
+    "platform": "windows-x64",
+    "version": "11.8.10-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "mariadb": {
+        "version": "11.8.10",
+        "licence": "GPL-2.0-only"
+      }
+    }
+  },
+  {
+    "package": "mariadb",
+    "platform": "windows-x64",
+    "version": "12.3.4-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "mariadb": {
+        "version": "12.3.4",
+        "licence": "GPL-2.0-only"
+      }
+    }
+  },
+  {
+    "package": "mysql",
+    "platform": "windows-x64",
+    "version": "8.4.13.1-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "mysql": {
+        "version": "8.4.13.1",
+        "licence": "GPL-2.0-only"
+      }
+    }
+  },
+  {
+    "package": "mysql",
+    "platform": "windows-x64",
+    "version": "9.7.4.1-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "mysql": {
+        "version": "9.7.4.1",
+        "licence": "GPL-2.0-only"
+      }
+    }
+  },
+  {
     "package": "nginx",
     "platform": "windows-x64",
     "version": "1.31.11-1",
@@ -5892,6 +5983,84 @@
       "pnpm": {
         "version": "8.15.9",
         "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "postgresql",
+    "platform": "windows-x64",
+    "version": "15.20-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "postgresql": {
+        "version": "15.20",
+        "licence": "PostgreSQL"
+      }
+    }
+  },
+  {
+    "package": "postgresql",
+    "platform": "windows-x64",
+    "version": "16.16-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "postgresql": {
+        "version": "16.16",
+        "licence": "PostgreSQL"
+      }
+    }
+  },
+  {
+    "package": "postgresql",
+    "platform": "windows-x64",
+    "version": "17.12-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "postgresql": {
+        "version": "17.12",
+        "licence": "PostgreSQL"
+      }
+    }
+  },
+  {
+    "package": "postgresql",
+    "platform": "windows-x64",
+    "version": "18.7-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "postgresql": {
+        "version": "18.7",
+        "licence": "PostgreSQL"
+      }
+    }
+  },
+  {
+    "package": "postgresql",
+    "platform": "windows-x64",
+    "version": "19.0-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "postgresql": {
+        "version": "19.0",
+        "licence": "PostgreSQL"
+      }
+    }
+  },
+  {
+    "package": "redis",
+    "platform": "windows-x64",
+    "version": "8.12.2-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "redis": {
+        "version": "8.12.2",
+        "licence": "RSALv2 OR SSPL-1.0 OR AGPL-3.0-only"
       }
     }
   },
