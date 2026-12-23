@@ -1,0 +1,23 @@
+{
+  "version": "2.11.4",
+  "main": [
+    "composer"
+  ],
+  "inputs": [
+    {
+      "name": "composer",
+      "version": "2.11.4",
+      "url": "https://getcomposer.org/download/2.11.4/composer.phar",
+      "sha256": "564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de"
+    }
+  ],
+  "used": [
+    "composer"
+  ],
+  "components": {
+    "composer": {
+      "version": "2.11.4",
+      "licence": "MIT"
+    }
+  }
+}

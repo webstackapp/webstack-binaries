@@ -325,9 +325,9 @@
     },
     {
       "name": "phpredis@8.0",
-      "version": "6.3.0",
-      "url": "https://ghcr.io/v2/shivammathur/extensions/phpredis/8.0/blobs/sha256:30995816a6f74020f1f8b9889e540e50ab20dbc82dca7c3b2f279dd5b8165dc6",
-      "sha256": "30995816a6f74020f1f8b9889e540e50ab20dbc82dca7c3b2f279dd5b8165dc6",
+      "version": "6.4.0",
+      "url": "https://ghcr.io/v2/shivammathur/extensions/phpredis/8.0/blobs/sha256:5dc68d9ca7d0da6767799bc44953ffb5da103640ac7647868fd33a01dacc3c32",
+      "sha256": "5dc68d9ca7d0da6767799bc44953ffb5da103640ac7647868fd33a01dacc3c32",
       "licence": "PHP-3.01"
     },
     {
@@ -584,7 +584,7 @@
       "licence": "PHP-3.01 AND Zend-2.0"
     },
     "phpredis@8.0": {
-      "version": "6.3.0",
+      "version": "6.4.0",
       "licence": "PHP-3.01"
     },
     "sqlite": {

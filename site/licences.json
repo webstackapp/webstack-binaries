@@ -82,6 +82,19 @@
   {
     "package": "composer",
     "platform": "darwin-arm64",
+    "version": "2.11.4-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "composer": {
+        "version": "2.11.4",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "composer",
+    "platform": "darwin-arm64",
     "version": "2.2.34-1",
     "hosting": "vendor",
     "sources": null,
@@ -161,6 +174,19 @@
     "components": {
       "node": {
         "version": "18.20.8",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "node",
+    "platform": "darwin-arm64",
+    "version": "16.20.2-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "node": {
+        "version": "16.20.2",
         "licence": "MIT"
       }
     }
@@ -1117,9 +1143,9 @@
   {
     "package": "php",
     "platform": "darwin-arm64",
-    "version": "8.0.30-1",
+    "version": "8.0.30-2",
     "hosting": "rehosted",
-    "sources": "https://github.com/webstackapp/webstack-binaries/releases/download/php-8.0.30-1/sources-php-8.0.30-1-darwin-arm64.tar",
+    "sources": "https://github.com/webstackapp/webstack-binaries/releases/download/php-8.0.30-2/sources-php-8.0.30-2-darwin-arm64.tar",
     "components": {
       "aom": {
         "version": "3.15.3",
@@ -1270,7 +1296,7 @@
         "licence": "PHP-3.01 AND Zend-2.0"
       },
       "phpredis@8.0": {
-        "version": "6.3.0",
+        "version": "6.4.0",
         "licence": "PHP-3.01"
       },
       "sqlite": {
@@ -1306,9 +1332,9 @@
   {
     "package": "php",
     "platform": "darwin-arm64",
-    "version": "7.4.33-1",
+    "version": "7.4.33-2",
     "hosting": "rehosted",
-    "sources": "https://github.com/webstackapp/webstack-binaries/releases/download/php-7.4.33-1/sources-php-7.4.33-1-darwin-arm64.tar",
+    "sources": "https://github.com/webstackapp/webstack-binaries/releases/download/php-7.4.33-2/sources-php-7.4.33-2-darwin-arm64.tar",
     "components": {
       "aom": {
         "version": "3.15.3",
@@ -1463,7 +1489,7 @@
         "licence": "PHP-3.01 AND Zend-2.0"
       },
       "phpredis@7.4": {
-        "version": "6.3.0",
+        "version": "6.4.0",
         "licence": "PHP-3.01"
       },
       "sqlite": {
@@ -2326,6 +2352,19 @@
     "components": {
       "pnpm": {
         "version": "10.34.10",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "pnpm",
+    "platform": "darwin-arm64",
+    "version": "9.15.9-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "pnpm": {
+        "version": "9.15.9",
         "licence": "MIT"
       }
     }
