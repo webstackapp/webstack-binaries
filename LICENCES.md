@@ -703,6 +703,14 @@ Hosting: vendor.
 |---|---|---|
 | pnpm | 12.30.1 | MIT |
 
+## pnpm 11.29.1-1, darwin-arm64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| pnpm | 11.29.1 | MIT |
+
 ## pnpm 10.34.10-1, darwin-arm64
 
 Hosting: vendor.
@@ -718,6 +726,14 @@ Hosting: vendor.
 | Part | Version | Licence |
 |---|---|---|
 | pnpm | 9.15.9 | MIT |
+
+## yarn 4.19.0-1, darwin-arm64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| yarn | 4.19.0 | BSD-2-Clause |
 
 ## yarn 3.8.7-1, darwin-arm64
 

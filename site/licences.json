@@ -2346,6 +2346,19 @@
   {
     "package": "pnpm",
     "platform": "darwin-arm64",
+    "version": "11.29.1-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "pnpm": {
+        "version": "11.29.1",
+        "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "pnpm",
+    "platform": "darwin-arm64",
     "version": "10.34.10-1",
     "hosting": "vendor",
     "sources": null,
@@ -2366,6 +2379,19 @@
       "pnpm": {
         "version": "9.15.9",
         "licence": "MIT"
+      }
+    }
+  },
+  {
+    "package": "yarn",
+    "platform": "darwin-arm64",
+    "version": "4.19.0-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "yarn": {
+        "version": "4.19.0",
+        "licence": "BSD-2-Clause"
       }
     }
   },

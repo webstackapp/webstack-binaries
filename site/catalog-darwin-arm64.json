@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "platform": "darwin-arm64",
-  "sequence": 6,
-  "generated": "2026-12-23T07:15:00Z",
-  "expires": "2027-01-22T07:15:00Z",
+  "sequence": 7,
+  "generated": "2026-12-23T07:55:33Z",
+  "expires": "2027-01-22T07:55:33Z",
   "packages": [
     {
       "id": "apache",
@@ -6575,6 +6575,51 @@
           ]
         },
         {
+          "line": "11",
+          "status": "active",
+          "builds": [
+            {
+              "version": "11.29.1",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://registry.npmjs.org/pnpm/-/pnpm-11.29.1.tgz",
+                  "target": ".",
+                  "size": 5904604,
+                  "unpacked_size": 23655802,
+                  "sha256": "80db3c56a93e915268e9e0f44cf98df41be811a0014bc01bbb9c1a732fc211cf",
+                  "format": "tar.gz",
+                  "strip": 1
+                }
+              ],
+              "layout": {
+                "commands": [
+                  {
+                    "name": "pnpm",
+                    "file": "bin/pnpm.mjs",
+                    "with": "node"
+                  },
+                  {
+                    "name": "pnpx",
+                    "file": "bin/pnpx.mjs",
+                    "with": "node"
+                  }
+                ]
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/pnpm/pnpm/blob/v11.29.1/LICENSE",
+              "source": {
+                "lock": "locks/darwin-arm64/pnpm-11.json"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
+        {
           "line": "10",
           "status": "active",
           "builds": [
@@ -6673,6 +6718,46 @@
       "licence": "BSD-2-Clause",
       "hosting": "vendor",
       "lines": [
+        {
+          "line": "4",
+          "status": "active",
+          "builds": [
+            {
+              "version": "4.19.0",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://registry.npmjs.org/@yarnpkg/cli-dist/-/cli-dist-4.19.0.tgz",
+                  "target": ".",
+                  "size": 1311947,
+                  "unpacked_size": 3702857,
+                  "sha256": "96a5c3ec72472c44e16042caded154ad4c5cf267ab42ed337a9aa1f501a4f735",
+                  "format": "tar.gz",
+                  "strip": 1
+                }
+              ],
+              "layout": {
+                "commands": [
+                  {
+                    "name": "yarn",
+                    "file": "bin/yarn.js",
+                    "with": "node"
+                  }
+                ]
+              },
+              "licences": [
+                "BSD-2-Clause"
+              ],
+              "notices": "https://github.com/yarnpkg/berry/blob/@yarnpkg/cli/4.19.0/LICENSE.md",
+              "source": {
+                "lock": "locks/darwin-arm64/yarn-4.json"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
         {
           "line": "3",
           "status": "active",
