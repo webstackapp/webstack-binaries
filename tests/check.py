@@ -117,12 +117,17 @@ class Check:
                 raise SystemExit(f"FAILED: {path} uses {line.strip()}")
 
     def _linked_macho(self, path):
+        # `otool -L` also gives the name of the library itself. That is not a
+        # path that the system opens, and MySQL has some without a folder.
+        own = self.run("otool", "-D", path).splitlines()[1:]
         for line in self.run("otool", "-L", path).splitlines()[1:]:
             name = line.strip().split(" (")[0]
+            if name in own:
+                continue
             if name.startswith("@loader_path/"):
                 self.true(f"{path} uses {name}", (path.parent / name.removeprefix("@loader_path/")).is_file())
             elif name.startswith("@rpath/"):
-                # MySQL has it. The first line of a library is its own name. The start of the program finds a wrong path.
+                # The start of the program finds a wrong path.
                 self.true(f"{path} uses {name}", any(self.root.rglob(Path(name).name)))
             elif not name.startswith(("/usr/lib/", "/System/")):
                 raise SystemExit(f"FAILED: {path} uses {name}")
