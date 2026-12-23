@@ -179,8 +179,6 @@ class Check:
         self.run(self.root / program, *args)
 
     def _set_event(self, name):
-        import ctypes
-
         kernel = ctypes.WinDLL("kernel32", use_last_error=True)
         kernel.OpenEventW.restype = ctypes.c_void_p
         handle = kernel.OpenEventW(2, False, name)
@@ -531,21 +529,37 @@ class Check:
         self.run(self.path("dump"), "--no-owner", f"--file={dump}")
         self.run(*query, "-c", "DROP TABLE t; DROP EXTENSION pg_trgm")
         self.run(*query, f"--file={dump}")
-        self.stop()
+        self._stop_postgresql(data)
         self._start_postgresql(data, port)
         found = self.run(*query, "-c", "SELECT lower(name), xmlserialize(content xmlelement(name x) AS text) FROM t")
         self.equal("the row after a restart", found, "caffè|<x/>\n")
         self.run(*query, "-c", "SELECT count(*) FROM pg_timezone_names WHERE name = 'Europe/Rome'")
         self.run(self.path("restore"), "--version")
-        self.stop()
+        self._stop_postgresql(data)
 
     def _start_postgresql(self, data, port):
         if not WINDOWS:
             return self.start(self.path("server"), "-D", data, port=port)
         # The account of the runner is an administrator, which the server
-        # refuses. `pg_ctl` starts it with fewer rights.
+        # refuses. `pg_ctl` starts it with fewer rights, and ends when it is ready.
         control = self.root / self.layout["stop"]["command"][0]
-        self.start(control, "start", "-W", "-D", data, port=port)
+        log = self.folder / "server.log"
+        with open(log, "ab") as file:
+            args = [str(control), "start", "-w", "-D", str(data)]
+            code = subprocess.call(args, stdout=file, stderr=file, env=self.env, cwd=self.folder, timeout=60)
+        self.true("the server starts", code == 0, log.read_text("utf-8", "replace"))
+
+    def _stop_postgresql(self, data):
+        if not WINDOWS:
+            return self.stop()
+        self.control(*self.layout["stop"]["command"])
+        end = time.monotonic() + 20
+        while (data / "postmaster.pid").exists():
+            if time.monotonic() > end:
+                raise SystemExit(
+                    "FAILED: the server does not stop\n" + (self.folder / "server.log").read_text("utf-8", "replace")
+                )
+            time.sleep(0.1)
 
     def valkey(self):
         exe, port = self.path("server"), free_port()
