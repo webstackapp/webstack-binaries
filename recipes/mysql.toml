@@ -1,0 +1,90 @@
+id = "mysql"
+name = "MySQL"
+kind = "service"
+licence = "GPL-2.0-only"
+licences = ["GPL-2.0-only", "LGPL-2.1-only", "LGPL-2.1-or-later", "X11-distribute-modifications-variant"]
+
+[[line]]
+line = "8.4"
+eol = 2032-04-30
+
+[[line]]
+line = "9.7"
+eol = 2034-04-30
+
+# The index is the package list for Ubuntu: all systems have the same version.
+# MySQL moves a file to the archive when it has a newer version.
+[platform.darwin-arm64]
+method = "vendor"
+index = "https://repo.mysql.com/apt/ubuntu/dists/jammy/mysql-{line}-lts/binary-amd64/Packages"
+file = '/mysql-community-server_(?P<version>[\d.]+)-'
+url = "https://cdn.mysql.com/Downloads/MySQL-{line}/mysql-{version}-macos15-arm64.tar.gz"
+mirrors = ["https://cdn.mysql.com/archives/mysql-{line}/mysql-{version}-macos15-arm64.tar.gz"]
+notices = "https://github.com/mysql/mysql-server/blob/mysql-{version}/LICENSE"
+strip = 1
+# Files for developers, debug programs and dictionaries for Japanese text.
+exclude = ["*.a", "bin/*-debug", "docs", "include", "lib/mecab", "lib/plugin/debug", "lib/plugin/libpluginmecab.so", "man"]
+
+[platform.darwin-arm64.layout]
+server = "bin/mysqld"
+client = "bin/mysql"
+dump = "bin/mysqldump"
+share = "share"
+stop = { method = "signal" }
+
+# The minimal archive has no debug programs. MySQL needs some libraries that
+# many systems do not have, so they are in an archive of ours.
+# Methods of login for large networks, and telemetry, are left out: they need more
+# libraries.
+[platform.linux-x64]
+method = "vendor"
+index = "https://repo.mysql.com/apt/ubuntu/dists/jammy/mysql-{line}-lts/binary-amd64/Packages"
+file = '/mysql-community-server_(?P<version>[\d.]+)-'
+url = "https://cdn.mysql.com/Downloads/MySQL-{line}/mysql-{version}-linux-glibc2.28-x86_64-minimal.tar.xz"
+mirrors = ["https://cdn.mysql.com/archives/mysql-{line}/mysql-{version}-linux-glibc2.28-x86_64-minimal.tar.xz"]
+notices = "https://github.com/mysql/mysql-server/blob/mysql-{version}/LICENSE"
+strip = 1
+exclude = [
+    "*.a", "docs", "include", "lib/mecab", "lib/plugin/*telemetry*", "lib/plugin/authentication_*",
+    "lib/plugin/libpluginmecab.so", "lib/private/lib*krb5*", "lib/private/libcom_err*", "lib/private/libfido2*",
+    "lib/private/libk5crypto*", "lib/private/liblber*", "lib/private/libldap*", "lib/private/libsasl2*",
+    "lib/private/sasl2", "man",
+]
+repositories = ["ubuntu"]
+libraries = ["libaio1", "libncurses6", "libnuma1", "libtinfo6"]
+
+[platform.linux-x64.files]
+"usr/lib/x86_64-linux-gnu/libaio.so.1" = "lib/private"
+"lib/x86_64-linux-gnu/libncurses.so.6" = "lib/private"
+"lib/x86_64-linux-gnu/libtinfo.so.6" = "lib/private"
+"usr/lib/x86_64-linux-gnu/libnuma.so.1" = "lib/private"
+
+[platform.linux-x64.layout]
+server = "bin/mysqld"
+client = "bin/mysql"
+dump = "bin/mysqldump"
+share = "share"
+stop = { method = "signal" }
+
+[platform.windows-x64]
+method = "vendor"
+index = "https://repo.mysql.com/apt/ubuntu/dists/jammy/mysql-{line}-lts/binary-amd64/Packages"
+file = '/mysql-community-server_(?P<version>[\d.]+)-'
+url = "https://cdn.mysql.com/Downloads/MySQL-{line}/mysql-{version}-winx64.zip"
+mirrors = ["https://cdn.mysql.com/archives/mysql-{line}/mysql-{version}-winx64.zip"]
+notices = "https://github.com/mysql/mysql-server/blob/mysql-{version}/LICENSE"
+strip = 1
+exclude = [
+    "*.lib", "*.pdb", "bin/*-debug.dll", "docs", "include", "lib/mecab", "lib/plugin/debug",
+    "lib/plugin/libpluginmecab.dll",
+]
+
+[platform.windows-x64.layout]
+server = "bin/mysqld.exe"
+client = "bin/mysql.exe"
+dump = "bin/mysqldump.exe"
+share = "share"
+
+[platform.windows-x64.layout.stop]
+method = "command"
+command = ["bin/mysqladmin.exe", "--no-defaults", "--host=127.0.0.1", "--port={port}", "--user={user}", "shutdown"]

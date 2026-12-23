@@ -6,6 +6,7 @@ It has its own file, with no other import than the standard library of Python
 3.10, because it also runs in containers with an old system. It starts programs
 in the same way as the app: with absolute paths, from a path with a space."""
 
+import ctypes
 import json
 import os
 import re
@@ -56,10 +57,12 @@ class Check:
     def __init__(self, item, root, folder):
         self.build, self.root, self.folder = item["build"], root, folder
         self.layout = self.build["layout"]
-        self.vendor = "node" in self.layout or "commands" in self.layout
+        self.vendor = "node" in self.layout or "commands" in self.layout or item["package"] == "mysql"
         self.count = 0
         # No PATH: a build cannot use programs or DLL files of the system.
-        self.env = {k: v for k, v in os.environ.items() if k in ("SYSTEMROOT", "TEMP", "TMP", "HOME", "LANG")}
+        # On Windows, `initdb` starts other programs with COMSPEC, and stops with an error if it finds no shell.
+        names = ("SYSTEMROOT", "COMSPEC", "TEMP", "TMP", "HOME", "LANG")
+        self.env = {k: v for k, v in os.environ.items() if k in names}
 
     def equal(self, name, found, wanted):
         if found != wanted:
@@ -118,6 +121,9 @@ class Check:
             name = line.strip().split(" (")[0]
             if name.startswith("@loader_path/"):
                 self.true(f"{path} uses {name}", (path.parent / name.removeprefix("@loader_path/")).is_file())
+            elif name.startswith("@rpath/"):
+                # MySQL has it. The first line of a library is its own name. The start of the program finds a wrong path.
+                self.true(f"{path} uses {name}", any(self.root.rglob(Path(name).name)))
             elif not name.startswith(("/usr/lib/", "/System/")):
                 raise SystemExit(f"FAILED: {path} uses {name}")
         self.run("codesign", "--verify", "--strict", path)
@@ -153,6 +159,8 @@ class Check:
             self.server.send_signal(signal.SIGTERM)
         elif method == "event":
             self._set_event(f"ap{self.server.pid}_shutdown")
+        elif method == "command":
+            self.control(*self.layout["stop"]["command"])
         else:
             # The workers are child processes.
             subprocess.run(["taskkill", "/T", "/F", "/PID", str(self.server.pid)], capture_output=True, check=True)
@@ -164,9 +172,13 @@ class Check:
         if method != "terminate":
             self.true("the server stops with no error", code in (0, -signal.SIGTERM), f"exit code {code}")
 
-    def _set_event(self, name):
-        import ctypes
+    def control(self, program, *args):
+        """Runs a command of the catalog, with the values of the server."""
+        for word, value in self.words.items():
+            args = [a.replace(f"{{{word}}}", str(value)) for a in args]
+        self.run(self.root / program, *args)
 
+    def _set_event(self, name):
         kernel = ctypes.WinDLL("kernel32", use_last_error=True)
         kernel.OpenEventW.restype = ctypes.c_void_p
         handle = kernel.OpenEventW(2, False, name)
@@ -399,6 +411,187 @@ class Check:
         self._shell(install)
         self.true(script, "it works" in self._shell(script))
 
+    # --- Databases and other services ---
+
+    def _sql_server(self, options):
+        """Starts MySQL or MariaDB with a new data folder, and tests an account
+        of a project, a backup and a restart."""
+        exe, client = self.path("server"), self.path("client")
+        data, port = self.folder / "da ta", free_port()
+        self.words = {"port": port, "user": "root"}
+        config = self.folder / "my.cnf"
+        text = [
+            "[mysqld]",
+            f'basedir="{posix(self.root)}"',
+            f'datadir="{posix(data)}"',
+            f'lc-messages-dir="{posix(self.path("share"))}"',
+            f'pid-file="{posix(self.folder / "server.pid")}"',
+            f'tmpdir="{posix(self.folder)}"',
+            f"port={port}",
+            "bind-address=127.0.0.1",
+            *options,
+        ]
+        if not WINDOWS:
+            text.append(f'socket="{self.folder / "s.sock"}"')
+        config.write_text("\n".join(text) + "\n", "utf-8")
+        version = self.run(exe, "--no-defaults", "--version")
+        # A MySQL package can have a fourth number, which the server does not show.
+        number = ".".join(self.build["version"].split(".")[:3])
+        self.true("version", re.search(rf"Ver {re.escape(number)}\b", version), version)
+        yield config, data
+
+        login = [client, "--no-defaults", "--host=127.0.0.1", f"--port={port}", "--batch", "--skip-column-names"]
+        user = ["--user=shop", "--default-character-set=utf8mb4", "shop"]
+        self.start(exe, f"--defaults-file={config}", port=port)
+        self.run(*login, "--user=root", "-e", "ALTER USER root@localhost IDENTIFIED BY 'se cret'")
+        self.env["MYSQL_PWD"] = "se cret"
+        yield login
+        self.run(*login, "--user=root", "-e", "CREATE DATABASE shop; GRANT ALL ON shop.* TO shop@'%'")
+        self.env["MYSQL_PWD"] = "pass"
+        table = "CREATE TABLE t (id INT PRIMARY KEY, name TEXT) ENGINE=InnoDB; INSERT INTO t VALUES (1, 'caffè')"
+        self.run(*login, *user, "-e", table)
+        dump = self.folder / "dump.sql"
+        connection = ["--no-defaults", "--host=127.0.0.1", f"--port={port}", "--user=shop"]
+        # MySQL 9.7 would write a line that only the user `root` can run.
+        extra = [] if "init_sql" in self.layout else ["--set-gtid-purged=OFF"]
+        self.run(self.path("dump"), *connection, *extra, "--no-tablespaces", f"--result-file={dump}", "shop")
+        self.run(*login, *user, "-e", "DROP TABLE t")
+        with open(dump, "rb") as file:
+            self.run(*login, *user, stdin=file)
+        self.env["MYSQL_PWD"] = "se cret"
+        self.stop()
+        self.start(exe, f"--defaults-file={config}", port=port)
+        self.env["MYSQL_PWD"] = "pass"
+        self.equal("the row after a restart", self.run(*login, *user, "-e", "SELECT name FROM t"), "caffè\n")
+        self.env["MYSQL_PWD"] = "se cret"
+        self.stop()
+
+    def mysql(self):
+        # PHP 7.3 and older need this method of login.
+        old = self.build["version"].startswith("8.4.")
+        steps = self._sql_server(["mysqlx=OFF", *(["mysql-native-password=ON"] if old else [])])
+        config, _ = next(steps)
+        self.run(self.path("server"), f"--defaults-file={config}", "--initialize-insecure")
+        login = next(steps)
+        method = "mysql_native_password" if old else "caching_sha2_password"
+        self.run(*login, "--user=root", "-e", f"CREATE USER shop@'%' IDENTIFIED WITH {method} BY 'pass'")
+        for _ in steps:
+            pass
+
+    def mariadb(self):
+        steps = self._sql_server([])
+        config, data = next(steps)
+        data.mkdir()
+        script = self.folder / "init.sql"
+        # The same text as from the script `mariadb-install-db`.
+        head = b"create database if not exists mysql;\nuse mysql;\nSET @auth_root_socket=NULL;\n"
+        script.write_bytes(head + b"".join((self.root / p).read_bytes() for p in self.layout["init_sql"]))
+        with open(script, "rb") as file:
+            self.run(self.path("server"), f"--defaults-file={config}", "--bootstrap", stdin=file)
+        login = next(steps)
+        self.run(*login, "--user=root", "-e", "CREATE USER shop@'%' IDENTIFIED BY 'pass'")
+        for _ in steps:
+            pass
+
+    def postgresql(self):
+        if WINDOWS:
+            # `initdb` fails in a folder with a non-ASCII name, but not with the 8.3 name of the folder (D-056).
+            self.root = short_path(self.root)
+        data, port = self.folder / "da ta", free_port()
+        self.words = {"port": port, "data": data}
+        version = self.run(self.path("server"), "--version")
+        self.true("version", f"(PostgreSQL) {self.build['version']}" in version, version)
+        password = self.folder / "password"
+        password.write_text("se cret\n")
+        locale = ["--encoding=UTF8", "--locale=C", "--locale-provider=icu", "--icu-locale=und"]
+        access = ["--username=postgres", "--auth=scram-sha-256", f"--pwfile={password}"]
+        self.run(self.path("init"), f"--pgdata={data}", *locale, *access)
+        options = {
+            "listen_addresses": "127.0.0.1",
+            "port": port,
+            "unix_socket_directories": "" if WINDOWS else self.folder,
+        }
+        with open(data / "postgresql.conf", "a", encoding="utf-8") as file:
+            file.writelines(f"{k} = '{posix(v) if isinstance(v, Path) else v}'\n" for k, v in options.items())
+        self.env.update({"PGHOST": "127.0.0.1", "PGPORT": str(port), "PGCLIENTENCODING": "UTF8"})
+        admin = {"PGUSER": "postgres", "PGPASSWORD": "se cret"}
+        shop = {"PGUSER": "shop", "PGPASSWORD": "pass", "PGDATABASE": "shop"}
+        query = [self.path("client"), "--no-psqlrc", "--tuples-only", "--no-align", "--set=ON_ERROR_STOP=1"]
+        self._start_postgresql(data, port)
+        self.env.update(admin)
+        for line in ("CREATE ROLE shop LOGIN PASSWORD 'pass'", "CREATE DATABASE shop OWNER shop"):
+            self.run(*query, "-c", line)
+        self.env.update(shop)
+        # As in the app: on Windows, the arguments of a program are not UTF-8.
+        sql = "CREATE EXTENSION pg_trgm; CREATE TABLE t (name text); INSERT INTO t VALUES ('CAFFÈ');"
+        self.run(*query, input=sql.encode())
+        dump = self.folder / "dump.sql"
+        self.run(self.path("dump"), "--no-owner", f"--file={dump}")
+        self.run(*query, "-c", "DROP TABLE t; DROP EXTENSION pg_trgm")
+        self.run(*query, f"--file={dump}")
+        self._stop_postgresql(data)
+        self._start_postgresql(data, port)
+        found = self.run(*query, "-c", "SELECT lower(name), xmlserialize(content xmlelement(name x) AS text) FROM t")
+        self.equal("the row after a restart", found, "caffè|<x/>\n")
+        self.run(*query, "-c", "SELECT count(*) FROM pg_timezone_names WHERE name = 'Europe/Rome'")
+        self.run(self.path("restore"), "--version")
+        self._stop_postgresql(data)
+
+    def _start_postgresql(self, data, port):
+        if not WINDOWS:
+            return self.start(self.path("server"), "-D", data, port=port)
+        # The account of the runner is an administrator, which the server
+        # refuses. `pg_ctl` starts it with fewer rights, and ends when it is ready.
+        control = self.root / self.layout["stop"]["command"][0]
+        log = self.folder / "server.log"
+        with open(log, "ab") as file:
+            args = [str(control), "start", "-w", "-D", str(data)]
+            code = subprocess.call(args, stdout=file, stderr=file, env=self.env, cwd=self.folder, timeout=60)
+        self.true("the server starts", code == 0, log.read_text("utf-8", "replace"))
+
+    def _stop_postgresql(self, data):
+        if not WINDOWS:
+            return self.stop()
+        self.control(*self.layout["stop"]["command"])
+        end = time.monotonic() + 20
+        while (data / "postmaster.pid").exists():
+            if time.monotonic() > end:
+                raise SystemExit(
+                    "FAILED: the server does not stop\n" + (self.folder / "server.log").read_text("utf-8", "replace")
+                )
+            time.sleep(0.1)
+
+    def valkey(self):
+        exe, port = self.path("server"), free_port()
+        self.words = {"port": port}
+        self.true("version", f"v={self.build['version']} " in self.run(exe, "--version"))
+        config = self.folder / "server.conf"
+        # The build for Windows wants a path relative to its folder (D-107).
+        config.write_text(f"bind 127.0.0.1\nport {port}\nsave 60 1\ndaemonize no\n")
+        client = [self.path("client"), "-h", "127.0.0.1", "-p", port]
+        self.start(exe, "server.conf", port=port)
+        self.equal("SET", self.run(*client, "SET", "k", "it works").strip(), "OK")
+        self.stop()
+        self.true("the file with the data", (self.folder / "dump.rdb").is_file())
+        self.start(exe, "server.conf", port=port)
+        self.equal("the value after a restart", self.run(*client, "GET", "k").strip(), "it works")
+        self.stop()
+
+    redis = valkey
+
+    def mailpit(self):
+        exe, web, port = self.path("server"), free_port(), free_port()
+        version = self.run(exe, "version", "--no-release-check")
+        self.true("version", f"v{self.build['version']} " in version, version)
+        options = [f"--listen=127.0.0.1:{web}", f"--smtp=127.0.0.1:{port}", f"--database={self.folder / 'mail.db'}"]
+        self.start(exe, *options, "--disable-version-check", port=web)
+        # PHP on macOS and Linux sends mail with this command.
+        message = b"From: a@example.test\r\nTo: b@example.test\r\nSubject: Hello\r\n\r\nit works\r\n"
+        self.run(exe, "sendmail", f"--smtp-addr=127.0.0.1:{port}", "-t", input=message)
+        found = json.loads(self.get(web, "/api/v1/messages")[0])
+        self.equal("the messages", [m["Subject"] for m in found["messages"]], ["Hello"])
+        self.stop()
+
     # --- PHP ---
 
     def php(self):
@@ -479,6 +672,16 @@ SYSTEM_CA = [
 
 def posix(path):
     return Path(path).as_posix()
+
+
+def short_path(path):
+    """The 8.3 name of a folder on Windows."""
+    name = ctypes.create_unicode_buffer(1024)
+    if not ctypes.windll.kernel32.GetShortPathNameW(str(path), name, len(name)):
+        raise ctypes.WinError()
+    if not name.value.isascii():
+        raise SystemExit(f"FAILED: {path} has no 8.3 name")
+    return Path(name.value)
 
 
 def free_port():

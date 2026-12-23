@@ -1,9 +1,12 @@
 """Linux builds from Debian packages (D-053, D-102).
 
-The packages come from Ubuntu 22.04 and from Ondřej Surý's PHP repository. The
-build takes the programs and each library that they need, except glibc."""
+The packages come from Ubuntu 22.04, from Ondřej Surý's PHP repository, and from
+the repositories of PostgreSQL and MariaDB. The build takes the programs and
+each library that they need, except glibc."""
 
 import functools
+import gzip
+import json
 import lzma
 import re
 import subprocess
@@ -11,17 +14,30 @@ import tempfile
 from pathlib import Path
 
 from .bundle import Bundle
-from .common import ROOT, Failure, Result, fetch, get, run
+from .common import ROOT, Failure, Result, excluded, fetch, get, run, version_key
 from .recipe import licence_of
 
 UBUNTU = "http://archive.ubuntu.com/ubuntu"
 SURY = "https://ppa.launchpadcontent.net/ondrej/php/ubuntu"
+PGDG = "https://apt.postgresql.org/pub/repos/apt"
+MARIADB = "https://archive.mariadb.org/mariadb-{version}/repo/ubuntu"
+MARIADB_RELEASES = "https://downloads.mariadb.org/rest-api/mariadb/{line}/"
 UBUNTU_KEYS = Path("/usr/share/keyrings/ubuntu-archive-keyring.gpg")
-SURY_KEYS = ROOT / "keys/upstream/ondrej-php.gpg"
+KEYS = ROOT / "keys/upstream"
 REPOSITORIES = {
     "ubuntu": [(UBUNTU, s, ("main", "universe"), UBUNTU_KEYS) for s in ("jammy", "jammy-updates", "jammy-security")],
-    "sury": [(SURY, "jammy", ("main",), SURY_KEYS)],
+    "sury": [(SURY, "jammy", ("main",), KEYS / "ondrej-php.gpg")],
+    "pgdg": [(PGDG, "jammy-pgdg", ("main",), KEYS / "postgresql.gpg")],
 }
+
+
+def _repository(name):
+    """`mariadb-11.8` is the repository of the newest version of this line."""
+    if name.startswith("mariadb-"):
+        releases = json.loads(get(MARIADB_RELEASES.format(line=name.removeprefix("mariadb-"))))["releases"]
+        base = MARIADB.format(version=max(releases, key=version_key))
+        return [(base, "jammy", ("main",), KEYS / "mariadb.gpg")]
+    return REPOSITORIES[name]
 
 
 # --- Package indexes ---
@@ -47,7 +63,10 @@ def _release(base, suite, keys):
 
 
 def _stanzas(base, suite, name, hashes):
-    text = lzma.open(fetch(f"{base}/dists/{suite}/{name}", hashes[name]), "rt", encoding="utf-8").read()
+    file, reader = next(
+        (f"{name}{ending}", reader) for ending, reader in ((".xz", lzma), (".gz", gzip)) if f"{name}{ending}" in hashes
+    )
+    text = reader.open(fetch(f"{base}/dists/{suite}/{file}", hashes[file]), "rt", encoding="utf-8").read()
     for block in text.strip().split("\n\n"):
         fields, key = {}, None
         for line in block.splitlines():
@@ -64,15 +83,15 @@ def _index(repositories):
     """The newest version of each package, and all source packages."""
     packages, sources = {}, {}
     for repository in repositories:
-        for base, suite, components, keys in REPOSITORIES[repository]:
+        for base, suite, components, keys in _repository(repository):
             hashes = _release(base, suite, keys)
             for component in components:
-                for p in _stanzas(base, suite, f"{component}/binary-amd64/Packages.xz", hashes):
+                for p in _stanzas(base, suite, f"{component}/binary-amd64/Packages", hashes):
                     p["base"] = base
                     old = packages.get(p["Package"])
                     if not old or compare(p["Version"], old["Version"]) > 0:
                         packages[p["Package"]] = p
-                for s in _stanzas(base, suite, f"{component}/source/Sources.xz", hashes):
+                for s in _stanzas(base, suite, f"{component}/source/Sources", hashes):
                     s["base"] = base
                     sources[s["Package"], s["Version"]] = s
     return packages, sources
@@ -116,23 +135,34 @@ def _compare_part(a, b):
 
 def lock(target):
     settings = target.settings
-    packages, sources = _index(tuple(settings["repositories"]))
+    repositories = [n.format(**target.words) for n in settings["repositories"]]
+    wanted = [n.format(**target.words) for n in settings["packages"]]
+    # Newer lines have some extensions in other packages.
+    optional = [n.format(**target.words) for n in settings.get("optional", [])]
+    inputs = lock_packages(repositories, wanted, optional, settings.get("without", []))
+    names = [i["name"] for i in inputs]
+    main = wanted + [n for n in optional if n in names]
+    first = next(i for i in inputs if i["name"] == main[0])
+    version = re.match(r"(?:\d+:)?([\d.]+)", first["version"])[1]
+    return {"version": version, "main": main, "inputs": inputs}
+
+
+def lock_packages(repositories, wanted, optional=(), without=()):
+    """The packages and all that they need. `without` names dependencies that
+    the build does not use."""
+    packages, sources = _index(tuple(repositories))
     provided = {}
     for package in packages.values():
         for name in _names(package.get("Provides", "")):
             provided.setdefault(name[0], []).append(package["Package"])
-    wanted = [n.format(line=target.name) for n in settings["packages"]]
-    # Newer lines have some extensions in other packages.
-    optional = [n.format(line=target.name) for n in settings.get("optional", [])]
     if missing := [n for n in wanted if n not in packages]:
         raise Failure(f"packages not found: {', '.join(missing)}")
-    main = wanted + [n for n in optional if n in packages]
-
-    selected, queue = set(main), list(main)
+    queue = [*wanted, *(n for n in optional if n in packages)]
+    selected = set(queue)
     while queue:
         package = packages[queue.pop()]
         for choice in _names(f"{package.get('Pre-Depends', '')},{package.get('Depends', '')}"):
-            if any(n in selected or selected & set(provided.get(n, [])) for n in choice):
+            if any(n in without or n in selected or selected & set(provided.get(n, [])) for n in choice):
                 continue
             found = [n for n in choice if n in packages] or [p for n in choice for p in provided.get(n, [])]
             if not found:
@@ -157,8 +187,7 @@ def lock(target):
                 "source_files": _source_files(found) if found else None,
             }
         )
-    version = re.match(r"(?:\d+:)?([\d.]+)", packages[main[0]]["Version"])[1]
-    return {"version": version, "main": main, "inputs": inputs}
+    return inputs
 
 
 def _names(field):
@@ -178,26 +207,34 @@ def _source_files(source):
 # --- Build ---
 
 
-def build(target, lock, work, out):
-    settings = target.settings
+def unpack(records, work):
     folders = {}
-    for record in lock["inputs"]:
+    for record in records:
         folder = folders[record["name"]] = (work / record["name"]).resolve()
         folder.mkdir(parents=True)
         run("dpkg-deb", "-x", fetch(record["url"], record["sha256"]), folder)
+    return folders
 
-    def matches(pattern):
-        pattern = pattern.format(line=target.name)
-        found = [(p, name) for name, folder in folders.items() for p in sorted(folder.glob(pattern))]
-        if not found:
-            raise Failure(f"no file {pattern}")
-        return found
 
-    bundle = Bundle(out)
+def matches(folders, pattern):
+    found = [(p, name) for name, folder in folders.items() for p in sorted(folder.glob(pattern))]
+    if not found:
+        raise Failure(f"no file {pattern}")
+    return found
+
+
+def build(target, lock, work, out):
+    settings = target.settings
+    folders = unpack(lock["inputs"], work)
+    bundle, exclude = Bundle(out), settings.get("exclude", [])
     for pattern, goal in settings["files"].items():
-        for path, name in matches(pattern):
-            if path.name not in settings.get("exclude", []):
+        goal = goal.format(**target.words)
+        for path, name in matches(folders, pattern.format(**target.words)):
+            if not excluded(path.name, exclude):
                 bundle.add(path, goal + path.name if goal.endswith("/") else goal, name)
+    for pattern, goal in settings.get("trees", {}).items():
+        for path, name in matches(folders, pattern.format(**target.words)):
+            bundle.add_tree(path, goal.format(**target.words), name, exclude)
 
     libraries = {}
     for name, folder in folders.items():
@@ -207,9 +244,13 @@ def build(target, lock, work, out):
                     libraries.setdefault(path.name, (path, name))
     bundle.close_elf(libraries.get, settings.get("empty", {}))
     bundle.relocate_elf()
+    return Result(components(bundle, folders, lock["inputs"]), used=bundle.components)
 
+
+def components(bundle, folders, inputs):
+    """The source packages of the files in the build."""
     components = {}
-    records = {r["name"]: r for r in lock["inputs"]}
+    records = {r["name"]: r for r in inputs}
     for name in bundle.components:
         record = records[name]
         if record["source_files"] is None:
@@ -226,7 +267,7 @@ def build(target, lock, work, out):
         component["sources"] = record["source_files"]
         if not component["notices"]:
             component["notices"] = [_copyright(name, folders)]
-    return Result(components, used=bundle.components)
+    return components
 
 
 def _copyright(name, folders):

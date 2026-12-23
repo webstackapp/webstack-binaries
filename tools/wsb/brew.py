@@ -11,7 +11,7 @@ import tarfile
 from pathlib import Path, PurePosixPath
 
 from .bundle import Bundle
-from .common import Failure, Result, fetch, get_json, get_with_link, version_key
+from .common import Failure, Result, excluded, fetch, get_json, get_with_link, version_key
 from .recipe import licence_of
 
 API = "https://formulae.brew.sh/api/formula.json"
@@ -45,6 +45,11 @@ def lock(target):
         "main": [short(n) for n in names],
         "inputs": [inputs[n] for n in sorted(inputs)],
     }
+
+
+def keg_version(lock):
+    """The version of the main bottle, with its revision: `17.12_1`."""
+    return next(i["version"] for i in lock["inputs"] if i["name"] == lock["main"][0])
 
 
 def short(name):
@@ -193,12 +198,15 @@ def build(target, lock, work, out):
     settings = target.settings
     kegs = Kegs(lock["inputs"], work / "Cellar")
     bundle = Bundle(out)
+    exclude, words = settings.get("exclude", []), {**target.words, "keg": keg_version(lock)}
     for name in lock["main"]:
         keg = kegs.keg(name)
         for pattern, folder in settings["files"].items():
             for path in sorted(keg.glob(pattern)):
-                if path.name not in settings.get("exclude", []):
-                    bundle.add(path, f"{folder}/{path.name}", name)
+                if not excluded(path.name, exclude):
+                    bundle.add(path, f"{folder.format(**words)}/{path.name}", name)
+        for source, folder in settings.get("trees", {}).items():
+            bundle.add_tree(keg / source, folder.format(**words), name, exclude)
     bundle.close_macho(kegs.find)
     bundle.relocate_macho(FLOOR)
     for name, files in settings.get("data", {}).items():

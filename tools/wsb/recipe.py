@@ -31,6 +31,11 @@ class Target:
         return f"{self.package}-{self.name}-{self.platform}"
 
     @property
+    def words(self):
+        """The words in braces that a recipe can use in names and paths."""
+        return {"line": self.name, **self.line.get("words", {})}
+
+    @property
     def settings(self):
         """The settings of the platform. A line can replace some of them."""
         return {**self.recipe["platform"][self.platform], **self.line.get(self.platform, {})}

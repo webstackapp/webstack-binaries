@@ -33,11 +33,18 @@ No program is compiled here. The builds use the files of these sources:
 | Yarn | npm registry | npm registry | npm registry |
 | Bun | Bun release | Bun release | Bun release |
 | Composer | getcomposer.org | getcomposer.org | getcomposer.org |
+| MySQL | cdn.mysql.com | cdn.mysql.com, and libraries of Ubuntu 22.04 | cdn.mysql.com |
+| MariaDB | Homebrew | MariaDB packages for Ubuntu 22.04 | archive.mariadb.org |
+| PostgreSQL | Homebrew | apt.postgresql.org, Ubuntu 22.04 | EnterpriseDB |
+| Valkey | Homebrew | conda-forge | |
+| Redis | | | redis-windows |
+| Mailpit | Mailpit release | Mailpit release | Mailpit release |
 
 For macOS and Linux, a build has the programs and all libraries that they need,
 with relative paths, so it works in each folder. The exception on Linux is the C
-library. The Windows files, Caddy, Node.js, Composer and the package managers stay as they
-are. On Linux, Node.js also needs `libatomic` from the system. Each release has the
+library. The Windows files, MySQL, Mailpit, Caddy, Node.js, Composer and the package
+managers stay as they are, but the app does not unpack files that only developers need
+(`exclude` in the catalog). On Linux, Node.js also needs `libatomic` from the system. Each release has the
 source code of the parts in a `sources-*.tar` file.
 
 - `recipes/` says where each package comes from, and which licences its parts

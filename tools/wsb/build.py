@@ -11,7 +11,7 @@ import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from .common import Failure, fetch, run, sha256_of, write_json
+from .common import Failure, excluded, fetch, run, sha256_of, write_json
 from .recipe import RECIPES, check_licences, licence_ids
 
 REPOSITORY = "https://github.com/webstackapp/webstack-binaries"
@@ -41,9 +41,9 @@ def build(target, lock, revision, dest):
         result = method(target).build(target, lock, work, out)
         licences = {n: c["licence"] for n, c in result.components.items()}
         check_licences(target.recipe, licences)
-        vendor = target.settings["method"] == "vendor"
         artifacts = [_ready(a, dest, tag) for a in result.artifacts]
-        if not vendor:
+        ours = not artifacts or any(out.iterdir())
+        if ours:
             for source, goal in target.settings.get("own_files", {}).items():
                 (out / goal).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(RECIPES / "files" / source, out / goal)
@@ -52,19 +52,22 @@ def build(target, lock, revision, dest):
             if result.relocate:
                 artifacts[-1]["relocate"] = result.relocate
             _pack_sources(result.components, lock, work / "sources", dest / sources)
+        words = target.words
+        if target.settings["method"] == "brew":
+            words["keg"] = importlib.import_module(".brew", __package__).keg_version(lock)
         entry = {
             "version": lock["version"],
             "revision": revision,
             "requires": result.requires,
             "artifacts": artifacts,
-            "layout": _layout(target),
+            "layout": _layout(target, words),
             "licences": sorted(set().union(*map(licence_ids, licences.values()))),
-            "notices": "LICENSES" if not vendor else next(iter(result.components.values()))["notices"],
+            "notices": "LICENSES" if ours else next(iter(result.components.values()))["notices"],
             "source": {"lock": lock_path(target)},
         }
         if target.package == "php":
             entry["extensions"] = _extensions(target, dest, artifacts)
-        if not vendor:
+        if ours:
             entry["source"]["sources_url"] = release_url(tag, sources)
     components = {n: {"version": c["version"], "licence": c["licence"]} for n, c in sorted(result.components.items())}
     item = {
@@ -94,8 +97,20 @@ def _ready(artifact, dest, tag):
     return {"role": artifact.pop("role"), "url": artifact.pop("url"), "target": ".", **artifact}
 
 
-def _layout(target):
-    layout = dict(target.settings["layout"])
+def _layout(target, words):
+    """The app replaces the other words in braces, such as `{data}`."""
+
+    def fill(value):
+        if isinstance(value, dict):
+            return {k: fill(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return [fill(v) for v in value]
+        if isinstance(value, str):
+            for word, text in words.items():
+                value = value.replace(f"{{{word}}}", text)
+        return value
+
+    layout = fill(target.settings["layout"])
     if target.package == "php":
         layout = {"fpm": None, "cgi": None, "cafile": None, **layout}
     return layout
@@ -105,8 +120,8 @@ def _layout(target):
 
 
 def _pack(out, dest, tag, name, addon):
-    """Windows gets a zip next to the official one, the others a tar.zst. The
-    same input gives the same archive."""
+    """An addon for the archive of a vendor is a zip, all other builds are a
+    tar.zst. The same input gives the same archive."""
     files = sorted(p for p in out.rglob("*") if p.is_file())
     if addon:
         path = dest / f"{name}-addon.zip"
@@ -150,6 +165,9 @@ def _write_notices(target, components, folder, sources):
     lines = [f"Parts of this build of {target.recipe['name']}, with their licences (SPDX):", ""]
     for name, component in sorted(components.items()):
         lines.append(f"  {name} {component['version']}: {component['licence']}")
+        if isinstance(component["notices"], str):  # not in this archive
+            lines.append(f"    {component['notices']}")
+            continue
         texts = component["notices"] or _notices_from_sources(name, component["sources"], folder.parent.parent)
         for number, text in enumerate(texts):
             goal = (
@@ -271,13 +289,13 @@ def _extensions(target, dest, artifacts):
     return entries
 
 
-def unpack(path, root, strip=0):
+def unpack(path, root, strip=0, exclude=()):
     """Unpacks an archive of a build."""
     if path.name.endswith(".zip"):
         with zipfile.ZipFile(path) as archive:
             for info in archive.infolist():
                 parts = info.filename.split("/")[strip:]
-                if not info.is_dir() and parts:
+                if not info.is_dir() and parts and not excluded("/".join(parts), exclude):
                     goal = root.joinpath(*parts)
                     goal.parent.mkdir(parents=True, exist_ok=True)
                     goal.write_bytes(archive.read(info))
@@ -292,5 +310,5 @@ def unpack(path, root, strip=0):
         with tarfile.open(path) as archive:
             for member in archive:
                 parts = member.name.removeprefix("./").split("/")[strip:]
-                if parts:
+                if parts and not excluded("/".join(parts), exclude):
                     archive.extract(member.replace(name="/".join(parts)), root, filter="data")

@@ -1,0 +1,36 @@
+id = "valkey"
+name = "Valkey"
+kind = "service"
+licence = "BSD-3-Clause"
+licences = [
+    "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "BSL-1.0", "CC0-1.0", "GPL-3.0-or-later WITH GCC-exception-3.1", "MIT",
+]
+
+[[line]]
+line = "9"
+
+[platform.darwin-arm64]
+method = "brew"
+formula = "valkey"
+
+[platform.darwin-arm64.files]
+"bin/valkey-server" = "bin"
+"bin/valkey-cli" = "bin"
+
+[platform.darwin-arm64.layout]
+server = "bin/valkey-server"
+client = "bin/valkey-cli"
+stop = { method = "signal" }
+
+[platform.linux-x64]
+method = "conda"
+package = "valkey-server"
+
+[platform.linux-x64.files]
+"bin/valkey-server" = "bin/valkey-server"
+"bin/valkey-cli" = "bin/valkey-cli"
+
+[platform.linux-x64.layout]
+server = "bin/valkey-server"
+client = "bin/valkey-cli"
+stop = { method = "signal" }
