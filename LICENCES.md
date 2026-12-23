@@ -1723,88 +1723,88 @@ Hosting: vendor.
 |---|---|---|
 | node | 16.20.2 | MIT |
 
-## php 8.5.14-1, windows-x64
+## php 8.5.14-3, windows-x64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.5.14-1/sources-php-8.5.14-1-windows-x64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.5.14-3/sources-php-8.5.14-3-windows-x64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
 | ca-certificates | Thu Dec  3 04:12:02 2026 GMT | MPL-2.0 |
 | igbinary | 3.2.16 | BSD-3-Clause |
 | php | 8.5.14 | PHP-3.01 AND Zend-2.0 |
-| redis | 6.3.0 | PHP-3.01 |
+| redis | 6.4.0 | PHP-3.01 |
 | xdebug | 3.5.3 | Xdebug-1.03 |
 
-## php 8.4.29-1, windows-x64
+## php 8.4.29-3, windows-x64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.4.29-1/sources-php-8.4.29-1-windows-x64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.4.29-3/sources-php-8.4.29-3-windows-x64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
 | ca-certificates | Thu Dec  3 04:12:02 2026 GMT | MPL-2.0 |
 | igbinary | 3.2.16 | BSD-3-Clause |
 | php | 8.4.29 | PHP-3.01 AND Zend-2.0 |
-| redis | 6.3.0 | PHP-3.01 |
+| redis | 6.4.0 | PHP-3.01 |
 | xdebug | 3.5.3 | Xdebug-1.03 |
 
-## php 8.3.38-1, windows-x64
+## php 8.3.38-3, windows-x64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.3.38-1/sources-php-8.3.38-1-windows-x64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.3.38-3/sources-php-8.3.38-3-windows-x64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
 | ca-certificates | Thu Dec  3 04:12:02 2026 GMT | MPL-2.0 |
 | igbinary | 3.2.16 | BSD-3-Clause |
 | php | 8.3.38 | PHP-3.01 AND Zend-2.0 |
-| redis | 6.3.0 | PHP-3.01 |
+| redis | 6.4.0 | PHP-3.01 |
 | xdebug | 3.5.3 | Xdebug-1.03 |
 
-## php 8.2.37-1, windows-x64
+## php 8.2.37-3, windows-x64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.2.37-1/sources-php-8.2.37-1-windows-x64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.2.37-3/sources-php-8.2.37-3-windows-x64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
 | ca-certificates | Thu Dec  3 04:12:02 2026 GMT | MPL-2.0 |
 | igbinary | 3.2.16 | BSD-3-Clause |
 | php | 8.2.37 | PHP-3.01 AND Zend-2.0 |
-| redis | 6.3.0 | PHP-3.01 |
+| redis | 6.4.0 | PHP-3.01 |
 | xdebug | 3.5.3 | Xdebug-1.03 |
 
-## php 8.1.34-1, windows-x64
+## php 8.1.34-2, windows-x64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.1.34-1/sources-php-8.1.34-1-windows-x64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.1.34-2/sources-php-8.1.34-2-windows-x64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
 | ca-certificates | Thu Dec  3 04:12:02 2026 GMT | MPL-2.0 |
 | igbinary | 3.2.16 | BSD-3-Clause |
 | php | 8.1.34 | PHP-3.01 AND Zend-2.0 |
-| redis | 6.3.0 | PHP-3.01 |
+| redis | 6.4.0 | PHP-3.01 |
 | xdebug | 3.5.3 | Xdebug-1.03 |
 
-## php 8.0.30-1, windows-x64
+## php 8.0.30-3, windows-x64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.0.30-1/sources-php-8.0.30-1-windows-x64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.0.30-3/sources-php-8.0.30-3-windows-x64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
 | ca-certificates | Thu Dec  3 04:12:02 2026 GMT | MPL-2.0 |
 | igbinary | 3.2.16 | BSD-3-Clause |
 | php | 8.0.30 | PHP-3.01 AND Zend-2.0 |
-| redis | 6.3.0 | PHP-3.01 |
+| redis | 6.4.0 | PHP-3.01 |
 | xdebug | 3.5.3 | Xdebug-1.03 |
 
-## php 7.4.33-1, windows-x64
+## php 7.4.33-3, windows-x64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.4.33-1/sources-php-7.4.33-1-windows-x64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.4.33-3/sources-php-7.4.33-3-windows-x64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
 | ca-certificates | Thu Dec  3 04:12:02 2026 GMT | MPL-2.0 |
 | igbinary | 3.2.16 | BSD-3-Clause |
 | php | 7.4.33 | PHP-3.01 AND Zend-2.0 |
-| redis | 6.3.0 | PHP-3.01 |
+| redis | 6.4.0 | PHP-3.01 |
 | xdebug | 3.1.6 | Xdebug-1.03 |
 
 ## php 7.3.33-1, windows-x64

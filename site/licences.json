@@ -5514,9 +5514,9 @@
   {
     "package": "php",
     "platform": "windows-x64",
-    "version": "8.5.14-1",
+    "version": "8.5.14-3",
     "hosting": "rehosted",
-    "sources": "https://github.com/webstackapp/webstack-binaries/releases/download/php-8.5.14-1/sources-php-8.5.14-1-windows-x64.tar",
+    "sources": "https://github.com/webstackapp/webstack-binaries/releases/download/php-8.5.14-3/sources-php-8.5.14-3-windows-x64.tar",
     "components": {
       "ca-certificates": {
         "version": "Thu Dec  3 04:12:02 2026 GMT",
@@ -5531,7 +5531,7 @@
         "licence": "PHP-3.01 AND Zend-2.0"
       },
       "redis": {
-        "version": "6.3.0",
+        "version": "6.4.0",
         "licence": "PHP-3.01"
       },
       "xdebug": {
@@ -5543,9 +5543,9 @@
   {
     "package": "php",
     "platform": "windows-x64",
-    "version": "8.4.29-1",
+    "version": "8.4.29-3",
     "hosting": "rehosted",
-    "sources": "https://github.com/webstackapp/webstack-binaries/releases/download/php-8.4.29-1/sources-php-8.4.29-1-windows-x64.tar",
+    "sources": "https://github.com/webstackapp/webstack-binaries/releases/download/php-8.4.29-3/sources-php-8.4.29-3-windows-x64.tar",
     "components": {
       "ca-certificates": {
         "version": "Thu Dec  3 04:12:02 2026 GMT",
@@ -5560,7 +5560,7 @@
         "licence": "PHP-3.01 AND Zend-2.0"
       },
       "redis": {
-        "version": "6.3.0",
+        "version": "6.4.0",
         "licence": "PHP-3.01"
       },
       "xdebug": {
@@ -5572,9 +5572,9 @@
   {
     "package": "php",
     "platform": "windows-x64",
-    "version": "8.3.38-1",
+    "version": "8.3.38-3",
     "hosting": "rehosted",
-    "sources": "https://github.com/webstackapp/webstack-binaries/releases/download/php-8.3.38-1/sources-php-8.3.38-1-windows-x64.tar",
+    "sources": "https://github.com/webstackapp/webstack-binaries/releases/download/php-8.3.38-3/sources-php-8.3.38-3-windows-x64.tar",
     "components": {
       "ca-certificates": {
         "version": "Thu Dec  3 04:12:02 2026 GMT",
@@ -5589,7 +5589,7 @@
         "licence": "PHP-3.01 AND Zend-2.0"
       },
       "redis": {
-        "version": "6.3.0",
+        "version": "6.4.0",
         "licence": "PHP-3.01"
       },
       "xdebug": {
@@ -5601,9 +5601,9 @@
   {
     "package": "php",
     "platform": "windows-x64",
-    "version": "8.2.37-1",
+    "version": "8.2.37-3",
     "hosting": "rehosted",
-    "sources": "https://github.com/webstackapp/webstack-binaries/releases/download/php-8.2.37-1/sources-php-8.2.37-1-windows-x64.tar",
+    "sources": "https://github.com/webstackapp/webstack-binaries/releases/download/php-8.2.37-3/sources-php-8.2.37-3-windows-x64.tar",
     "components": {
       "ca-certificates": {
         "version": "Thu Dec  3 04:12:02 2026 GMT",
@@ -5618,7 +5618,7 @@
         "licence": "PHP-3.01 AND Zend-2.0"
       },
       "redis": {
-        "version": "6.3.0",
+        "version": "6.4.0",
         "licence": "PHP-3.01"
       },
       "xdebug": {
@@ -5630,9 +5630,9 @@
   {
     "package": "php",
     "platform": "windows-x64",
-    "version": "8.1.34-1",
+    "version": "8.1.34-2",
     "hosting": "rehosted",
-    "sources": "https://github.com/webstackapp/webstack-binaries/releases/download/php-8.1.34-1/sources-php-8.1.34-1-windows-x64.tar",
+    "sources": "https://github.com/webstackapp/webstack-binaries/releases/download/php-8.1.34-2/sources-php-8.1.34-2-windows-x64.tar",
     "components": {
       "ca-certificates": {
         "version": "Thu Dec  3 04:12:02 2026 GMT",
@@ -5647,7 +5647,7 @@
         "licence": "PHP-3.01 AND Zend-2.0"
       },
       "redis": {
-        "version": "6.3.0",
+        "version": "6.4.0",
         "licence": "PHP-3.01"
       },
       "xdebug": {
@@ -5659,9 +5659,9 @@
   {
     "package": "php",
     "platform": "windows-x64",
-    "version": "8.0.30-1",
+    "version": "8.0.30-3",
     "hosting": "rehosted",
-    "sources": "https://github.com/webstackapp/webstack-binaries/releases/download/php-8.0.30-1/sources-php-8.0.30-1-windows-x64.tar",
+    "sources": "https://github.com/webstackapp/webstack-binaries/releases/download/php-8.0.30-3/sources-php-8.0.30-3-windows-x64.tar",
     "components": {
       "ca-certificates": {
         "version": "Thu Dec  3 04:12:02 2026 GMT",
@@ -5676,7 +5676,7 @@
         "licence": "PHP-3.01 AND Zend-2.0"
       },
       "redis": {
-        "version": "6.3.0",
+        "version": "6.4.0",
         "licence": "PHP-3.01"
       },
       "xdebug": {
@@ -5688,9 +5688,9 @@
   {
     "package": "php",
     "platform": "windows-x64",
-    "version": "7.4.33-1",
+    "version": "7.4.33-3",
     "hosting": "rehosted",
-    "sources": "https://github.com/webstackapp/webstack-binaries/releases/download/php-7.4.33-1/sources-php-7.4.33-1-windows-x64.tar",
+    "sources": "https://github.com/webstackapp/webstack-binaries/releases/download/php-7.4.33-3/sources-php-7.4.33-3-windows-x64.tar",
     "components": {
       "ca-certificates": {
         "version": "Thu Dec  3 04:12:02 2026 GMT",
@@ -5705,7 +5705,7 @@
         "licence": "PHP-3.01 AND Zend-2.0"
       },
       "redis": {
-        "version": "6.3.0",
+        "version": "6.4.0",
         "licence": "PHP-3.01"
       },
       "xdebug": {

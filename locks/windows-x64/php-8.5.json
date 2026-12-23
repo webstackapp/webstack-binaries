@@ -27,9 +27,9 @@
     },
     {
       "name": "redis",
-      "version": "6.3.0",
-      "url": "https://downloads.php.net/~windows/pecl/releases/redis/6.3.0/php_redis-6.3.0-8.5-nts-vs17-x64.zip",
-      "sha256": "481d6d1af45060ab41af6abe250faa270276fc47a493badc2e178024cdf6e255"
+      "version": "6.4.0",
+      "url": "https://downloads.php.net/~windows/pecl/releases/redis/6.4.0/php_redis-6.4.0-8.5-nts-vs17-x64.zip",
+      "sha256": "908b31727f26911354dde0c773f9b5f2388d49ad6caded236f34d3b4dd87cc26"
     },
     {
       "name": "xdebug",
@@ -59,7 +59,7 @@
       "licence": "PHP-3.01 AND Zend-2.0"
     },
     "redis": {
-      "version": "6.3.0",
+      "version": "6.4.0",
       "licence": "PHP-3.01"
     },
     "xdebug": {
