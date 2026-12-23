@@ -1,0 +1,28 @@
+# Valkey has no build for Windows (D-018).
+id = "redis"
+name = "Redis"
+kind = "service"
+licence = "RSALv2 OR SSPL-1.0 OR AGPL-3.0-only"
+licences = ["RSALv2"]
+
+[[line]]
+line = "8"
+
+# The index is a file of the Scoop package manager, because the API of GitHub
+# has a limit for requests with no account.
+[platform.windows-x64]
+method = "vendor"
+index = "https://raw.githubusercontent.com/ScoopInstaller/Main/master/bucket/redis.json"
+file = '"version": "(?P<version>[\d.]+)"'
+url = "https://github.com/redis-windows/redis-windows/releases/download/{version}/Redis-{version}-Windows-x64-msys2.zip"
+checksums = "https://raw.githubusercontent.com/ScoopInstaller/Main/master/bucket/redis.json"
+notices = "https://github.com/redis/redis/blob/{version}/LICENSE.txt"
+strip = 1
+
+[platform.windows-x64.layout]
+server = "redis-server.exe"
+client = "redis-cli.exe"
+
+[platform.windows-x64.layout.stop]
+method = "command"
+command = ["redis-cli.exe", "-h", "127.0.0.1", "-p", "{port}", "shutdown", "save"]

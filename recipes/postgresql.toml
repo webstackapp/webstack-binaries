@@ -1,0 +1,107 @@
+id = "postgresql"
+name = "PostgreSQL"
+kind = "service"
+licence = "PostgreSQL"
+licences = [
+    "0BSD", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "BSD-3-Clause-Attribution",
+    "GPL-3.0-or-later", "GPL-3.0-or-later WITH GCC-exception-3.1", "ICU", "LGPL-2.1-only", "LGPL-2.1-or-later", "LGPL-3.0-or-later",
+    "MIT", "OLDAP-2.8", "PostgreSQL", "Unicode-3.0", "X11-distribute-modifications-variant", "Zlib",
+]
+
+[[line]]
+line = "15"
+eol = 2027-11-11
+
+[[line]]
+line = "16"
+eol = 2028-11-09
+
+[[line]]
+line = "17"
+eol = 2029-11-08
+
+[[line]]
+line = "18"
+eol = 2030-11-14
+
+[[line]]
+line = "19"
+eol = 2031-11-19
+
+# PostgreSQL finds its files by a path relative to its program, if the folders
+# below the prefix of its build (`/opt/homebrew` or `/usr`) stay the same.
+[platform.darwin-arm64]
+method = "brew"
+formula = "postgresql@{line}"
+# The languages Perl and Tcl need an installation of these.
+exclude = ["*perl*", "*pltcl*", "lib*", "pgxs"]
+
+[platform.darwin-arm64.files]
+"bin/*" = "Cellar/postgresql@{line}/{keg}/bin"
+"lib/postgresql/*.dylib" = "lib/postgresql@{line}"
+
+[platform.darwin-arm64.trees]
+"share/postgresql" = "share/postgresql@{line}"
+
+[platform.darwin-arm64.layout]
+server = "Cellar/postgresql@{line}/{keg}/bin/postgres"
+init = "Cellar/postgresql@{line}/{keg}/bin/initdb"
+client = "Cellar/postgresql@{line}/{keg}/bin/psql"
+dump = "Cellar/postgresql@{line}/{keg}/bin/pg_dump"
+restore = "Cellar/postgresql@{line}/{keg}/bin/pg_restore"
+
+[platform.darwin-arm64.layout.stop]
+method = "command"
+command = ["Cellar/postgresql@{line}/{keg}/bin/pg_ctl", "stop", "-D", "{data}", "-m", "fast", "-W"]
+
+[platform.linux-x64]
+method = "deb"
+repositories = ["ubuntu", "pgdg"]
+packages = ["postgresql-{line}", "postgresql-client-{line}"]
+without = [
+    "debconf", "libllvm15", "locales", "postgresql-client-common", "postgresql-common", "sensible-utils", "ssl-cert", "tzdata",
+]
+# The compiler for large queries needs LLVM, which has 100 MB.
+exclude = ["*perl*", "llvmjit*", "pgxs", "sepgsql*", "*.a"]
+
+[platform.linux-x64.files]
+"usr/lib/postgresql/{line}/bin/*" = "lib/postgresql/{line}/bin/"
+"usr/lib/postgresql/{line}/lib/*.so" = "lib/postgresql/{line}/lib/"
+
+[platform.linux-x64.trees]
+"usr/share/postgresql/{line}" = "share/postgresql/{line}"
+
+[platform.linux-x64.layout]
+server = "lib/postgresql/{line}/bin/postgres"
+init = "lib/postgresql/{line}/bin/initdb"
+client = "lib/postgresql/{line}/bin/psql"
+dump = "lib/postgresql/{line}/bin/pg_dump"
+restore = "lib/postgresql/{line}/bin/pg_restore"
+
+[platform.linux-x64.layout.stop]
+method = "command"
+command = ["lib/postgresql/{line}/bin/pg_ctl", "stop", "-D", "{data}", "-m", "fast", "-W"]
+
+[platform.windows-x64]
+method = "vendor"
+index = "https://www.enterprisedb.com/download-postgresql-binaries"
+file = 'postgresql-(?P<version>\d+\.\d+)-(?P<build>\d+)-windows-x64-binaries\.zip\.sha256'
+url = "https://get.enterprisedb.com/postgresql/postgresql-{version}-{build}-windows-x64-binaries.zip"
+checksums = "{url}.sha256"
+notices = "https://www.postgresql.org/about/licence/"
+strip = 1
+exclude = [
+    "*.a", "*.lib", "*.pdb", "StackBuilder", "bin/stackbuilder.exe", "bin/wx*.dll", "doc", "include", "lib/pgxs",
+    "pgAdmin 4", "symbols",
+]
+
+[platform.windows-x64.layout]
+server = "bin/postgres.exe"
+init = "bin/initdb.exe"
+client = "bin/psql.exe"
+dump = "bin/pg_dump.exe"
+restore = "bin/pg_restore.exe"
+
+[platform.windows-x64.layout.stop]
+method = "command"
+command = ["bin/pg_ctl.exe", "stop", "-D", "{data}", "-m", "fast", "-W"]

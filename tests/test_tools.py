@@ -6,13 +6,14 @@ import struct
 import sys
 import tempfile
 import unittest
+import zipfile
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
-from wsb import build, catalog, common, conda, deb, detect, pe, recipe, test, vendor  # noqa: E402
+from wsb import build, bundle, catalog, common, conda, deb, detect, pe, recipe, test, vendor  # noqa: E402
 from wsb.common import PLATFORMS, Failure, read_json, version_key, write_json  # noqa: E402
 
 NOW = datetime(2026, 12, 21, 3, 0, tzinfo=UTC)
@@ -58,7 +59,8 @@ class Recipes(unittest.TestCase):
             with self.subTest(target.key):
                 self.assertTrue(callable(build.method(target).build))
                 self.assertTrue(target.settings["layout"])
-                self.assertIn(target.recipe["kind"], ("runtime", "server", "tool"))
+                self.assertIn(target.recipe["kind"], ("runtime", "server", "service", "tool"))
+                self.assertTrue(target.recipe["kind"] != "service" or "stop" in target.settings["layout"])
 
     def test_lines_that_a_system_does_not_have(self):
         self.assertEqual([t.platform for t in recipe.targets("php", "7.0")], ["darwin-arm64", "windows-x64"])
@@ -72,6 +74,11 @@ class Recipes(unittest.TestCase):
 
     def test_no_php_licence_is_gpl_only(self):
         self.assertEqual([i for i in recipe.load("php")["licences"] if i.startswith("GPL") and " WITH " not in i], [])
+
+    def test_words_in_the_layout(self):
+        target = recipe.target("postgresql", "17", "darwin-arm64")
+        stop = build._layout(target, {**target.words, "keg": "17.12_1"})["stop"]["command"]
+        self.assertEqual(stop[:4], ["Cellar/postgresql@17/17.12_1/bin/pg_ctl", "stop", "-D", "{data}"])
 
 
 class Versions(unittest.TestCase):
@@ -106,7 +113,7 @@ class Vendor(unittest.TestCase):
         path.write_bytes(b"a")
         with (
             mock.patch.object(vendor, "get", lambda url: checksums if url.endswith("/4.19.0") else page),
-            mock.patch.object(vendor, "fetch", lambda url, sha256: path),
+            mock.patch.object(vendor, "fetch", lambda url, sha256, mirrors=(): path),
         ):
             return vendor.lock(recipe.target("yarn", "4", "linux-x64"))
 
@@ -131,7 +138,7 @@ class Vendor(unittest.TestCase):
         lock = {
             "inputs": [{"name": "composer", "version": "2.9.1", "url": "https://a.org/composer.phar", "sha256": ""}]
         }
-        with mock.patch.object(vendor, "fetch", lambda url, sha256: path):
+        with mock.patch.object(vendor, "fetch", lambda url, sha256, mirrors=(): path):
             [artifact] = vendor.build(recipe.target("composer", "2", "linux-x64"), lock, None, None).artifacts
         self.assertEqual([artifact[k] for k in ("format", "target", "size", "strip")], ["file", "composer.phar", 5, 0])
 
@@ -278,6 +285,26 @@ class Files(unittest.TestCase):
             hashes.append(build._pack(out, dest, "a-1-1", "a-1-1-linux-x64", addon=True)["sha256"])
             (out / "bin/a").touch()
         self.assertEqual(*hashes)
+
+    def test_files_that_are_not_unpacked(self):
+        patterns = ["*.pdb", "docs", "pgAdmin 4", "bin/*-debug.dll"]
+        left_out = ("a.pdb", "bin/x/a.pdb", "docs", "docs/a/b", "pgAdmin 4/a", "bin/a-debug.dll")
+        for path in left_out:
+            self.assertTrue(common.excluded(path, patterns), path)
+        for path in ("a.pdbx", "docs2/a", "bin/docs", "bin/a.dll", "pgAdmin 40"):
+            self.assertFalse(common.excluded(path, patterns), path)
+
+        file = self.folder / "a.zip"
+        with zipfile.ZipFile(file, "w") as archive:
+            for path in (*left_out[:2], *left_out[3:], "bin/a.exe"):
+                archive.writestr(f"a-1.0/{path}", "text")
+        self.assertEqual(vendor.describe(file, "a.zip", 1, patterns)["unpacked_size"], 4)
+        build.unpack(file, self.folder / "out", 1, patterns)
+        self.assertEqual([p.name for p in (self.folder / "out").rglob("*") if p.is_file()], ["a.exe"])
+
+    def test_the_path_to_the_libraries(self):
+        for target, wanted in (("lib/a.so", ""), ("bin/a", "../lib/"), ("lib/pg/17/bin/a", "../../../")):
+            self.assertEqual(bundle._to_lib(target), wanted)
 
     def test_json_files_end_with_a_new_line(self):
         write_json(self.folder / "a/b.json", {"é": 1})

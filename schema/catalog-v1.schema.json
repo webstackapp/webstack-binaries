@@ -104,6 +104,12 @@
         },
         "strip": { "type": "integer", "minimum": 0 },
         "target": { "$ref": "#/$defs/path" },
+        "exclude": {
+          "description": "Files and folders that the app does not unpack, as paths after `strip`. `*` stands for all characters, also `/`. `unpacked_size` does not count them.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[^/]" }
+        },
         "relocate": {
           "type": "array",
           "items": {
@@ -142,6 +148,17 @@
         "cafile": { "type": ["string", "null"] },
         "openssl_conf": { "$ref": "#/$defs/path" },
         "server": { "$ref": "#/$defs/path" },
+        "client": { "$ref": "#/$defs/path" },
+        "dump": { "$ref": "#/$defs/path" },
+        "restore": { "$ref": "#/$defs/path" },
+        "init": { "description": "The program that makes a new data folder.", "$ref": "#/$defs/path" },
+        "init_sql": {
+          "description": "The SQL files that make a new data folder, in this order.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/path" }
+        },
+        "share": { "description": "The folder with the messages and the character sets.", "$ref": "#/$defs/path" },
         "modules": { "$ref": "#/$defs/path" },
         "certutil": { "$ref": "#/$defs/path" },
         "node": { "$ref": "#/$defs/path" },

@@ -1,0 +1,120 @@
+id = "mariadb"
+name = "MariaDB"
+kind = "service"
+licence = "GPL-2.0-only"
+licences = [
+    "0BSD", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "GPL-2.0-only", "GPL-2.0-or-later",
+    "GPL-3.0-or-later WITH GCC-exception-3.1", "LGPL-2.1-or-later", "MIT", "X11-distribute-modifications-variant", "Zlib",
+]
+
+# `share` is the folder in the Linux packages, and `sql` the first part of the
+# names of the SQL files that make a new data folder.
+[[line]]
+line = "10.11"
+eol = 2028-02-16
+words = { share = "mysql", sql = "mysql" }
+
+[[line]]
+line = "11.4"
+eol = 2029-05-29
+words = { share = "mariadb", sql = "mariadb" }
+
+[[line]]
+line = "11.8"
+eol = 2028-06-04
+words = { share = "mariadb", sql = "mariadb" }
+
+[[line]]
+line = "12.3"
+eol = 2029-06-12
+words = { share = "mariadb", sql = "mariadb" }
+
+# MariaDB has no build for macOS.
+[platform.darwin-arm64]
+method = "brew"
+formula = "mariadb@{line}"
+# Full-text search with Groonga, and files that are only for tests.
+exclude = ["mroonga", "groonga*", "mariadb_test_*", "mysql_test_*", "*.jar"]
+
+[platform.darwin-arm64.files]
+"bin/mariadbd" = "bin"
+"bin/mariadb" = "bin"
+"bin/mariadb-admin" = "bin"
+"bin/mariadb-check" = "bin"
+"bin/mariadb-dump" = "bin"
+"bin/mariadb-upgrade" = "bin"
+
+[platform.darwin-arm64.trees]
+"share/mysql" = "share"
+
+[platform.darwin-arm64.layout]
+server = "bin/mariadbd"
+client = "bin/mariadb"
+dump = "bin/mariadb-dump"
+share = "share"
+stop = { method = "signal" }
+init_sql = [
+    "share/{sql}_system_tables.sql", "share/{sql}_performance_tables.sql", "share/{sql}_system_tables_data.sql",
+    "share/fill_help_tables.sql", "share/maria_add_gis_sp_bootstrap.sql", "share/{sql}_sys_schema.sql",
+]
+
+# The archive for all Linux systems has 400 MB, because its programs have debug
+# information, and it needs libraries that some systems do not have.
+[platform.linux-x64]
+method = "deb"
+repositories = ["ubuntu", "mariadb-{line}"]
+packages = ["mariadb-server-core", "mariadb-client-core", "mariadb-client", "mariadb-server"]
+without = [
+    "debconf", "debianutils", "galera-4", "gawk", "iproute2", "libconfig-inifiles-perl", "libdbi-perl", "lsb-base", "lsof",
+    "mariadb-common", "passwd", "perl", "procps", "psmisc", "rsync", "socat",
+]
+exclude = ["debian-start*", "echo_stderr", "mariadb_test_*", "mini-benchmark", "mysql_test_*", "wsrep*"]
+
+[platform.linux-x64.files]
+"usr/sbin/mariadbd" = "bin/"
+"usr/bin/mariadb" = "bin/"
+"usr/bin/mariadb-admin" = "bin/"
+"usr/bin/mariadb-check" = "bin/"
+"usr/bin/mariadb-dump" = "bin/"
+"usr/bin/mariadb-upgrade" = "bin/"
+
+[platform.linux-x64.trees]
+"usr/share/{share}" = "share"
+
+[platform.linux-x64.layout]
+server = "bin/mariadbd"
+client = "bin/mariadb"
+dump = "bin/mariadb-dump"
+share = "share"
+stop = { method = "signal" }
+init_sql = [
+    "share/{sql}_system_tables.sql", "share/{sql}_performance_tables.sql", "share/{sql}_system_tables_data.sql",
+    "share/fill_help_tables.sql", "share/maria_add_gis_sp_bootstrap.sql", "share/{sql}_sys_schema.sql",
+]
+
+[platform.windows-x64]
+method = "vendor"
+index = "https://downloads.mariadb.org/rest-api/mariadb/{line}/"
+file = '"mariadb-(?P<version>[\d.]+)-winx64\.zip"'
+url = "https://archive.mariadb.org/mariadb-{version}/winx64-packages/mariadb-{version}-winx64.zip"
+checksums = "https://archive.mariadb.org/mariadb-{version}/winx64-packages/sha256sums.txt"
+notices = "https://github.com/MariaDB/server/blob/mariadb-{version}/COPYING"
+strip = 1
+exclude = [
+    "*.jar", "*.lib", "*.pdb", "bin/aria_*", "bin/*backup.exe", "bin/*ldb.exe", "bin/*wizard.exe", "bin/myisam*",
+    "bin/sst_dump.exe", "include", "lib/plugin/ha_rocksdb.dll",
+]
+
+[platform.windows-x64.layout]
+server = "bin/mariadbd.exe"
+client = "bin/mariadb.exe"
+dump = "bin/mariadb-dump.exe"
+share = "share"
+init_sql = [
+    "share/{sql}_system_tables.sql", "share/{sql}_performance_tables.sql", "share/{sql}_system_tables_data.sql",
+    "share/fill_help_tables.sql", "share/maria_add_gis_sp_bootstrap.sql", "share/{sql}_sys_schema.sql",
+]
+
+[platform.windows-x64.layout.stop]
+method = "command"
+command = ["bin/mariadb-admin.exe", "--no-defaults", "--host=127.0.0.1", "--port={port}", "--user={user}", "shutdown"]

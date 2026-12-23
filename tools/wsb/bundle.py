@@ -5,13 +5,14 @@ their own folder, and all libraries in `lib/`. Each file finds its libraries
 by a path relative to itself, so the folder works at each location."""
 
 import os
+import posixpath
 import re
 import shutil
 import tempfile
 from pathlib import Path
 
 from . import macho
-from .common import Failure, run
+from .common import Failure, excluded, run
 
 # The only libraries that Linux builds take from the system (D-053).
 GLIBC = re.compile(
@@ -39,6 +40,14 @@ class Bundle:
         path.chmod(0o755 if os.access(source, os.X_OK) else 0o644)
         self.files[target] = component
         self.origins[target] = source
+
+    def add_tree(self, source, target, component, exclude=()):
+        """Copies all files of a folder, but not those that `exclude` names."""
+        source = Path(source)
+        for path in sorted(source.rglob("*")):
+            name = path.relative_to(source).as_posix()
+            if path.is_file() and not excluded(name, exclude):
+                self.add(path, f"{target}/{name}", component)
 
     @property
     def components(self):
@@ -116,9 +125,7 @@ class Bundle:
         for target in self.files:
             path = self.out / target
             if is_elf(path):
-                up = "../" * target.count("/")
-                rpath = "$ORIGIN" if target.startswith("lib/") else f"$ORIGIN/{up}lib"
-                run("patchelf", "--set-rpath", rpath, path)
+                run("patchelf", "--set-rpath", f"$ORIGIN/{_to_lib(target)}".removesuffix("/"), path)
 
     def close_macho(self, find):
         """`find(target, name)` gives the source file and component, or None
@@ -144,7 +151,7 @@ class Bundle:
             info = macho.read(path)
             if info.min_os and info.min_os > floor:
                 raise Failure(f"{target} needs macOS {info.min_os[0]}.{info.min_os[1]}")
-            prefix = "@loader_path/" + ("" if target.startswith("lib/") else "../" * target.count("/") + "lib/")
+            prefix = f"@loader_path/{_to_lib(target)}"
             args = []
             for name, file in links.items():
                 args += ["-change", name, prefix + file]
@@ -155,6 +162,12 @@ class Bundle:
             if args:
                 run("install_name_tool", *args, path)
             run("codesign", "--force", "--sign", "-", path)
+
+
+def _to_lib(target):
+    """The path from the folder of a file to `lib/`: `../lib/`, or nothing."""
+    path = posixpath.relpath("lib", posixpath.dirname(target))
+    return "" if path == "." else f"{path}/"
 
 
 def is_elf(path):

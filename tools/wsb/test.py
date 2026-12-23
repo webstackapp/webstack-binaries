@@ -92,7 +92,9 @@ def _in_container(image, folder, root, check):
             mounts.append(f"{root.parent / program}:/opt/web stack/{program}:ro")
     options = [o for m in mounts for o in ("-v", m)]
     prepare = f"({CONTAINERS[image]}) > /tmp/log 2>&1 || {{ cat /tmp/log; exit 1; }}"
-    script = f"{prepare}; exec python3 /tests/check.py /item.json '/opt/web stack/build'"
+    # `initdb` of PostgreSQL wants the name of the account.
+    account = "grep -q :1000: /etc/passwd || echo user:x:1000:1000::/tmp:/bin/sh >> /etc/passwd"
+    script = f"{prepare}; {account}; exec python3 /tests/check.py /item.json '/opt/web stack/build'"
     for _ in range(2):  # a download from the mirror of the distribution can fail
         result = subprocess.run(
             ["docker", "run", "--rm", *options, local, "sh", "-c", script], capture_output=True, text=True
@@ -111,7 +113,7 @@ def install(item, folder, root):
     for artifact in item["build"]["artifacts"]:
         file = folder / Path(artifact["url"]).name
         if not file.is_file():
-            data = fetch(artifact["url"], artifact["sha256"])
+            data = fetch(artifact["url"], artifact["sha256"], mirrors=artifact.get("mirrors", ()))
             file = root.parent / file.name
             file.write_bytes(data.read_bytes())
         goal = root / artifact["target"]
@@ -119,7 +121,7 @@ def install(item, folder, root):
             goal.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(file, goal)
         else:
-            unpack(file, goal, artifact["strip"])
+            unpack(file, goal, artifact["strip"], artifact.get("exclude", ()))
         for entry in artifact.get("relocate", []):
             path, old, new = root / entry["path"], entry["placeholder"].encode(), str(root).encode()
             data = path.read_bytes()
