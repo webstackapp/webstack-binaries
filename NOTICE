@@ -1,0 +1,21 @@
+webstack-binaries
+
+The MIT licence in the file LICENSE covers only the files of this repository:
+the build tools, the recipes, the tests, the scripts and the workflows.
+
+It does not cover the programs that this repository packages, such as PHP,
+nginx, Apache, MariaDB, PostgreSQL and their libraries. It also does not cover
+their source code in the files sources-*.tar. Each program and library keeps
+its own licence:
+
+- A build that is made here has the licence texts of its parts in the folder
+  LICENSES. The files sources-*.tar of its release have the source code.
+- A file of a vendor that is not changed keeps the licence of the vendor.
+- The list of all parts and their licences:
+  https://github.com/webstackapp/webstack-binaries/blob/data/LICENCES.md
+
+The Webstack app is not part of this repository, and this licence does not
+cover it.
+
+The names and trademarks of the packaged programs belong to their owners.
+Webstack is not connected with these projects.

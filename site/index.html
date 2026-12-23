@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Prebuilt PHP, web servers and services for the Webstack app.">
+    <title>Webstack binaries</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem; font: 1rem/1.6 system-ui, sans-serif; }
+      h1 { font-size: 1.75rem; }
+      h2 { margin-top: 2rem; font-size: 1.25rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Webstack binaries</h1>
+    <p>
+      Prebuilt PHP, web servers and services for macOS, Linux and Windows. The
+      Webstack app downloads them when it needs them.
+    </p>
+    <h2>Catalogs</h2>
+    <p>Each catalog lists the builds for one platform and has a minisign signature.</p>
+    <ul>
+      <li>macOS: <a href="catalog-darwin-arm64.json">catalog</a>, <a href="catalog-darwin-arm64.json.minisig2">signature</a></li>
+      <li>Linux: <a href="catalog-linux-x64.json">catalog</a>, <a href="catalog-linux-x64.json.minisig2">signature</a></li>
+      <li>Windows: <a href="catalog-windows-x64.json">catalog</a>, <a href="catalog-windows-x64.json.minisig2">signature</a></li>
+    </ul>
+    <h2>Source and licences</h2>
+    <ul>
+      <li><a href="https://github.com/webstackapp/webstack-binaries">Repository with the build tools</a> (MIT licence)</li>
+      <li><a href="https://github.com/webstackapp/webstack-binaries/blob/data/LICENCES.md">Licences of the packaged programs</a></li>
+    </ul>
+    <p>The MIT licence covers only the build tools. Each packaged program keeps its own licence.</p>
+  </body>
+</html>

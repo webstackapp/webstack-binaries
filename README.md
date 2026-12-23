@@ -82,3 +82,14 @@ used only to replace a lost or leaked online key.
 
 The workflow `check-signing-key` checks that the online secret key agrees with
 `keys/online.pub`. Start it by hand after a change of the key.
+
+## Licence
+
+The files of this repository have the [MIT licence](LICENSE): the build tools,
+the recipes, the tests, the scripts and the workflows.
+
+The licence does not cover the packaged programs, such as PHP, nginx or MariaDB.
+Each program and library keeps its own licence. [NOTICE](NOTICE) says where to
+find the licence texts and the source code, and
+[LICENCES.md](https://github.com/webstackapp/webstack-binaries/blob/data/LICENCES.md)
+lists all parts.

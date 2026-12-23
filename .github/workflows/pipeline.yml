@@ -169,6 +169,8 @@ jobs:
         run: scripts/save-data-branch.sh data
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Add the home page
+        run: cp site/index.html data/site/
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: data/site

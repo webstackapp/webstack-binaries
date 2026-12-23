@@ -16,3 +16,5 @@ Use a GitHub `noreply` address as the Git email address. The script reads
 private terms, such as computer names, from the environment variable
 `PRIVATE_TERMS` or from the file `~/.config/private-terms`. Separate the terms
 with commas or new lines.
+
+Contributions are published under the [MIT licence](LICENSE) of this repository.
