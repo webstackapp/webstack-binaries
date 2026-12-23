@@ -1,0 +1,23 @@
+{
+  "version": "8.4.13.1",
+  "main": [
+    "mysql"
+  ],
+  "inputs": [
+    {
+      "name": "mysql",
+      "version": "8.4.13.1",
+      "url": "https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13.1-macos15-arm64.tar.gz",
+      "sha256": "037e10356421005ad693e62dba823912861f5949facfe7aeca56626d29e01b89"
+    }
+  ],
+  "used": [
+    "mysql"
+  ],
+  "components": {
+    "mysql": {
+      "version": "8.4.13.1",
+      "licence": "GPL-2.0-only"
+    }
+  }
+}

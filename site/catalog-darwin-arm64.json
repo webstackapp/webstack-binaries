@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "platform": "darwin-arm64",
-  "sequence": 10,
-  "generated": "2026-12-23T13:42:39Z",
-  "expires": "2027-01-22T13:42:39Z",
+  "sequence": 11,
+  "generated": "2026-12-23T14:07:12Z",
+  "expires": "2027-01-22T14:07:12Z",
   "packages": [
     {
       "id": "apache",
@@ -567,6 +567,60 @@
       "licence": "GPL-2.0-only",
       "hosting": "vendor",
       "lines": [
+        {
+          "line": "8.4",
+          "eol": "2032-04-30",
+          "status": "active",
+          "builds": [
+            {
+              "version": "8.4.13.1",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13.1-macos15-arm64.tar.gz",
+                  "target": ".",
+                  "mirrors": [
+                    "https://cdn.mysql.com/archives/mysql-8.4/mysql-8.4.13.1-macos15-arm64.tar.gz"
+                  ],
+                  "size": 165361031,
+                  "unpacked_size": 285624874,
+                  "sha256": "037e10356421005ad693e62dba823912861f5949facfe7aeca56626d29e01b89",
+                  "format": "tar.gz",
+                  "strip": 1,
+                  "exclude": [
+                    "*.a",
+                    "bin/*-debug",
+                    "docs",
+                    "include",
+                    "lib/mecab",
+                    "lib/plugin/debug",
+                    "lib/plugin/libpluginmecab.so",
+                    "man"
+                  ]
+                }
+              ],
+              "layout": {
+                "server": "bin/mysqld",
+                "client": "bin/mysql",
+                "dump": "bin/mysqldump",
+                "share": "share",
+                "stop": {
+                  "method": "signal"
+                }
+              },
+              "licences": [
+                "GPL-2.0-only"
+              ],
+              "notices": "https://github.com/mysql/mysql-server/blob/mysql-8.4.13.1/LICENSE",
+              "source": {
+                "lock": "locks/darwin-arm64/mysql-8.4.json"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
         {
           "line": "9.7",
           "eol": "2034-04-30",

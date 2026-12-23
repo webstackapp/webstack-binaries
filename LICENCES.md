@@ -106,6 +106,14 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | pcre2 | 10.50 | BSD-3-Clause |
 
+## mysql 8.4.13.1-1, darwin-arm64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| mysql | 8.4.13.1 | GPL-2.0-only |
+
 ## mysql 9.7.4.1-1, darwin-arm64
 
 Hosting: vendor.

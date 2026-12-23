@@ -205,6 +205,19 @@
   {
     "package": "mysql",
     "platform": "darwin-arm64",
+    "version": "8.4.13.1-1",
+    "hosting": "vendor",
+    "sources": null,
+    "components": {
+      "mysql": {
+        "version": "8.4.13.1",
+        "licence": "GPL-2.0-only"
+      }
+    }
+  },
+  {
+    "package": "mysql",
+    "platform": "darwin-arm64",
     "version": "9.7.4.1-1",
     "hosting": "vendor",
     "sources": null,
