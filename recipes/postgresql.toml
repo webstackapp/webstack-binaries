@@ -12,9 +12,24 @@ licences = [
 line = "15"
 eol = 2027-11-11
 
+# Homebrew builds 15 and 16 with paths below `opt`, and 15 has modules with the name `.so`.
+[line.darwin-arm64.files]
+"bin/*" = "Cellar/postgresql@{line}/{keg}/bin"
+"lib/postgresql/*.so" = "opt/postgresql@{line}/lib/postgresql"
+
+[line.darwin-arm64.trees]
+"share/postgresql@15" = "opt/postgresql@{line}/share/postgresql@{line}"
+
 [[line]]
 line = "16"
 eol = 2028-11-09
+
+[line.darwin-arm64.files]
+"bin/*" = "Cellar/postgresql@{line}/{keg}/bin"
+"lib/postgresql/*.dylib" = "opt/postgresql@{line}/lib/postgresql"
+
+[line.darwin-arm64.trees]
+"share/postgresql@16" = "opt/postgresql@{line}/share/postgresql@{line}"
 
 [[line]]
 line = "17"
