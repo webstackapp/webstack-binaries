@@ -69,7 +69,7 @@ def _install_php(item, root):
     lines = next(p["lines"] for p in packages if p["id"] == "php")
     build = next(line["builds"][0] for line in lines if line["line"] == PHP)
     install({"build": build}, root.parent, root / "build")
-    write_json(root / "item.json", {"build": build})
+    write_json(root / "item.json", {"package": "php", "build": build})
 
 
 def _pull(image):
