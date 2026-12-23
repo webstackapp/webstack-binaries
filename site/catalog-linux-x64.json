@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "platform": "linux-x64",
-  "sequence": 3,
-  "generated": "2026-12-22T19:17:23Z",
-  "expires": "2027-01-21T19:17:23Z",
+  "sequence": 4,
+  "generated": "2026-12-23T10:31:01Z",
+  "expires": "2027-01-22T10:31:01Z",
   "packages": [
     {
       "id": "apache",
@@ -290,6 +290,465 @@
                 "lock": "locks/linux-x64/composer-2.2.json"
               },
               "date": "2026-12-22"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mailpit",
+      "kind": "service",
+      "name": "Mailpit",
+      "licence": "MIT",
+      "hosting": "vendor",
+      "lines": [
+        {
+          "line": "1",
+          "status": "active",
+          "builds": [
+            {
+              "version": "1.35.1",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/axllent/mailpit/releases/download/v1.35.1/mailpit-linux-amd64.tar.gz",
+                  "target": ".",
+                  "mirrors": [],
+                  "size": 11293929,
+                  "unpacked_size": 29559852,
+                  "sha256": "f4c0d62fcb32faa9747037990dc7667a255224055c9ed482511448fd85e94e20",
+                  "format": "tar.gz",
+                  "strip": 0
+                }
+              ],
+              "layout": {
+                "server": "mailpit",
+                "stop": {
+                  "method": "signal"
+                }
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/axllent/mailpit/blob/v1.35.1/LICENSE",
+              "source": {
+                "lock": "locks/linux-x64/mailpit-1.json"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mariadb",
+      "kind": "service",
+      "name": "MariaDB",
+      "licence": "GPL-2.0-only",
+      "hosting": "rehosted",
+      "lines": [
+        {
+          "line": "10.11",
+          "eol": "2028-02-16",
+          "status": "active",
+          "builds": [
+            {
+              "version": "10.11.20",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-10.11.20-1/mariadb-10.11.20-1-linux-x64.tar.zst",
+                  "mirrors": [],
+                  "size": 12858714,
+                  "unpacked_size": 63947708,
+                  "sha256": "37d8ff17765d67250bb28589d4ed60cf9de17601ee1d75dbc13fb10ea83368c1",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "server": "bin/mariadbd",
+                "client": "bin/mariadb",
+                "dump": "bin/mariadb-dump",
+                "share": "share",
+                "stop": {
+                  "method": "signal"
+                },
+                "init_sql": [
+                  "share/mysql_system_tables.sql",
+                  "share/mysql_performance_tables.sql",
+                  "share/mysql_system_tables_data.sql",
+                  "share/fill_help_tables.sql",
+                  "share/maria_add_gis_sp_bootstrap.sql",
+                  "share/mysql_sys_schema.sql"
+                ]
+              },
+              "licences": [
+                "0BSD",
+                "Apache-2.0",
+                "BSD-2-Clause",
+                "BSD-3-Clause",
+                "GPL-2.0-only",
+                "GPL-3.0-or-later WITH GCC-exception-3.1",
+                "LGPL-2.1-or-later",
+                "MIT",
+                "X11-distribute-modifications-variant",
+                "Zlib"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/linux-x64/mariadb-10.11.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-10.11.20-1/sources-mariadb-10.11.20-1-linux-x64.tar"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
+        {
+          "line": "11.4",
+          "eol": "2029-05-29",
+          "status": "active",
+          "builds": [
+            {
+              "version": "11.4.14",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-11.4.14-1/mariadb-11.4.14-1-linux-x64.tar.zst",
+                  "mirrors": [],
+                  "size": 12850057,
+                  "unpacked_size": 63700775,
+                  "sha256": "ec9e08c5e9ae1b677f4f6c11bfcfe2ef2d89c95b1747c2b9eacb70a8fa395f3a",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "server": "bin/mariadbd",
+                "client": "bin/mariadb",
+                "dump": "bin/mariadb-dump",
+                "share": "share",
+                "stop": {
+                  "method": "signal"
+                },
+                "init_sql": [
+                  "share/mariadb_system_tables.sql",
+                  "share/mariadb_performance_tables.sql",
+                  "share/mariadb_system_tables_data.sql",
+                  "share/fill_help_tables.sql",
+                  "share/maria_add_gis_sp_bootstrap.sql",
+                  "share/mariadb_sys_schema.sql"
+                ]
+              },
+              "licences": [
+                "0BSD",
+                "Apache-2.0",
+                "BSD-2-Clause",
+                "BSD-3-Clause",
+                "GPL-2.0-only",
+                "GPL-3.0-or-later WITH GCC-exception-3.1",
+                "LGPL-2.1-or-later",
+                "MIT",
+                "X11-distribute-modifications-variant",
+                "Zlib"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/linux-x64/mariadb-11.4.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-11.4.14-1/sources-mariadb-11.4.14-1-linux-x64.tar"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
+        {
+          "line": "11.8",
+          "eol": "2028-06-04",
+          "status": "active",
+          "builds": [
+            {
+              "version": "11.8.10",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-11.8.10-1/mariadb-11.8.10-1-linux-x64.tar.zst",
+                  "mirrors": [],
+                  "size": 12958881,
+                  "unpacked_size": 64327399,
+                  "sha256": "ffc49cd9a7e5ed14e844cccff2d2df17fdb6288753f959725c8e73095b1bf57b",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "server": "bin/mariadbd",
+                "client": "bin/mariadb",
+                "dump": "bin/mariadb-dump",
+                "share": "share",
+                "stop": {
+                  "method": "signal"
+                },
+                "init_sql": [
+                  "share/mariadb_system_tables.sql",
+                  "share/mariadb_performance_tables.sql",
+                  "share/mariadb_system_tables_data.sql",
+                  "share/fill_help_tables.sql",
+                  "share/maria_add_gis_sp_bootstrap.sql",
+                  "share/mariadb_sys_schema.sql"
+                ]
+              },
+              "licences": [
+                "0BSD",
+                "Apache-2.0",
+                "BSD-2-Clause",
+                "BSD-3-Clause",
+                "GPL-2.0-only",
+                "GPL-3.0-or-later WITH GCC-exception-3.1",
+                "LGPL-2.1-or-later",
+                "MIT",
+                "X11-distribute-modifications-variant",
+                "Zlib"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/linux-x64/mariadb-11.8.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-11.8.10-1/sources-mariadb-11.8.10-1-linux-x64.tar"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
+        {
+          "line": "12.3",
+          "eol": "2029-06-12",
+          "status": "active",
+          "builds": [
+            {
+              "version": "12.3.4",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-12.3.4-1/mariadb-12.3.4-1-linux-x64.tar.zst",
+                  "mirrors": [],
+                  "size": 13424686,
+                  "unpacked_size": 66628748,
+                  "sha256": "07fa39458ac10cdfdacf4207bc6321663ee8f588937fc6f87e73b5b47a4874c6",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "server": "bin/mariadbd",
+                "client": "bin/mariadb",
+                "dump": "bin/mariadb-dump",
+                "share": "share",
+                "stop": {
+                  "method": "signal"
+                },
+                "init_sql": [
+                  "share/mariadb_system_tables.sql",
+                  "share/mariadb_performance_tables.sql",
+                  "share/mariadb_system_tables_data.sql",
+                  "share/fill_help_tables.sql",
+                  "share/maria_add_gis_sp_bootstrap.sql",
+                  "share/mariadb_sys_schema.sql"
+                ]
+              },
+              "licences": [
+                "0BSD",
+                "Apache-2.0",
+                "BSD-2-Clause",
+                "BSD-3-Clause",
+                "GPL-2.0-only",
+                "GPL-3.0-or-later WITH GCC-exception-3.1",
+                "LGPL-2.1-or-later",
+                "MIT",
+                "X11-distribute-modifications-variant",
+                "Zlib"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/linux-x64/mariadb-12.3.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/mariadb-12.3.4-1/sources-mariadb-12.3.4-1-linux-x64.tar"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mysql",
+      "kind": "service",
+      "name": "MySQL",
+      "licence": "GPL-2.0-only",
+      "hosting": "vendor",
+      "lines": [
+        {
+          "line": "8.4",
+          "eol": "2032-04-30",
+          "status": "active",
+          "builds": [
+            {
+              "version": "8.4.13.1",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13.1-linux-glibc2.28-x86_64-minimal.tar.xz",
+                  "target": ".",
+                  "mirrors": [
+                    "https://cdn.mysql.com/archives/mysql-8.4/mysql-8.4.13.1-linux-glibc2.28-x86_64-minimal.tar.xz"
+                  ],
+                  "size": 79749324,
+                  "unpacked_size": 233461776,
+                  "sha256": "88a70ec3dd9b55a79c0767b352022de95ff9b6ba7db439b6a7577544b4dce160",
+                  "format": "tar.xz",
+                  "strip": 1,
+                  "exclude": [
+                    "*.a",
+                    "docs",
+                    "include",
+                    "lib/mecab",
+                    "lib/plugin/*telemetry*",
+                    "lib/plugin/authentication_*",
+                    "lib/plugin/libpluginmecab.so",
+                    "lib/private/lib*krb5*",
+                    "lib/private/libcom_err*",
+                    "lib/private/libfido2*",
+                    "lib/private/libk5crypto*",
+                    "lib/private/liblber*",
+                    "lib/private/libldap*",
+                    "lib/private/libsasl2*",
+                    "lib/private/sasl2",
+                    "man"
+                  ]
+                },
+                {
+                  "role": "addon",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/mysql-8.4.13.1-1/mysql-8.4.13.1-1-linux-x64-addon.zip",
+                  "mirrors": [],
+                  "size": 173852,
+                  "unpacked_size": 454023,
+                  "sha256": "2df3414357212f4b18269fc5f7b76f84854e5da043a92e11127c9048d3be6773",
+                  "format": "zip",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "server": "bin/mysqld",
+                "client": "bin/mysql",
+                "dump": "bin/mysqldump",
+                "share": "share",
+                "stop": {
+                  "method": "signal"
+                }
+              },
+              "licences": [
+                "GPL-2.0-only",
+                "LGPL-2.1-only",
+                "LGPL-2.1-or-later",
+                "X11-distribute-modifications-variant"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/linux-x64/mysql-8.4.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/mysql-8.4.13.1-1/sources-mysql-8.4.13.1-1-linux-x64.tar"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
+        {
+          "line": "9.7",
+          "eol": "2034-04-30",
+          "status": "active",
+          "builds": [
+            {
+              "version": "9.7.4.1",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://cdn.mysql.com/Downloads/MySQL-9.7/mysql-9.7.4.1-linux-glibc2.28-x86_64-minimal.tar.xz",
+                  "target": ".",
+                  "mirrors": [
+                    "https://cdn.mysql.com/archives/mysql-9.7/mysql-9.7.4.1-linux-glibc2.28-x86_64-minimal.tar.xz"
+                  ],
+                  "size": 88164584,
+                  "unpacked_size": 236306807,
+                  "sha256": "ff0efe8e5eb17d9f1b59efcac34bb6037c98244e32d61624d1b4eb20f9ea676c",
+                  "format": "tar.xz",
+                  "strip": 1,
+                  "exclude": [
+                    "*.a",
+                    "docs",
+                    "include",
+                    "lib/mecab",
+                    "lib/plugin/*telemetry*",
+                    "lib/plugin/authentication_*",
+                    "lib/plugin/libpluginmecab.so",
+                    "lib/private/lib*krb5*",
+                    "lib/private/libcom_err*",
+                    "lib/private/libfido2*",
+                    "lib/private/libk5crypto*",
+                    "lib/private/liblber*",
+                    "lib/private/libldap*",
+                    "lib/private/libsasl2*",
+                    "lib/private/sasl2",
+                    "man"
+                  ]
+                },
+                {
+                  "role": "addon",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/mysql-9.7.4.1-1/mysql-9.7.4.1-1-linux-x64-addon.zip",
+                  "mirrors": [],
+                  "size": 173852,
+                  "unpacked_size": 454019,
+                  "sha256": "91da8f759b913b01c7e1cc981fcfd6fd16a82d3c43fa110395fdecfa1f706e39",
+                  "format": "zip",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "server": "bin/mysqld",
+                "client": "bin/mysql",
+                "dump": "bin/mysqldump",
+                "share": "share",
+                "stop": {
+                  "method": "signal"
+                }
+              },
+              "licences": [
+                "GPL-2.0-only",
+                "LGPL-2.1-only",
+                "LGPL-2.1-or-later",
+                "X11-distribute-modifications-variant"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/linux-x64/mysql-9.7.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/mysql-9.7.4.1-1/sources-mysql-9.7.4.1-1-linux-x64.tar"
+              },
+              "date": "2026-12-23"
             }
           ]
         }
@@ -4341,6 +4800,342 @@
                 "lock": "locks/linux-x64/pnpm-8.json"
               },
               "date": "2026-12-22"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "postgresql",
+      "kind": "service",
+      "name": "PostgreSQL",
+      "licence": "PostgreSQL",
+      "hosting": "rehosted",
+      "lines": [
+        {
+          "line": "16",
+          "eol": "2028-11-09",
+          "status": "active",
+          "builds": [
+            {
+              "version": "16.16",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-16.16-1/postgresql-16.16-1-linux-x64.tar.zst",
+                  "mirrors": [],
+                  "size": 24678918,
+                  "unpacked_size": 82648770,
+                  "sha256": "26f08cc7396b5168ea6ab66305348234f39f79f038d25e9c77850e75420628c5",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "server": "lib/postgresql/16/bin/postgres",
+                "init": "lib/postgresql/16/bin/initdb",
+                "client": "lib/postgresql/16/bin/psql",
+                "dump": "lib/postgresql/16/bin/pg_dump",
+                "restore": "lib/postgresql/16/bin/pg_restore",
+                "stop": {
+                  "method": "command",
+                  "command": [
+                    "lib/postgresql/16/bin/pg_ctl",
+                    "stop",
+                    "-D",
+                    "{data}",
+                    "-m",
+                    "fast",
+                    "-W"
+                  ]
+                }
+              },
+              "licences": [
+                "0BSD",
+                "Apache-2.0",
+                "BSD-2-Clause",
+                "BSD-3-Clause",
+                "BSD-3-Clause-Attribution",
+                "GPL-3.0-or-later",
+                "GPL-3.0-or-later WITH GCC-exception-3.1",
+                "ICU",
+                "LGPL-2.1-or-later",
+                "LGPL-3.0-or-later",
+                "MIT",
+                "OLDAP-2.8",
+                "PostgreSQL",
+                "X11-distribute-modifications-variant",
+                "Zlib"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/linux-x64/postgresql-16.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-16.16-1/sources-postgresql-16.16-1-linux-x64.tar"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
+        {
+          "line": "17",
+          "eol": "2029-11-08",
+          "status": "active",
+          "builds": [
+            {
+              "version": "17.12",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-17.12-1/postgresql-17.12-1-linux-x64.tar.zst",
+                  "mirrors": [],
+                  "size": 24900546,
+                  "unpacked_size": 83504867,
+                  "sha256": "942e8f6de1f41a60071ddb4976564a3ce85f236fa5725f9e71a9ae56e725bc49",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "server": "lib/postgresql/17/bin/postgres",
+                "init": "lib/postgresql/17/bin/initdb",
+                "client": "lib/postgresql/17/bin/psql",
+                "dump": "lib/postgresql/17/bin/pg_dump",
+                "restore": "lib/postgresql/17/bin/pg_restore",
+                "stop": {
+                  "method": "command",
+                  "command": [
+                    "lib/postgresql/17/bin/pg_ctl",
+                    "stop",
+                    "-D",
+                    "{data}",
+                    "-m",
+                    "fast",
+                    "-W"
+                  ]
+                }
+              },
+              "licences": [
+                "0BSD",
+                "Apache-2.0",
+                "BSD-2-Clause",
+                "BSD-3-Clause",
+                "BSD-3-Clause-Attribution",
+                "GPL-3.0-or-later",
+                "GPL-3.0-or-later WITH GCC-exception-3.1",
+                "ICU",
+                "LGPL-2.1-or-later",
+                "LGPL-3.0-or-later",
+                "MIT",
+                "OLDAP-2.8",
+                "PostgreSQL",
+                "X11-distribute-modifications-variant",
+                "Zlib"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/linux-x64/postgresql-17.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-17.12-1/sources-postgresql-17.12-1-linux-x64.tar"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
+        {
+          "line": "18",
+          "eol": "2030-11-14",
+          "status": "active",
+          "builds": [
+            {
+              "version": "18.7",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-18.7-1/postgresql-18.7-1-linux-x64.tar.zst",
+                  "mirrors": [],
+                  "size": 25145930,
+                  "unpacked_size": 84391332,
+                  "sha256": "94b4b8f9f2d92f3eae855359fd981c6c59e1a4484611185627e395f2425fc108",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "server": "lib/postgresql/18/bin/postgres",
+                "init": "lib/postgresql/18/bin/initdb",
+                "client": "lib/postgresql/18/bin/psql",
+                "dump": "lib/postgresql/18/bin/pg_dump",
+                "restore": "lib/postgresql/18/bin/pg_restore",
+                "stop": {
+                  "method": "command",
+                  "command": [
+                    "lib/postgresql/18/bin/pg_ctl",
+                    "stop",
+                    "-D",
+                    "{data}",
+                    "-m",
+                    "fast",
+                    "-W"
+                  ]
+                }
+              },
+              "licences": [
+                "0BSD",
+                "Apache-2.0",
+                "BSD-2-Clause",
+                "BSD-3-Clause",
+                "BSD-3-Clause-Attribution",
+                "GPL-3.0-or-later",
+                "GPL-3.0-or-later WITH GCC-exception-3.1",
+                "ICU",
+                "LGPL-2.1-only",
+                "LGPL-2.1-or-later",
+                "LGPL-3.0-or-later",
+                "MIT",
+                "OLDAP-2.8",
+                "PostgreSQL",
+                "X11-distribute-modifications-variant",
+                "Zlib"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/linux-x64/postgresql-18.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-18.7-1/sources-postgresql-18.7-1-linux-x64.tar"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
+        {
+          "line": "19",
+          "eol": "2031-11-19",
+          "status": "active",
+          "builds": [
+            {
+              "version": "19.0",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-19.0-1/postgresql-19.0-1-linux-x64.tar.zst",
+                  "mirrors": [],
+                  "size": 25405687,
+                  "unpacked_size": 85137956,
+                  "sha256": "b6f8bfbb5abecc3e395f915d98f0352fdea94caa137d3ad4aea83584724609fe",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "server": "lib/postgresql/19/bin/postgres",
+                "init": "lib/postgresql/19/bin/initdb",
+                "client": "lib/postgresql/19/bin/psql",
+                "dump": "lib/postgresql/19/bin/pg_dump",
+                "restore": "lib/postgresql/19/bin/pg_restore",
+                "stop": {
+                  "method": "command",
+                  "command": [
+                    "lib/postgresql/19/bin/pg_ctl",
+                    "stop",
+                    "-D",
+                    "{data}",
+                    "-m",
+                    "fast",
+                    "-W"
+                  ]
+                }
+              },
+              "licences": [
+                "0BSD",
+                "Apache-2.0",
+                "BSD-2-Clause",
+                "BSD-3-Clause",
+                "BSD-3-Clause-Attribution",
+                "GPL-3.0-or-later",
+                "GPL-3.0-or-later WITH GCC-exception-3.1",
+                "ICU",
+                "LGPL-2.1-only",
+                "LGPL-2.1-or-later",
+                "LGPL-3.0-or-later",
+                "MIT",
+                "OLDAP-2.8",
+                "PostgreSQL",
+                "X11-distribute-modifications-variant",
+                "Zlib"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/linux-x64/postgresql-19.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-19.0-1/sources-postgresql-19.0-1-linux-x64.tar"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "valkey",
+      "kind": "service",
+      "name": "Valkey",
+      "licence": "BSD-3-Clause",
+      "hosting": "rehosted",
+      "lines": [
+        {
+          "line": "9",
+          "status": "active",
+          "builds": [
+            {
+              "version": "9.2.2",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/valkey-9.2.2-1/valkey-9.2.2-1-linux-x64.tar.zst",
+                  "mirrors": [],
+                  "size": 11936078,
+                  "unpacked_size": 38271883,
+                  "sha256": "a6a359c2665cb2eb04dddbe67cedec0c53e27c98dccfd884918a1efe7b813610",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": ".",
+                  "relocate": [
+                    {
+                      "path": "lib/libcrypto.so.3",
+                      "mode": "binary",
+                      "placeholder": "/home/conda/feedstock_root/build_artifacts/openssl_split_1791097314820/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeho"
+                    }
+                  ]
+                }
+              ],
+              "layout": {
+                "server": "bin/valkey-server",
+                "client": "bin/valkey-cli",
+                "stop": {
+                  "method": "signal"
+                }
+              },
+              "licences": [
+                "Apache-2.0",
+                "BSD-3-Clause"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/linux-x64/valkey-9.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/valkey-9.2.2-1/sources-valkey-9.2.2-1-linux-x64.tar"
+              },
+              "date": "2026-12-23"
             }
           ]
         }

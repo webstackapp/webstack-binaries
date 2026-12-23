@@ -1,0 +1,219 @@
+{
+  "version": "8.4.13.1",
+  "main": [
+    "mysql"
+  ],
+  "inputs": [
+    {
+      "name": "mysql",
+      "version": "8.4.13.1",
+      "url": "https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13.1-linux-glibc2.28-x86_64-minimal.tar.xz",
+      "sha256": "88a70ec3dd9b55a79c0767b352022de95ff9b6ba7db439b6a7577544b4dce160"
+    },
+    {
+      "name": "gcc-12-base",
+      "version": "12.3.0-1ubuntu1~22.04.5",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12-base_12.3.0-1ubuntu1~22.04.5_amd64.deb",
+      "sha256": "9635868a03bc5bf8bd575f0b4563ea2e1203a2e325c30cfe8abe6eef1c9dcd7a",
+      "source": "gcc-12",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0.orig.tar.gz",
+          "sha256": "62b0fc89b6d41f9df2470d0fb4995f6ff5885f910518a2c6a44a6888ea5a9ea1"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0-1ubuntu1~22.04.5.debian.tar.xz",
+          "sha256": "e5546d52d169d77e5238ad0ca52b89c21a37dec7d82f937995ebe6e48c8b9331"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0-1ubuntu1~22.04.5.dsc",
+          "sha256": "b8bc4f46ece0c6b97a74e2cec54f11c4afdcd79c15cc13e60d7755467b8251b3"
+        }
+      ]
+    },
+    {
+      "name": "libaio1",
+      "version": "0.3.112-13build1",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/liba/libaio/libaio1_0.3.112-13build1_amd64.deb",
+      "sha256": "2dcfe0b49d7cccfbf1bd6a3f627cf44bea9f51fb32f7e0e552a0df75698e0d27",
+      "source": "libaio",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/liba/libaio/libaio_0.3.112-13build1.dsc",
+          "sha256": "75baa93eb2b456eb17e2cd26c0262bb6be0f9662df828a3d788b5199e6dcea0e"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/liba/libaio/libaio_0.3.112.orig.tar.xz",
+          "sha256": "f69e5800425f4ea957426693ac09f9896bb993db5490fa021644454adcc72a32"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/liba/libaio/libaio_0.3.112-13build1.debian.tar.xz",
+          "sha256": "7df2d828d350bf8a1600d7af3f34b9ffe026039322190389379f3b6943055814"
+        }
+      ]
+    },
+    {
+      "name": "libc6",
+      "version": "2.35-0ubuntu3.19",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/libc6_2.35-0ubuntu3.19_amd64.deb",
+      "sha256": "9ee418dd0a499842f5b59f9698c49ed7a94e2e10b0ca6110563a6ab7a0f9e44a",
+      "source": "glibc",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35.orig.tar.xz",
+          "sha256": "5123732f6b67ccd319305efd399971d58592122bcc2a6518a1bd2510dd0cf52e"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35.orig.tar.xz.asc",
+          "sha256": "853aaaf17d7366817e814057a467625ee7c0b26240e8b878db0f33c389c7bcb6"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35-0ubuntu3.19.debian.tar.xz",
+          "sha256": "2bfce7e90af197568ee0e176ab08bb0df5696a2b7c5927cae655ea3da4682d3e"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35-0ubuntu3.19.dsc",
+          "sha256": "6d92cce9e459cc392e37506c1d686a757150daf80ee60e2471b32ffe9ab79b4e"
+        }
+      ]
+    },
+    {
+      "name": "libcrypt1",
+      "version": "1:4.4.27-1",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxcrypt/libcrypt1_4.4.27-1_amd64.deb",
+      "sha256": "3fa566e9f861a08736cbc5a97562d9d6e4f0c00450fbeafcb6d7583423b04a98",
+      "source": "libxcrypt",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxcrypt/libxcrypt_4.4.27-1.dsc",
+          "sha256": "1ffc1194e44330552a28d42a84c6b638b4939f0172d2bc84f58055406546edf9"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxcrypt/libxcrypt_4.4.27.orig.tar.xz",
+          "sha256": "cc0762a751224a5cb45329fb731f25016a8d8292749d8b4010f4b68144db6961"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/libx/libxcrypt/libxcrypt_4.4.27-1.debian.tar.xz",
+          "sha256": "92565f123e1e3bd5ebc53bc6b50dda46dc30e952fd02bb5b081bf9c113b733e8"
+        }
+      ]
+    },
+    {
+      "name": "libgcc-s1",
+      "version": "12.3.0-1ubuntu1~22.04.5",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/libgcc-s1_12.3.0-1ubuntu1~22.04.5_amd64.deb",
+      "sha256": "16e4a9793366f7167d7ffcb48045a65e976b4107a6393900d5a9bcdee97509b6",
+      "source": "gcc-12",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0.orig.tar.gz",
+          "sha256": "62b0fc89b6d41f9df2470d0fb4995f6ff5885f910518a2c6a44a6888ea5a9ea1"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0-1ubuntu1~22.04.5.debian.tar.xz",
+          "sha256": "e5546d52d169d77e5238ad0ca52b89c21a37dec7d82f937995ebe6e48c8b9331"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0-1ubuntu1~22.04.5.dsc",
+          "sha256": "b8bc4f46ece0c6b97a74e2cec54f11c4afdcd79c15cc13e60d7755467b8251b3"
+        }
+      ]
+    },
+    {
+      "name": "libncurses6",
+      "version": "6.3-2ubuntu0.4",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/ncurses/libncurses6_6.3-2ubuntu0.4_amd64.deb",
+      "sha256": "fadf50ce81b1135f6864183afe1aa6da616b816fde3912265a12fa63cda32f3a",
+      "source": "ncurses",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/ncurses/ncurses_6.3.orig.tar.gz",
+          "sha256": "97fc51ac2b085d4cde31ef4d2c3122c21abc217e9090a43a30fc5ec21684e059"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/ncurses/ncurses_6.3.orig.tar.gz.asc",
+          "sha256": "37b9e80c11fa02fbd8caf42ab9573427f54f2c7212eb4aeec9f455b5d79dee14"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/ncurses/ncurses_6.3-2ubuntu0.4.debian.tar.xz",
+          "sha256": "d77a7ea0b17203bcead1d279f537594ebac1b7320696c6e267471f253ad36a5d"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/ncurses/ncurses_6.3-2ubuntu0.4.dsc",
+          "sha256": "2d1a99aede4d0b98f3da64d2c415956ea258857933f74ef46b0348a84d0660cb"
+        }
+      ]
+    },
+    {
+      "name": "libnuma1",
+      "version": "2.0.14-3ubuntu2",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/numactl/libnuma1_2.0.14-3ubuntu2_amd64.deb",
+      "sha256": "0721c89001fbbd1ada23e89da5d60e762763c1a7b3dc814a2e9a518480a8043d",
+      "source": "numactl",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/numactl/numactl_2.0.14-3ubuntu2.dsc",
+          "sha256": "9e8b9092d81b58e27781c38abc0e6aed59855f2b39cc047df24bcef1e6a8f8b9"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/numactl/numactl_2.0.14.orig.tar.gz",
+          "sha256": "1ee27abd07ff6ba140aaf9bc6379b37825e54496e01d6f7343330cf1a4487035"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/numactl/numactl_2.0.14-3ubuntu2.debian.tar.xz",
+          "sha256": "49089e5be5367f6367f8b0389d1d523944432607783b53f0605705792e1015ee"
+        }
+      ]
+    },
+    {
+      "name": "libtinfo6",
+      "version": "6.3-2ubuntu0.4",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/ncurses/libtinfo6_6.3-2ubuntu0.4_amd64.deb",
+      "sha256": "6f838f7a505210f1e7dfb779714aecbed5e14a1855aebe3e10ad8ed3077f883d",
+      "source": "ncurses",
+      "source_files": [
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/ncurses/ncurses_6.3.orig.tar.gz",
+          "sha256": "97fc51ac2b085d4cde31ef4d2c3122c21abc217e9090a43a30fc5ec21684e059"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/ncurses/ncurses_6.3.orig.tar.gz.asc",
+          "sha256": "37b9e80c11fa02fbd8caf42ab9573427f54f2c7212eb4aeec9f455b5d79dee14"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/ncurses/ncurses_6.3-2ubuntu0.4.debian.tar.xz",
+          "sha256": "d77a7ea0b17203bcead1d279f537594ebac1b7320696c6e267471f253ad36a5d"
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu/pool/main/n/ncurses/ncurses_6.3-2ubuntu0.4.dsc",
+          "sha256": "2d1a99aede4d0b98f3da64d2c415956ea258857933f74ef46b0348a84d0660cb"
+        }
+      ]
+    }
+  ],
+  "used": [
+    "libaio1",
+    "libncurses6",
+    "libnuma1",
+    "libtinfo6",
+    "mysql"
+  ],
+  "components": {
+    "libaio": {
+      "version": "0.3.112-13build1",
+      "licence": "LGPL-2.1-or-later"
+    },
+    "mysql": {
+      "version": "8.4.13.1",
+      "licence": "GPL-2.0-only"
+    },
+    "ncurses": {
+      "version": "6.3-2ubuntu0.4",
+      "licence": "X11-distribute-modifications-variant"
+    },
+    "numactl": {
+      "version": "2.0.14-3ubuntu2",
+      "licence": "LGPL-2.1-only"
+    }
+  }
+}

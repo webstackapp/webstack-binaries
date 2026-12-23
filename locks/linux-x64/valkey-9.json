@@ -1,0 +1,70 @@
+{
+  "version": "9.2.2",
+  "main": [
+    "valkey-server"
+  ],
+  "inputs": [
+    {
+      "name": "_openmp_mutex",
+      "version": "4.5",
+      "build": "20_gnu",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda",
+      "sha256": "1dd3fffd892081df9726d7eb7e0dea6198962ba775bd88842135a4ddb4deb3c9",
+      "licence": "BSD-3-Clause"
+    },
+    {
+      "name": "ca-certificates",
+      "version": "2026.11.20",
+      "build": "hbd8a1cb_0",
+      "url": "https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda",
+      "sha256": "8c104262bf331b14478e36c6cedd63b558d4b7ff96f218742a91878353edeed1",
+      "licence": "ISC"
+    },
+    {
+      "name": "libgcc",
+      "version": "16.2.0",
+      "build": "ha9f2e26_10",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_10.conda",
+      "sha256": "33ebbb8512f7df4586553b20f8b3639cb7c317eff04f77157a24d5c5d9b7f108",
+      "licence": "GPL-3.0-only WITH GCC-exception-3.1"
+    },
+    {
+      "name": "libgomp",
+      "version": "16.2.0",
+      "build": "he0feb66_10",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_10.conda",
+      "sha256": "8f10809bcc745bca927dabc57eac358045e22aa1382a07af40253d2c55b9dfd8",
+      "licence": "GPL-3.0-only WITH GCC-exception-3.1"
+    },
+    {
+      "name": "openssl",
+      "version": "3.6.5",
+      "build": "h781a0a9_0",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/openssl-3.6.5-h781a0a9_0.conda",
+      "sha256": "9c1533f1cf784f0e250919c0c9762d0b0e6bc727a79290ffb7cea1ceca1d038c",
+      "licence": "Apache-2.0"
+    },
+    {
+      "name": "valkey-server",
+      "version": "9.2.2",
+      "build": "haf69b54_0",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/valkey-server-9.2.2-haf69b54_0.conda",
+      "sha256": "9730641c139b019e71f72cf0c13048a1025acadd07e8419c14b332a963292ece",
+      "licence": "BSD-3-Clause"
+    }
+  ],
+  "used": [
+    "openssl",
+    "valkey-server"
+  ],
+  "components": {
+    "openssl": {
+      "version": "3.6.5",
+      "licence": "Apache-2.0"
+    },
+    "valkey-server": {
+      "version": "9.2.2",
+      "licence": "BSD-3-Clause"
+    }
+  }
+}
