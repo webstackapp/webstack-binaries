@@ -1,0 +1,23 @@
+{
+  "version": "24.24.0",
+  "main": [
+    "node"
+  ],
+  "inputs": [
+    {
+      "name": "node",
+      "version": "24.24.0",
+      "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-darwin-arm64.tar.xz",
+      "sha256": "b44dda7ea8b483f634fc68905757ce3f75f20a52467d748a12dfc364eb605960"
+    }
+  ],
+  "used": [
+    "node"
+  ],
+  "components": {
+    "node": {
+      "version": "24.24.0",
+      "licence": "MIT"
+    }
+  }
+}

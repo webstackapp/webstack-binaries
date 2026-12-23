@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "platform": "darwin-arm64",
-  "sequence": 4,
-  "generated": "2026-12-22T19:17:23Z",
-  "expires": "2027-01-21T19:17:23Z",
+  "sequence": 5,
+  "generated": "2026-12-23T06:50:40Z",
+  "expires": "2027-01-22T06:50:40Z",
   "packages": [
     {
       "id": "apache",
@@ -310,6 +310,76 @@
       "hosting": "vendor",
       "lines": [
         {
+          "line": "26",
+          "eol": "2029-04-30",
+          "status": "active",
+          "builds": [
+            {
+              "version": "26.15.1",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://nodejs.org/dist/v26.15.1/node-v26.15.1-darwin-arm64.tar.xz",
+                  "target": ".",
+                  "size": 30760312,
+                  "unpacked_size": 222005285,
+                  "sha256": "6c0bb15defe2f5ce840456c1fbb47a9e53a5783ae6a6da0014b73bb81f0d2d20",
+                  "format": "tar.xz",
+                  "strip": 1
+                }
+              ],
+              "layout": {
+                "node": "bin/node"
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/nodejs/node/blob/v26.15.1/LICENSE",
+              "source": {
+                "lock": "locks/darwin-arm64/node-26.json"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
+        {
+          "line": "24",
+          "eol": "2028-04-30",
+          "status": "security",
+          "builds": [
+            {
+              "version": "24.24.0",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-darwin-arm64.tar.xz",
+                  "target": ".",
+                  "size": 27558640,
+                  "unpacked_size": 197802948,
+                  "sha256": "b44dda7ea8b483f634fc68905757ce3f75f20a52467d748a12dfc364eb605960",
+                  "format": "tar.xz",
+                  "strip": 1
+                }
+              ],
+              "layout": {
+                "node": "bin/node"
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/nodejs/node/blob/v24.24.0/LICENSE",
+              "source": {
+                "lock": "locks/darwin-arm64/node-24.json"
+              },
+              "date": "2026-12-23"
+            }
+          ]
+        },
+        {
           "line": "22",
           "eol": "2027-04-30",
           "status": "security",
@@ -393,6 +463,357 @@
           "eol": "2029-12-31",
           "status": "active",
           "builds": [
+            {
+              "version": "8.5.14",
+              "revision": 2,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/php-8.5.14-2/php-8.5.14-2-darwin-arm64.tar.zst",
+                  "mirrors": [],
+                  "size": 30998695,
+                  "unpacked_size": 124948118,
+                  "sha256": "a033fe319de7baf6d8cb9183c45b96448a93988404502580fab241c841c62769",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "fpm": "sbin/php-fpm",
+                "cgi": null,
+                "cafile": "share/cacert.pem",
+                "bin": "bin",
+                "php": "bin/php",
+                "ext_dir": "ext",
+                "openssl_conf": "share/openssl.cnf"
+              },
+              "licences": [
+                "0BSD",
+                "Apache-2.0",
+                "BSD-2-Clause",
+                "BSD-2-Clause-Patent",
+                "BSD-3-Clause",
+                "FTL",
+                "GD",
+                "IJG",
+                "ISC",
+                "LGPL-2.0-or-later",
+                "LGPL-2.1-or-later",
+                "LGPL-3.0-or-later",
+                "MIT",
+                "MIT-CMU",
+                "MPL-2.0",
+                "OLDAP-2.8",
+                "PHP-3.01",
+                "PostgreSQL",
+                "Unicode-3.0",
+                "Xdebug-1.03",
+                "Zend-2.0",
+                "Zlib",
+                "blessing",
+                "curl",
+                "libpng-2.0",
+                "libtiff"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/darwin-arm64/php-8.5.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/php-8.5.14-2/sources-php-8.5.14-2-darwin-arm64.tar"
+              },
+              "extensions": [
+                {
+                  "name": "bcmath",
+                  "type": "builtin"
+                },
+                {
+                  "name": "bz2",
+                  "type": "builtin"
+                },
+                {
+                  "name": "calendar",
+                  "type": "builtin"
+                },
+                {
+                  "name": "core",
+                  "type": "builtin"
+                },
+                {
+                  "name": "ctype",
+                  "type": "builtin"
+                },
+                {
+                  "name": "curl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "date",
+                  "type": "builtin"
+                },
+                {
+                  "name": "dba",
+                  "type": "builtin"
+                },
+                {
+                  "name": "dom",
+                  "type": "builtin"
+                },
+                {
+                  "name": "exif",
+                  "type": "builtin"
+                },
+                {
+                  "name": "ffi",
+                  "type": "builtin"
+                },
+                {
+                  "name": "fileinfo",
+                  "type": "builtin"
+                },
+                {
+                  "name": "filter",
+                  "type": "builtin"
+                },
+                {
+                  "name": "ftp",
+                  "type": "builtin"
+                },
+                {
+                  "name": "gd",
+                  "type": "builtin"
+                },
+                {
+                  "name": "gettext",
+                  "type": "builtin"
+                },
+                {
+                  "name": "gmp",
+                  "type": "builtin"
+                },
+                {
+                  "name": "hash",
+                  "type": "builtin"
+                },
+                {
+                  "name": "iconv",
+                  "type": "builtin"
+                },
+                {
+                  "name": "intl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "json",
+                  "type": "builtin"
+                },
+                {
+                  "name": "ldap",
+                  "type": "builtin"
+                },
+                {
+                  "name": "lexbor",
+                  "type": "builtin"
+                },
+                {
+                  "name": "libxml",
+                  "type": "builtin"
+                },
+                {
+                  "name": "mbstring",
+                  "type": "builtin"
+                },
+                {
+                  "name": "mysqli",
+                  "type": "builtin"
+                },
+                {
+                  "name": "mysqlnd",
+                  "type": "builtin"
+                },
+                {
+                  "name": "odbc",
+                  "type": "builtin"
+                },
+                {
+                  "name": "opcache",
+                  "type": "builtin"
+                },
+                {
+                  "name": "openssl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pcntl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pcre",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_dblib",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_mysql",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_odbc",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_pgsql",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_sqlite",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pgsql",
+                  "type": "builtin"
+                },
+                {
+                  "name": "phar",
+                  "type": "builtin"
+                },
+                {
+                  "name": "posix",
+                  "type": "builtin"
+                },
+                {
+                  "name": "random",
+                  "type": "builtin"
+                },
+                {
+                  "name": "readline",
+                  "type": "builtin"
+                },
+                {
+                  "name": "reflection",
+                  "type": "builtin"
+                },
+                {
+                  "name": "session",
+                  "type": "builtin"
+                },
+                {
+                  "name": "shmop",
+                  "type": "builtin"
+                },
+                {
+                  "name": "simplexml",
+                  "type": "builtin"
+                },
+                {
+                  "name": "snmp",
+                  "type": "builtin"
+                },
+                {
+                  "name": "soap",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sockets",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sodium",
+                  "type": "builtin"
+                },
+                {
+                  "name": "spl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sqlite3",
+                  "type": "builtin"
+                },
+                {
+                  "name": "standard",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sysvmsg",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sysvsem",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sysvshm",
+                  "type": "builtin"
+                },
+                {
+                  "name": "tidy",
+                  "type": "builtin"
+                },
+                {
+                  "name": "tokenizer",
+                  "type": "builtin"
+                },
+                {
+                  "name": "uri",
+                  "type": "builtin"
+                },
+                {
+                  "name": "xml",
+                  "type": "builtin"
+                },
+                {
+                  "name": "xmlreader",
+                  "type": "builtin"
+                },
+                {
+                  "name": "xmlwriter",
+                  "type": "builtin"
+                },
+                {
+                  "name": "xsl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "zip",
+                  "type": "builtin"
+                },
+                {
+                  "name": "zlib",
+                  "type": "builtin"
+                },
+                {
+                  "name": "igbinary",
+                  "type": "php",
+                  "file": "ext/igbinary.so",
+                  "default": true
+                },
+                {
+                  "name": "msgpack",
+                  "type": "php",
+                  "file": "ext/msgpack.so",
+                  "default": true
+                },
+                {
+                  "name": "redis",
+                  "type": "php",
+                  "file": "ext/redis.so",
+                  "default": false
+                },
+                {
+                  "name": "xdebug",
+                  "type": "zend",
+                  "file": "ext/xdebug.so",
+                  "default": false
+                }
+              ],
+              "date": "2026-12-23"
+            },
             {
               "version": "8.5.14",
               "revision": 1,
@@ -753,6 +1174,353 @@
           "builds": [
             {
               "version": "8.4.29",
+              "revision": 2,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/php-8.4.29-2/php-8.4.29-2-darwin-arm64.tar.zst",
+                  "mirrors": [],
+                  "size": 30206281,
+                  "unpacked_size": 112937326,
+                  "sha256": "960456877bbb1ee36b74b6f792f34a49769c5d747d3c1ac86f328e8710e235b6",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "fpm": "sbin/php-fpm",
+                "cgi": null,
+                "cafile": "share/cacert.pem",
+                "bin": "bin",
+                "php": "bin/php",
+                "ext_dir": "ext",
+                "openssl_conf": "share/openssl.cnf"
+              },
+              "licences": [
+                "0BSD",
+                "Apache-2.0",
+                "BSD-2-Clause",
+                "BSD-2-Clause-Patent",
+                "BSD-3-Clause",
+                "FTL",
+                "GD",
+                "IJG",
+                "ISC",
+                "LGPL-2.0-or-later",
+                "LGPL-2.1-or-later",
+                "LGPL-3.0-or-later",
+                "MIT",
+                "MIT-CMU",
+                "MPL-2.0",
+                "OLDAP-2.8",
+                "PHP-3.01",
+                "PostgreSQL",
+                "Unicode-3.0",
+                "Xdebug-1.03",
+                "Zend-2.0",
+                "Zlib",
+                "blessing",
+                "curl",
+                "libpng-2.0",
+                "libtiff"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/darwin-arm64/php-8.4.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/php-8.4.29-2/sources-php-8.4.29-2-darwin-arm64.tar"
+              },
+              "extensions": [
+                {
+                  "name": "bcmath",
+                  "type": "builtin"
+                },
+                {
+                  "name": "bz2",
+                  "type": "builtin"
+                },
+                {
+                  "name": "calendar",
+                  "type": "builtin"
+                },
+                {
+                  "name": "core",
+                  "type": "builtin"
+                },
+                {
+                  "name": "ctype",
+                  "type": "builtin"
+                },
+                {
+                  "name": "curl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "date",
+                  "type": "builtin"
+                },
+                {
+                  "name": "dba",
+                  "type": "builtin"
+                },
+                {
+                  "name": "dom",
+                  "type": "builtin"
+                },
+                {
+                  "name": "exif",
+                  "type": "builtin"
+                },
+                {
+                  "name": "ffi",
+                  "type": "builtin"
+                },
+                {
+                  "name": "fileinfo",
+                  "type": "builtin"
+                },
+                {
+                  "name": "filter",
+                  "type": "builtin"
+                },
+                {
+                  "name": "ftp",
+                  "type": "builtin"
+                },
+                {
+                  "name": "gd",
+                  "type": "builtin"
+                },
+                {
+                  "name": "gettext",
+                  "type": "builtin"
+                },
+                {
+                  "name": "gmp",
+                  "type": "builtin"
+                },
+                {
+                  "name": "hash",
+                  "type": "builtin"
+                },
+                {
+                  "name": "iconv",
+                  "type": "builtin"
+                },
+                {
+                  "name": "json",
+                  "type": "builtin"
+                },
+                {
+                  "name": "ldap",
+                  "type": "builtin"
+                },
+                {
+                  "name": "libxml",
+                  "type": "builtin"
+                },
+                {
+                  "name": "mbstring",
+                  "type": "builtin"
+                },
+                {
+                  "name": "mysqli",
+                  "type": "builtin"
+                },
+                {
+                  "name": "mysqlnd",
+                  "type": "builtin"
+                },
+                {
+                  "name": "odbc",
+                  "type": "builtin"
+                },
+                {
+                  "name": "openssl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pcntl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pcre",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_dblib",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_mysql",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_odbc",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_pgsql",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_sqlite",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pgsql",
+                  "type": "builtin"
+                },
+                {
+                  "name": "phar",
+                  "type": "builtin"
+                },
+                {
+                  "name": "posix",
+                  "type": "builtin"
+                },
+                {
+                  "name": "random",
+                  "type": "builtin"
+                },
+                {
+                  "name": "readline",
+                  "type": "builtin"
+                },
+                {
+                  "name": "reflection",
+                  "type": "builtin"
+                },
+                {
+                  "name": "session",
+                  "type": "builtin"
+                },
+                {
+                  "name": "shmop",
+                  "type": "builtin"
+                },
+                {
+                  "name": "simplexml",
+                  "type": "builtin"
+                },
+                {
+                  "name": "snmp",
+                  "type": "builtin"
+                },
+                {
+                  "name": "soap",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sockets",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sodium",
+                  "type": "builtin"
+                },
+                {
+                  "name": "spl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sqlite3",
+                  "type": "builtin"
+                },
+                {
+                  "name": "standard",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sysvmsg",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sysvsem",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sysvshm",
+                  "type": "builtin"
+                },
+                {
+                  "name": "tidy",
+                  "type": "builtin"
+                },
+                {
+                  "name": "tokenizer",
+                  "type": "builtin"
+                },
+                {
+                  "name": "xml",
+                  "type": "builtin"
+                },
+                {
+                  "name": "xmlreader",
+                  "type": "builtin"
+                },
+                {
+                  "name": "xmlwriter",
+                  "type": "builtin"
+                },
+                {
+                  "name": "xsl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "zip",
+                  "type": "builtin"
+                },
+                {
+                  "name": "zlib",
+                  "type": "builtin"
+                },
+                {
+                  "name": "opcache",
+                  "type": "zend",
+                  "file": "ext/opcache.so",
+                  "default": true
+                },
+                {
+                  "name": "igbinary",
+                  "type": "php",
+                  "file": "ext/igbinary.so",
+                  "default": true
+                },
+                {
+                  "name": "msgpack",
+                  "type": "php",
+                  "file": "ext/msgpack.so",
+                  "default": true
+                },
+                {
+                  "name": "intl",
+                  "type": "php",
+                  "file": "ext/intl.so",
+                  "default": true
+                },
+                {
+                  "name": "redis",
+                  "type": "php",
+                  "file": "ext/redis.so",
+                  "default": false
+                },
+                {
+                  "name": "xdebug",
+                  "type": "zend",
+                  "file": "ext/xdebug.so",
+                  "default": false
+                }
+              ],
+              "date": "2026-12-23"
+            },
+            {
+              "version": "8.4.29",
               "revision": 1,
               "requires": [],
               "artifacts": [
@@ -1107,6 +1875,353 @@
           "builds": [
             {
               "version": "8.3.38",
+              "revision": 2,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/php-8.3.38-2/php-8.3.38-2-darwin-arm64.tar.zst",
+                  "mirrors": [],
+                  "size": 28987221,
+                  "unpacked_size": 107806599,
+                  "sha256": "4446b8a20e94e3566e294506211e8887357b36f4e4de4ea343dd32ad9390d36a",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "fpm": "sbin/php-fpm",
+                "cgi": null,
+                "cafile": "share/cacert.pem",
+                "bin": "bin",
+                "php": "bin/php",
+                "ext_dir": "ext",
+                "openssl_conf": "share/openssl.cnf"
+              },
+              "licences": [
+                "0BSD",
+                "Apache-2.0",
+                "BSD-2-Clause",
+                "BSD-2-Clause-Patent",
+                "BSD-3-Clause",
+                "FTL",
+                "GD",
+                "IJG",
+                "ISC",
+                "LGPL-2.0-or-later",
+                "LGPL-2.1-only",
+                "LGPL-2.1-or-later",
+                "LGPL-3.0-or-later",
+                "MIT",
+                "MPL-2.0",
+                "OLDAP-2.8",
+                "PHP-3.01",
+                "PostgreSQL",
+                "Unicode-3.0",
+                "Xdebug-1.03",
+                "Zend-2.0",
+                "Zlib",
+                "blessing",
+                "curl",
+                "libpng-2.0",
+                "libtiff"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/darwin-arm64/php-8.3.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/php-8.3.38-2/sources-php-8.3.38-2-darwin-arm64.tar"
+              },
+              "extensions": [
+                {
+                  "name": "bcmath",
+                  "type": "builtin"
+                },
+                {
+                  "name": "bz2",
+                  "type": "builtin"
+                },
+                {
+                  "name": "calendar",
+                  "type": "builtin"
+                },
+                {
+                  "name": "core",
+                  "type": "builtin"
+                },
+                {
+                  "name": "ctype",
+                  "type": "builtin"
+                },
+                {
+                  "name": "curl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "date",
+                  "type": "builtin"
+                },
+                {
+                  "name": "dba",
+                  "type": "builtin"
+                },
+                {
+                  "name": "dom",
+                  "type": "builtin"
+                },
+                {
+                  "name": "exif",
+                  "type": "builtin"
+                },
+                {
+                  "name": "ffi",
+                  "type": "builtin"
+                },
+                {
+                  "name": "fileinfo",
+                  "type": "builtin"
+                },
+                {
+                  "name": "filter",
+                  "type": "builtin"
+                },
+                {
+                  "name": "ftp",
+                  "type": "builtin"
+                },
+                {
+                  "name": "gd",
+                  "type": "builtin"
+                },
+                {
+                  "name": "gettext",
+                  "type": "builtin"
+                },
+                {
+                  "name": "gmp",
+                  "type": "builtin"
+                },
+                {
+                  "name": "hash",
+                  "type": "builtin"
+                },
+                {
+                  "name": "iconv",
+                  "type": "builtin"
+                },
+                {
+                  "name": "json",
+                  "type": "builtin"
+                },
+                {
+                  "name": "ldap",
+                  "type": "builtin"
+                },
+                {
+                  "name": "libxml",
+                  "type": "builtin"
+                },
+                {
+                  "name": "mbstring",
+                  "type": "builtin"
+                },
+                {
+                  "name": "mysqli",
+                  "type": "builtin"
+                },
+                {
+                  "name": "mysqlnd",
+                  "type": "builtin"
+                },
+                {
+                  "name": "odbc",
+                  "type": "builtin"
+                },
+                {
+                  "name": "openssl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pcntl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pcre",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_dblib",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_mysql",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_odbc",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_pgsql",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_sqlite",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pgsql",
+                  "type": "builtin"
+                },
+                {
+                  "name": "phar",
+                  "type": "builtin"
+                },
+                {
+                  "name": "posix",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pspell",
+                  "type": "builtin"
+                },
+                {
+                  "name": "random",
+                  "type": "builtin"
+                },
+                {
+                  "name": "readline",
+                  "type": "builtin"
+                },
+                {
+                  "name": "reflection",
+                  "type": "builtin"
+                },
+                {
+                  "name": "session",
+                  "type": "builtin"
+                },
+                {
+                  "name": "shmop",
+                  "type": "builtin"
+                },
+                {
+                  "name": "simplexml",
+                  "type": "builtin"
+                },
+                {
+                  "name": "soap",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sockets",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sodium",
+                  "type": "builtin"
+                },
+                {
+                  "name": "spl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sqlite3",
+                  "type": "builtin"
+                },
+                {
+                  "name": "standard",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sysvmsg",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sysvsem",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sysvshm",
+                  "type": "builtin"
+                },
+                {
+                  "name": "tidy",
+                  "type": "builtin"
+                },
+                {
+                  "name": "tokenizer",
+                  "type": "builtin"
+                },
+                {
+                  "name": "xml",
+                  "type": "builtin"
+                },
+                {
+                  "name": "xmlreader",
+                  "type": "builtin"
+                },
+                {
+                  "name": "xmlwriter",
+                  "type": "builtin"
+                },
+                {
+                  "name": "xsl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "zip",
+                  "type": "builtin"
+                },
+                {
+                  "name": "zlib",
+                  "type": "builtin"
+                },
+                {
+                  "name": "opcache",
+                  "type": "zend",
+                  "file": "ext/opcache.so",
+                  "default": true
+                },
+                {
+                  "name": "igbinary",
+                  "type": "php",
+                  "file": "ext/igbinary.so",
+                  "default": true
+                },
+                {
+                  "name": "msgpack",
+                  "type": "php",
+                  "file": "ext/msgpack.so",
+                  "default": true
+                },
+                {
+                  "name": "intl",
+                  "type": "php",
+                  "file": "ext/intl.so",
+                  "default": true
+                },
+                {
+                  "name": "redis",
+                  "type": "php",
+                  "file": "ext/redis.so",
+                  "default": false
+                },
+                {
+                  "name": "xdebug",
+                  "type": "zend",
+                  "file": "ext/xdebug.so",
+                  "default": false
+                }
+              ],
+              "date": "2026-12-23"
+            },
+            {
+              "version": "8.3.38",
               "revision": 1,
               "requires": [],
               "artifacts": [
@@ -1459,6 +2574,353 @@
           "eol": "2026-12-31",
           "status": "security",
           "builds": [
+            {
+              "version": "8.2.37",
+              "revision": 2,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/php-8.2.37-2/php-8.2.37-2-darwin-arm64.tar.zst",
+                  "mirrors": [],
+                  "size": 28784532,
+                  "unpacked_size": 105612983,
+                  "sha256": "96879c659ab0dac5b372176194570c0d1cf608c58ae3051b58dd3896540506a7",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "fpm": "sbin/php-fpm",
+                "cgi": null,
+                "cafile": "share/cacert.pem",
+                "bin": "bin",
+                "php": "bin/php",
+                "ext_dir": "ext",
+                "openssl_conf": "share/openssl.cnf"
+              },
+              "licences": [
+                "0BSD",
+                "Apache-2.0",
+                "BSD-2-Clause",
+                "BSD-2-Clause-Patent",
+                "BSD-3-Clause",
+                "FTL",
+                "GD",
+                "IJG",
+                "ISC",
+                "LGPL-2.0-or-later",
+                "LGPL-2.1-only",
+                "LGPL-2.1-or-later",
+                "LGPL-3.0-or-later",
+                "MIT",
+                "MPL-2.0",
+                "OLDAP-2.8",
+                "PHP-3.01",
+                "PostgreSQL",
+                "Unicode-3.0",
+                "Xdebug-1.03",
+                "Zend-2.0",
+                "Zlib",
+                "blessing",
+                "curl",
+                "libpng-2.0",
+                "libtiff"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/darwin-arm64/php-8.2.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/php-8.2.37-2/sources-php-8.2.37-2-darwin-arm64.tar"
+              },
+              "extensions": [
+                {
+                  "name": "bcmath",
+                  "type": "builtin"
+                },
+                {
+                  "name": "bz2",
+                  "type": "builtin"
+                },
+                {
+                  "name": "calendar",
+                  "type": "builtin"
+                },
+                {
+                  "name": "core",
+                  "type": "builtin"
+                },
+                {
+                  "name": "ctype",
+                  "type": "builtin"
+                },
+                {
+                  "name": "curl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "date",
+                  "type": "builtin"
+                },
+                {
+                  "name": "dba",
+                  "type": "builtin"
+                },
+                {
+                  "name": "dom",
+                  "type": "builtin"
+                },
+                {
+                  "name": "exif",
+                  "type": "builtin"
+                },
+                {
+                  "name": "ffi",
+                  "type": "builtin"
+                },
+                {
+                  "name": "fileinfo",
+                  "type": "builtin"
+                },
+                {
+                  "name": "filter",
+                  "type": "builtin"
+                },
+                {
+                  "name": "ftp",
+                  "type": "builtin"
+                },
+                {
+                  "name": "gd",
+                  "type": "builtin"
+                },
+                {
+                  "name": "gettext",
+                  "type": "builtin"
+                },
+                {
+                  "name": "gmp",
+                  "type": "builtin"
+                },
+                {
+                  "name": "hash",
+                  "type": "builtin"
+                },
+                {
+                  "name": "iconv",
+                  "type": "builtin"
+                },
+                {
+                  "name": "json",
+                  "type": "builtin"
+                },
+                {
+                  "name": "ldap",
+                  "type": "builtin"
+                },
+                {
+                  "name": "libxml",
+                  "type": "builtin"
+                },
+                {
+                  "name": "mbstring",
+                  "type": "builtin"
+                },
+                {
+                  "name": "mysqli",
+                  "type": "builtin"
+                },
+                {
+                  "name": "mysqlnd",
+                  "type": "builtin"
+                },
+                {
+                  "name": "odbc",
+                  "type": "builtin"
+                },
+                {
+                  "name": "openssl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pcntl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pcre",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_dblib",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_mysql",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_odbc",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_pgsql",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pdo_sqlite",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pgsql",
+                  "type": "builtin"
+                },
+                {
+                  "name": "phar",
+                  "type": "builtin"
+                },
+                {
+                  "name": "posix",
+                  "type": "builtin"
+                },
+                {
+                  "name": "pspell",
+                  "type": "builtin"
+                },
+                {
+                  "name": "random",
+                  "type": "builtin"
+                },
+                {
+                  "name": "readline",
+                  "type": "builtin"
+                },
+                {
+                  "name": "reflection",
+                  "type": "builtin"
+                },
+                {
+                  "name": "session",
+                  "type": "builtin"
+                },
+                {
+                  "name": "shmop",
+                  "type": "builtin"
+                },
+                {
+                  "name": "simplexml",
+                  "type": "builtin"
+                },
+                {
+                  "name": "soap",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sockets",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sodium",
+                  "type": "builtin"
+                },
+                {
+                  "name": "spl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sqlite3",
+                  "type": "builtin"
+                },
+                {
+                  "name": "standard",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sysvmsg",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sysvsem",
+                  "type": "builtin"
+                },
+                {
+                  "name": "sysvshm",
+                  "type": "builtin"
+                },
+                {
+                  "name": "tidy",
+                  "type": "builtin"
+                },
+                {
+                  "name": "tokenizer",
+                  "type": "builtin"
+                },
+                {
+                  "name": "xml",
+                  "type": "builtin"
+                },
+                {
+                  "name": "xmlreader",
+                  "type": "builtin"
+                },
+                {
+                  "name": "xmlwriter",
+                  "type": "builtin"
+                },
+                {
+                  "name": "xsl",
+                  "type": "builtin"
+                },
+                {
+                  "name": "zip",
+                  "type": "builtin"
+                },
+                {
+                  "name": "zlib",
+                  "type": "builtin"
+                },
+                {
+                  "name": "opcache",
+                  "type": "zend",
+                  "file": "ext/opcache.so",
+                  "default": true
+                },
+                {
+                  "name": "igbinary",
+                  "type": "php",
+                  "file": "ext/igbinary.so",
+                  "default": true
+                },
+                {
+                  "name": "msgpack",
+                  "type": "php",
+                  "file": "ext/msgpack.so",
+                  "default": true
+                },
+                {
+                  "name": "intl",
+                  "type": "php",
+                  "file": "ext/intl.so",
+                  "default": true
+                },
+                {
+                  "name": "redis",
+                  "type": "php",
+                  "file": "ext/redis.so",
+                  "default": false
+                },
+                {
+                  "name": "xdebug",
+                  "type": "zend",
+                  "file": "ext/xdebug.so",
+                  "default": false
+                }
+              ],
+              "date": "2026-12-23"
+            },
             {
               "version": "8.2.37",
               "revision": 1,
@@ -4336,6 +5798,51 @@
                 "lock": "locks/darwin-arm64/pnpm-12.json"
               },
               "date": "2026-12-22"
+            }
+          ]
+        },
+        {
+          "line": "10",
+          "status": "active",
+          "builds": [
+            {
+              "version": "10.34.10",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://registry.npmjs.org/pnpm/-/pnpm-10.34.10.tgz",
+                  "target": ".",
+                  "size": 4913888,
+                  "unpacked_size": 20020974,
+                  "sha256": "e1e379211d52c551571212c14ec5def5de6634ca3833e522088ae0ef9b796bc9",
+                  "format": "tar.gz",
+                  "strip": 1
+                }
+              ],
+              "layout": {
+                "commands": [
+                  {
+                    "name": "pnpm",
+                    "file": "bin/pnpm.cjs",
+                    "with": "node"
+                  },
+                  {
+                    "name": "pnpx",
+                    "file": "bin/pnpx.cjs",
+                    "with": "node"
+                  }
+                ]
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/pnpm/pnpm/blob/v10.34.10/LICENSE",
+              "source": {
+                "lock": "locks/darwin-arm64/pnpm-10.json"
+              },
+              "date": "2026-12-23"
             }
           ]
         }

@@ -60,6 +60,22 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | pcre2 | 10.50 | BSD-3-Clause |
 
+## node 26.15.1-1, darwin-arm64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| node | 26.15.1 | MIT |
+
+## node 24.24.0-1, darwin-arm64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| node | 24.24.0 | MIT |
+
 ## node 22.24.0-1, darwin-arm64
 
 Hosting: vendor.
@@ -76,9 +92,9 @@ Hosting: vendor.
 |---|---|---|
 | node | 18.20.8 | MIT |
 
-## php 8.5.14-1, darwin-arm64
+## php 8.5.14-2, darwin-arm64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.5.14-1/sources-php-8.5.14-1-darwin-arm64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.5.14-2/sources-php-8.5.14-2-darwin-arm64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
@@ -120,7 +136,7 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | pcre2 | 10.50 | BSD-3-Clause |
 | php@8.5 | 8.5.14 | PHP-3.01 AND Zend-2.0 |
-| phpredis@8.5 | 6.3.0 | PHP-3.01 |
+| phpredis@8.5 | 6.4.0 | PHP-3.01 |
 | sqlite | 3.55.0 | blessing |
 | tidy-html5 | 5.8.0 | Zlib |
 | unixodbc | 2.3.14 | LGPL-2.1-or-later |
@@ -129,9 +145,9 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | xz | 5.8.5 | 0BSD |
 | zstd | 1.6.0 | BSD-3-Clause |
 
-## php 8.4.29-1, darwin-arm64
+## php 8.4.29-2, darwin-arm64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.4.29-1/sources-php-8.4.29-1-darwin-arm64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.4.29-2/sources-php-8.4.29-2-darwin-arm64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
@@ -172,7 +188,7 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | pcre2 | 10.50 | BSD-3-Clause |
 | php@8.4 | 8.4.29 | PHP-3.01 AND Zend-2.0 |
-| phpredis@8.4 | 6.3.0 | PHP-3.01 |
+| phpredis@8.4 | 6.4.0 | PHP-3.01 |
 | sqlite | 3.55.0 | blessing |
 | tidy-html5 | 5.8.0 | Zlib |
 | unixodbc | 2.3.14 | LGPL-2.1-or-later |
@@ -181,9 +197,9 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | xz | 5.8.5 | 0BSD |
 | zstd | 1.6.0 | BSD-3-Clause |
 
-## php 8.3.38-1, darwin-arm64
+## php 8.3.38-2, darwin-arm64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.3.38-1/sources-php-8.3.38-1-darwin-arm64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.3.38-2/sources-php-8.3.38-2-darwin-arm64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
@@ -224,7 +240,7 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | pcre2 | 10.50 | BSD-3-Clause |
 | php@8.3 | 8.3.38 | PHP-3.01 AND Zend-2.0 |
-| phpredis@8.3 | 6.3.0 | PHP-3.01 |
+| phpredis@8.3 | 6.4.0 | PHP-3.01 |
 | sqlite | 3.55.0 | blessing |
 | tidy-html5 | 5.8.0 | Zlib |
 | unixodbc | 2.3.14 | LGPL-2.1-or-later |
@@ -233,9 +249,9 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | xz | 5.8.5 | 0BSD |
 | zstd | 1.6.0 | BSD-3-Clause |
 
-## php 8.2.37-1, darwin-arm64
+## php 8.2.37-2, darwin-arm64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.2.37-1/sources-php-8.2.37-1-darwin-arm64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.2.37-2/sources-php-8.2.37-2-darwin-arm64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
@@ -276,7 +292,7 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | pcre2 | 10.50 | BSD-3-Clause |
 | php@8.2 | 8.2.37 | PHP-3.01 AND Zend-2.0 |
-| phpredis@8.2 | 6.3.0 | PHP-3.01 |
+| phpredis@8.2 | 6.4.0 | PHP-3.01 |
 | sqlite | 3.55.0 | blessing |
 | tidy-html5 | 5.8.0 | Zlib |
 | unixodbc | 2.3.14 | LGPL-2.1-or-later |
@@ -670,6 +686,14 @@ Hosting: vendor.
 | Part | Version | Licence |
 |---|---|---|
 | pnpm | 12.30.1 | MIT |
+
+## pnpm 10.34.10-1, darwin-arm64
+
+Hosting: vendor.
+
+| Part | Version | Licence |
+|---|---|---|
+| pnpm | 10.34.10 | MIT |
 
 ## yarn 3.8.7-1, darwin-arm64
 
