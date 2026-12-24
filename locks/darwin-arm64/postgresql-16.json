@@ -1,0 +1,136 @@
+{
+  "version": "16.16",
+  "main": [
+    "postgresql@16"
+  ],
+  "inputs": [
+    {
+      "name": "ca-certificates",
+      "version": "2026-12-03",
+      "url": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac",
+      "sha256": "e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac",
+      "licence": "MPL-2.0"
+    },
+    {
+      "name": "gettext",
+      "version": "1.0",
+      "url": "https://ghcr.io/v2/homebrew/core/gettext/blobs/sha256:98a116d35792ccd730360ffc8c0d8fc5799b2282b96bb7696192c573f064a331",
+      "sha256": "98a116d35792ccd730360ffc8c0d8fc5799b2282b96bb7696192c573f064a331",
+      "licence": "GPL-3.0-or-later AND LGPL-2.1-or-later"
+    },
+    {
+      "name": "icu4c@79",
+      "version": "79.1",
+      "url": "https://ghcr.io/v2/homebrew/core/icu4c/79/blobs/sha256:7d05da26db392a008abe89706adcf8b089e08d3431535ac95a5c984ceda88153",
+      "sha256": "7d05da26db392a008abe89706adcf8b089e08d3431535ac95a5c984ceda88153",
+      "licence": "Unicode-3.0"
+    },
+    {
+      "name": "json-c",
+      "version": "0.19",
+      "url": "https://ghcr.io/v2/homebrew/core/json-c/blobs/sha256:5624048dbb067f1a6d3784081029c3d738edeefd57188ce6724bb93d01aa53aa",
+      "sha256": "5624048dbb067f1a6d3784081029c3d738edeefd57188ce6724bb93d01aa53aa",
+      "licence": "MIT"
+    },
+    {
+      "name": "krb5",
+      "version": "1.22.5",
+      "url": "https://ghcr.io/v2/homebrew/core/krb5/blobs/sha256:3fb39dbbe0b81886b612c6db38fec7f8bef7c6b4dab84eb81411282d650f4af2",
+      "sha256": "3fb39dbbe0b81886b612c6db38fec7f8bef7c6b4dab84eb81411282d650f4af2",
+      "licence": "BSD-2-Clause AND BSD-2-Clause-first-lines AND BSD-3-Clause AND BSD-4-Clause AND Brian-Gladman-2-Clause AND CMU-Mach-nodoc AND FSFULLRWD AND HPND AND HPND-export2-US AND HPND-export-US AND HPND-export-US-acknowledgement AND HPND-export-US-modify AND ISC AND MIT AND MIT-CMU AND OLDAP-2.8 AND OpenVision AND (BSD-2-Clause OR GPL-2.0-or-later)"
+    },
+    {
+      "name": "libunistring",
+      "version": "1.5",
+      "url": "https://ghcr.io/v2/homebrew/core/libunistring/blobs/sha256:5001abe192babcfaf0f97ad322e2e59958d0d991de3da9f2e941b24924b8a2b8",
+      "sha256": "5001abe192babcfaf0f97ad322e2e59958d0d991de3da9f2e941b24924b8a2b8",
+      "licence": "GPL-2.0-or-later OR LGPL-3.0-or-later"
+    },
+    {
+      "name": "lz4",
+      "version": "1.11.1",
+      "url": "https://ghcr.io/v2/homebrew/core/lz4/blobs/sha256:69c0c38e660f81b36bbd165a77d7619d2b8b6b175bf670a4840aaaaddd86a520",
+      "sha256": "69c0c38e660f81b36bbd165a77d7619d2b8b6b175bf670a4840aaaaddd86a520",
+      "licence": "BSD-2-Clause"
+    },
+    {
+      "name": "openssl@4",
+      "version": "4.1.1",
+      "url": "https://ghcr.io/v2/homebrew/core/openssl/4/blobs/sha256:5113ce59c9aa7434c1bc3fd30e0c6d8d37454e345d1dba5fbe2d0492a88fc8b9",
+      "sha256": "5113ce59c9aa7434c1bc3fd30e0c6d8d37454e345d1dba5fbe2d0492a88fc8b9",
+      "licence": "Apache-2.0"
+    },
+    {
+      "name": "postgresql@16",
+      "version": "16.16",
+      "url": "https://ghcr.io/v2/homebrew/core/postgresql/16/blobs/sha256:cc87fabe57f308daed5b522821fdb031a02ca36dcd85ffe8d9996fdea1bcc2aa",
+      "sha256": "cc87fabe57f308daed5b522821fdb031a02ca36dcd85ffe8d9996fdea1bcc2aa",
+      "licence": "PostgreSQL"
+    },
+    {
+      "name": "readline",
+      "version": "8.3.6",
+      "url": "https://ghcr.io/v2/homebrew/core/readline/blobs/sha256:461763fa21c050a59e5bbceedf67dcacf24e4aa4604490d73f0c9fa0f40e7fe5",
+      "sha256": "461763fa21c050a59e5bbceedf67dcacf24e4aa4604490d73f0c9fa0f40e7fe5",
+      "licence": "GPL-3.0-or-later"
+    },
+    {
+      "name": "xz",
+      "version": "5.8.5",
+      "url": "https://ghcr.io/v2/homebrew/core/xz/blobs/sha256:b0519a63e2489668884ccf7260a35a8357f65c72b44659ef993f424bcdd428bd",
+      "sha256": "b0519a63e2489668884ccf7260a35a8357f65c72b44659ef993f424bcdd428bd",
+      "licence": "0BSD AND GPL-2.0-or-later"
+    },
+    {
+      "name": "zstd",
+      "version": "1.6.0",
+      "url": "https://ghcr.io/v2/homebrew/core/zstd/blobs/sha256:7c49194de54641895c5c965446472552d4619e30170eb8fd9d10eef223919730",
+      "sha256": "7c49194de54641895c5c965446472552d4619e30170eb8fd9d10eef223919730",
+      "licence": "(BSD-3-Clause OR GPL-2.0-only) AND BSD-2-Clause AND MIT"
+    }
+  ],
+  "used": [
+    "gettext",
+    "icu4c@79",
+    "krb5",
+    "lz4",
+    "openssl@4",
+    "postgresql@16",
+    "readline",
+    "zstd"
+  ],
+  "components": {
+    "gettext": {
+      "version": "1.0",
+      "licence": "LGPL-2.1-or-later"
+    },
+    "icu4c@79": {
+      "version": "79.1",
+      "licence": "Unicode-3.0"
+    },
+    "krb5": {
+      "version": "1.22.5",
+      "licence": "MIT"
+    },
+    "lz4": {
+      "version": "1.11.1",
+      "licence": "BSD-2-Clause"
+    },
+    "openssl@4": {
+      "version": "4.1.1",
+      "licence": "Apache-2.0"
+    },
+    "postgresql@16": {
+      "version": "16.16",
+      "licence": "PostgreSQL"
+    },
+    "readline": {
+      "version": "8.3.6",
+      "licence": "GPL-3.0-or-later"
+    },
+    "zstd": {
+      "version": "1.6.0",
+      "licence": "BSD-3-Clause"
+    }
+  }
+}
