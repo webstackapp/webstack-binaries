@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "platform": "windows-x64",
-  "sequence": 5,
-  "generated": "2026-12-23T10:16:13Z",
-  "expires": "2027-01-22T10:16:13Z",
+  "sequence": 6,
+  "generated": "2026-12-26T10:10:48Z",
+  "expires": "2027-01-25T10:10:48Z",
   "packages": [
     {
       "id": "apache",
@@ -8177,6 +8177,47 @@
           "line": "12",
           "status": "active",
           "builds": [
+            {
+              "version": "12.31.0",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/pnpm/pnpm/releases/download/v12.31.0/pnpm-win32-x64.zip",
+                  "target": ".",
+                  "mirrors": [],
+                  "size": 27381207,
+                  "unpacked_size": 64910706,
+                  "sha256": "2ea653d3624705a915eb0e3b142909c54fd0fd49ab0398e3e5fff78f464bff31",
+                  "format": "zip",
+                  "strip": 0
+                }
+              ],
+              "layout": {
+                "commands": [
+                  {
+                    "name": "pnpm",
+                    "file": "pnpm.exe"
+                  },
+                  {
+                    "name": "pnpx",
+                    "file": "pnpm.exe",
+                    "args": [
+                      "dlx"
+                    ]
+                  }
+                ]
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/pnpm/pnpm/blob/v12.31.0/LICENSE",
+              "source": {
+                "lock": "locks/windows-x64/pnpm-12.json"
+              },
+              "date": "2026-12-26"
+            },
             {
               "version": "12.30.1",
               "revision": 1,

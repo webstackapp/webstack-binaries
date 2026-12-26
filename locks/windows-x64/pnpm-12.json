@@ -1,14 +1,14 @@
 {
-  "version": "12.30.1",
+  "version": "12.31.0",
   "main": [
     "pnpm"
   ],
   "inputs": [
     {
       "name": "pnpm",
-      "version": "12.30.1",
-      "url": "https://github.com/pnpm/pnpm/releases/download/v12.30.1/pnpm-win32-x64.zip",
-      "sha256": "90e7697be80a6ccc0d34cdd5cf69594060979a920553e4e0f8459edb44cd05ac"
+      "version": "12.31.0",
+      "url": "https://github.com/pnpm/pnpm/releases/download/v12.31.0/pnpm-win32-x64.zip",
+      "sha256": "2ea653d3624705a915eb0e3b142909c54fd0fd49ab0398e3e5fff78f464bff31"
     }
   ],
   "used": [
@@ -16,7 +16,7 @@
   ],
   "components": {
     "pnpm": {
-      "version": "12.30.1",
+      "version": "12.31.0",
       "licence": "MIT"
     }
   }

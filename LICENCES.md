@@ -1861,13 +1861,13 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | xz-utils | 5.2.5-2ubuntu1.2 | 0BSD |
 | zlib | 1:1.2.11.dfsg-2ubuntu9.2 | Zlib |
 
-## pnpm 12.30.1-1, linux-x64
+## pnpm 12.31.0-1, linux-x64
 
 Hosting: vendor.
 
 | Part | Version | Licence |
 |---|---|---|
-| pnpm | 12.30.1 | MIT |
+| pnpm | 12.31.0 | MIT |
 
 ## pnpm 11.29.1-1, linux-x64
 
@@ -2426,13 +2426,13 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | redis | 4.2.0 | PHP-3.01 |
 | xdebug | 2.6.1 | Xdebug-1.03 |
 
-## pnpm 12.30.1-1, windows-x64
+## pnpm 12.31.0-1, windows-x64
 
 Hosting: vendor.
 
 | Part | Version | Licence |
 |---|---|---|
-| pnpm | 12.30.1 | MIT |
+| pnpm | 12.31.0 | MIT |
 
 ## pnpm 11.29.1-1, windows-x64
 
