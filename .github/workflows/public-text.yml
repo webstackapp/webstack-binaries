@@ -1,6 +1,11 @@
 # Finds personal information in pull requests, issues and comments
 # (CONTRIBUTING.md). The secret PRIVATE_TERMS lists the private terms. Pull
 # requests from forks do not get it; the general rules still apply to them.
+#
+# An issue or a comment starts the job only when its author has a role in the
+# repository or a commit in it. A pull request from a fork starts it only after
+# a maintainer approves the run (setting of the organization). So an account
+# with no relation to the repository cannot start a job.
 name: public-text
 
 on:
@@ -16,7 +21,10 @@ permissions:
 
 jobs:
   check:
-    if: github.actor != 'dependabot[bot]'
+    if: >-
+      github.actor != 'dependabot[bot]' && (github.event_name == 'pull_request' ||
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR", "CONTRIBUTOR"]'),
+      github.event.comment.author_association || github.event.issue.author_association))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
