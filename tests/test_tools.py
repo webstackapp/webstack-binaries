@@ -268,6 +268,22 @@ class Files(unittest.TestCase):
             ],
         )
 
+    def test_brew_git_archive_by_host(self):
+        commit = "0" * 40
+        self.assertEqual(
+            brew._git_archive("https://chromium.googlesource.com/a/b", commit),
+            f"https://chromium.googlesource.com/a/b/+archive/{commit}.tar.gz",
+        )
+        self.assertEqual(
+            brew._git_archive("https://github.com/a/b", commit),
+            f"https://github.com/a/b/archive/{commit}.tar.gz",
+        )
+        # The host name selects the format, not text in the path.
+        self.assertEqual(
+            brew._git_archive("https://gitlab.example.org/github.com/b", commit),
+            f"https://gitlab.example.org/github.com/b/-/archive/{commit}/source.tar.gz",
+        )
+
     def test_conda_sources(self):
         recipe_folder = self.folder / "info/recipe"
         (recipe_folder / "patches").mkdir(parents=True)
