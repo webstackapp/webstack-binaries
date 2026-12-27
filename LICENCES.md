@@ -767,13 +767,13 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | xz | 5.8.5 | 0BSD |
 | zstd | 1.6.0 | BSD-3-Clause |
 
-## pnpm 12.30.1-1, darwin-arm64
+## pnpm 12.31.0-1, darwin-arm64
 
 Hosting: vendor.
 
 | Part | Version | Licence |
 |---|---|---|
-| pnpm | 12.30.1 | MIT |
+| pnpm | 12.31.0 | MIT |
 
 ## pnpm 11.29.1-1, darwin-arm64
 

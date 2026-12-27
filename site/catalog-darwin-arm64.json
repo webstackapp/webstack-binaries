@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "platform": "darwin-arm64",
-  "sequence": 13,
-  "generated": "2026-12-24T06:57:12Z",
-  "expires": "2027-01-23T06:57:12Z",
+  "sequence": 14,
+  "generated": "2026-12-27T10:16:10Z",
+  "expires": "2027-01-26T10:16:10Z",
   "packages": [
     {
       "id": "apache",
@@ -7296,6 +7296,47 @@
           "line": "12",
           "status": "active",
           "builds": [
+            {
+              "version": "12.31.0",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/pnpm/pnpm/releases/download/v12.31.0/pnpm-darwin-arm64.tar.gz",
+                  "target": ".",
+                  "mirrors": [],
+                  "size": 26370770,
+                  "unpacked_size": 55156882,
+                  "sha256": "c8163d4856716a7bd40c0048901d6203e139da62bc113339182fdfdeed9270f9",
+                  "format": "tar.gz",
+                  "strip": 0
+                }
+              ],
+              "layout": {
+                "commands": [
+                  {
+                    "name": "pnpm",
+                    "file": "pnpm"
+                  },
+                  {
+                    "name": "pnpx",
+                    "file": "pnpm",
+                    "args": [
+                      "dlx"
+                    ]
+                  }
+                ]
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/pnpm/pnpm/blob/v12.31.0/LICENSE",
+              "source": {
+                "lock": "locks/darwin-arm64/pnpm-12.json"
+              },
+              "date": "2026-12-27"
+            },
             {
               "version": "12.30.1",
               "revision": 1,
