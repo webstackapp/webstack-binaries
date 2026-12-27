@@ -9,6 +9,7 @@ import posixpath
 import re
 import tarfile
 from pathlib import Path, PurePosixPath
+from urllib.parse import urlsplit
 
 from .bundle import Bundle
 from .common import Failure, Result, excluded, fetch, get_json, get_with_link, version_key
@@ -272,8 +273,11 @@ def _unroll(text):
 
 
 def _git_archive(repository, commit):
-    if ".googlesource.com/" in repository:
+    """Gives the address of the source archive of a commit. The host name of the
+    repository selects the format."""
+    host = urlsplit(repository).hostname or ""
+    if host.endswith(".googlesource.com"):
         return f"{repository}/+archive/{commit}.tar.gz"
-    if "github.com/" in repository:
+    if host == "github.com":
         return f"{repository}/archive/{commit}.tar.gz"
     return f"{repository}/-/archive/{commit}/source.tar.gz"  # GitLab
