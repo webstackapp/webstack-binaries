@@ -8,9 +8,9 @@ Windows.
 
 The app reads one file for each platform, with its signature next to it:
 
-- `https://webstackapp.github.io/webstack-binaries/catalog-darwin-arm64.json`
-- `https://webstackapp.github.io/webstack-binaries/catalog-linux-x64.json`
-- `https://webstackapp.github.io/webstack-binaries/catalog-windows-x64.json`
+- `https://catalog.webstackapp.dev/catalog-darwin-arm64.json`
+- `https://catalog.webstackapp.dev/catalog-linux-x64.json`
+- `https://catalog.webstackapp.dev/catalog-windows-x64.json`
 
 [schema/catalog-v1.schema.json](schema/catalog-v1.schema.json) describes the
 format. The branch `data` has the published catalogs, the lock file of each
