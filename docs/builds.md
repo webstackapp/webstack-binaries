@@ -188,8 +188,12 @@ Updates the issues for failed items (5). Opens an issue with the label
   each new signature against `online.pub` before the commit.
 - The backup secret key is offline and never goes to GitHub.
 - Pages source: "GitHub Actions" (no `gh-pages` branch). Pages serves only
-  `site/`. URL: `https://webstackapp.github.io/webstack-binaries/`. The app has
-  this URL built in.
+  `site/`. URL: `https://catalog.webstackapp.dev/`. The app has this URL built
+  in, so a change of the domain needs a redirect and one app release.
+- The domain is a custom domain in the Pages settings, with a `CNAME` record to
+  `webstackapp.github.io`. "Enforce HTTPS" must stay on: without it,
+  `https://webstackapp.github.io/webstack-binaries/` redirects to an `http`
+  address, and the app refuses that.
 
 ## 5. Failures
 
