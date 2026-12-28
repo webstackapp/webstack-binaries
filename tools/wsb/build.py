@@ -160,7 +160,7 @@ def _describe(path, unpacked):
 
 
 def _write_notices(target, components, folder, sources):
-    """The licence texts of each part (D-161)."""
+    """The licence texts of each part."""
     folder.mkdir(parents=True)
     lines = [f"Parts of this build of {target.recipe['name']}, with their licences (SPDX):", ""]
     for name, component in sorted(components.items()):
@@ -230,7 +230,7 @@ def _download(source):
 
 
 def _pack_sources(components, lock, work, path):
-    """All sources of the rehosted parts (D-062): `<part>/<file>`."""
+    """All sources of the rehosted parts: `<part>/<file>`."""
     work.mkdir()
     write_json(work / "lock.json", lock)
     remote = [s for c in components.values() for s in c["sources"] if "url" in s]
@@ -254,7 +254,7 @@ def _pack_sources(components, lock, work, path):
 
 
 def _extensions(target, dest, artifacts):
-    """The extensions in the order in which PHP loads them (catalog.md A.6)."""
+    """The extensions in the order in which PHP loads them (catalog.md 6)."""
     rules, layout = target.recipe["extensions"], target.settings["layout"]
     with tempfile.TemporaryDirectory(prefix="wsb-") as folder:
         root = Path(folder)

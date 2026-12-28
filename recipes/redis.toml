@@ -1,4 +1,4 @@
-# Valkey has no build for Windows (D-018).
+# Valkey has no build for Windows.
 id = "redis"
 name = "Redis"
 kind = "service"

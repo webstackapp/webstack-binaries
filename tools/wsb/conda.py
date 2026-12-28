@@ -1,4 +1,4 @@
-"""Linux builds from conda-forge packages (D-102).
+"""Linux builds from conda-forge packages.
 
 micromamba selects the packages. The build takes the programs and the
 libraries that they need. Files that contain the build path of conda go in the

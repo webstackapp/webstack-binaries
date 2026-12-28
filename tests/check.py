@@ -500,7 +500,7 @@ class Check:
 
     def postgresql(self):
         if WINDOWS:
-            # `initdb` fails in a folder with a non-ASCII name, but not with the 8.3 name of the folder (D-056).
+            # `initdb` fails in a folder with a non-ASCII name, but not with the 8.3 name of the folder.
             self.root = short_path(self.root)
         data, port = self.folder / "da ta", free_port()
         self.words = {"port": port, "data": data}
@@ -581,7 +581,7 @@ class Check:
         self.words = {"port": port}
         self.true("version", f"v={self.build['version']} " in self.run(exe, "--version"))
         config = self.folder / "server.conf"
-        # The build for Windows wants a path relative to its folder (D-107).
+        # The build for Windows wants a path relative to its folder.
         config.write_text(f"bind 127.0.0.1\nport {port}\nsave 60 1\ndaemonize no\n")
         client = [self.path("client"), "-h", "127.0.0.1", "-p", port]
         self.start(exe, "server.conf", port=port)
@@ -672,7 +672,7 @@ class Check:
             "opcache.enable_cli = 1",
         ]
         path = self.folder / name
-        # PHP reads php.ini in the code page of Windows (D-056).
+        # PHP reads php.ini in the code page of Windows.
         path.write_text("\n".join(lines) + "\n", "mbcs" if WINDOWS else "utf-8")
         return path
 

@@ -101,7 +101,7 @@ def sign(data):
         print(f"{file.name}: signed, sequence {read_json(file)['sequence']}")
 
 
-# --- Issues (D-174) ---
+# --- Issues ---
 
 
 def report(plan, run_id, publish_result):

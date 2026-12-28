@@ -17,7 +17,7 @@ def linker(data):
 
 
 def requires(*archives):
-    """The `requires` list of a build (D-108). A program needs a runtime that is
+    """The `requires` list of a build. A program needs a runtime that is
     not older than the linker that made it."""
     versions = set()
     for path in archives:

@@ -12,7 +12,7 @@ from . import recipe
 from .build import method, unpack
 from .common import ROOT, Failure, fetch, get_json, read_json, write_json
 
-# The first has the oldest C library that the app supports (D-028, D-080). A
+# The first has the oldest C library that the app supports. A
 # desktop always has the CA certificates and the time zones, but a container
 # not: PHP reads both from the system. The package of the app installs libatomic
 # for Node.
@@ -32,7 +32,7 @@ CATALOG = "https://catalog.webstackapp.dev/catalog-{platform}.json"
 def test(folder, containers=()):
     folder = Path(folder).resolve()
     item = read_json(folder / "item.json")
-    # The app data folder can have spaces, and on Windows other characters (D-056).
+    # The app data folder can have spaces, and on Windows other characters.
     name = "ws tëst " if sys.platform == "win32" else "ws test "
     with tempfile.TemporaryDirectory(prefix=name, ignore_cleanup_errors=True) as work:
         os.chmod(work, 0o755)
@@ -109,7 +109,7 @@ def _in_container(image, folder, root, check):
 
 def install(item, folder, root):
     """Unpacks the artifacts in their order, and writes the real path in the
-    files of conda (catalog.md A.5)."""
+    files of conda (catalog.md 5)."""
     for artifact in item["build"]["artifacts"]:
         file = folder / Path(artifact["url"]).name
         if not file.is_file():

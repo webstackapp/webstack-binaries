@@ -69,7 +69,7 @@ def changed(old, new, built, today):
 
 def revision(catalogs, target, version):
     """1 for the first build of a version on a platform. After that, one more
-    than the highest revision on any platform (D-172)."""
+    than the highest revision on any platform."""
 
     def found(platform):
         return [
