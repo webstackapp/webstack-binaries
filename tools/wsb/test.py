@@ -26,7 +26,7 @@ CONTAINERS = {
 REGISTRIES = ("mirror.gcr.io/library/", "docker.io/library/", "public.ecr.aws/docker/library/")
 # The lines of Node and PHP for the tests of the tools.
 NODE, PHP = "22", "8.3"
-CATALOG = "https://webstackapp.github.io/webstack-binaries/catalog-{platform}.json"
+CATALOG = "https://catalog.webstackapp.dev/catalog-{platform}.json"
 
 
 def test(folder, containers=()):
