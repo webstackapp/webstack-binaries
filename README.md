@@ -47,6 +47,9 @@ managers stay as they are, but the app does not unpack files that only developer
 (`exclude` in the catalog). On Linux, Node.js also needs `libatomic` from the system. Each release has the
 source code of the parts in a `sources-*.tar` file.
 
+[docs/builds.md](docs/builds.md) describes the pipeline in detail, and
+[docs/licences.md](docs/licences.md) has the licence rules.
+
 - `recipes/` says where each package comes from, and which licences its parts
   can have.
 - `tools/wsb/` has the build tools. They need only Python 3.13 or newer, and the
