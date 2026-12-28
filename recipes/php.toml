@@ -3,7 +3,7 @@ name = "PHP"
 kind = "runtime"
 licence = "PHP-3.01"
 
-# The licence gate (D-163). No GPL-only library can be in a PHP build.
+# The licence gate. No GPL-only library can be in a PHP build.
 licences = [
     "0BSD", "Apache-2.0", "BSD-2-Clause", "BSD-2-Clause-Patent", "BSD-3-Clause", "BSD-3-Clause-Attribution", "BSL-1.0", "FTL", "GD",
     "GPL-3.0-or-later WITH GCC-exception-3.1", "ICU", "IJG", "ISC", "LGPL-2.0-or-later", "LGPL-2.1-only",
@@ -109,7 +109,7 @@ xdebug = "shivammathur/extensions/xdebug@{line}"
 [platform.linux-x64]
 method = "deb"
 repositories = ["ubuntu", "sury"]
-# The app makes the CA bundle from that of the system (D-131).
+# The app makes the CA bundle from that of the system.
 layout = { bin = "bin", php = "bin/php", fpm = "sbin/php-fpm", ext_dir = "ext", openssl_conf = "share/openssl.cnf" }
 own_files = { "openssl.cnf" = "share/openssl.cnf" }
 packages = [
@@ -122,7 +122,7 @@ packages = [
 optional = ["php{line}-json", "php{line}-opcache", "php{line}-sodium"]
 # GD links to these libraries for HEIF and TIFF files, for which PHP has no
 # function, and for a method to reduce the number of colours. They contain x265,
-# jbigkit and libimagequant, which are GPL only (D-163). The build replaces each
+# jbigkit and libimagequant, which are GPL only. The build replaces each
 # of them with a library whose functions only return this value. For 1, GD thinks
 # that libimagequant failed, and uses its own method.
 [platform.linux-x64.empty]

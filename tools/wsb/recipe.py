@@ -103,7 +103,7 @@ def licence_ids(expression):
 
 
 def check_licences(recipe, components):
-    """The licence gate (D-163). `components` maps a name to its expression."""
+    """The licence gate. `components` maps a name to its expression."""
     allowed = set(recipe["licences"])
     bad = [
         f"{name}: {spdx}"

@@ -33,7 +33,7 @@ exclude = ["mod_ldap.so", "mod_authnz_ldap.so", "mod_lua.so", "mod_md.so", "mod_
 "usr/sbin/apache2" = "bin/httpd"
 "usr/lib/apache2/modules/*.so" = "modules/"
 
-# Apache Lounge gives no permission to publish its files again (D-166), and
+# Apache Lounge gives no permission to publish its files again, and
 # deletes old versions. So the catalog has only the newest build.
 [platform.windows-x64]
 method = "vendor"

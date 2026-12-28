@@ -14,7 +14,7 @@ from pathlib import Path
 from . import macho
 from .common import Failure, excluded, run
 
-# The only libraries that Linux builds take from the system (D-053).
+# The only libraries that Linux builds take from the system.
 GLIBC = re.compile(
     r"(lib(c|m|mvec|pthread|dl|rt|resolv|util|anl|BrokenLocale|nsl|thread_db)\.so\.\d+|ld-linux-x86-64\.so\.2)$"
 )

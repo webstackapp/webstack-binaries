@@ -1,4 +1,4 @@
-"""macOS builds from Homebrew bottles (D-052, D-115).
+"""macOS builds from Homebrew bottles.
 
 A bottle comes from ghcr.io with no account. Its programs refer to libraries
 under the Homebrew prefix. The build gets only the bottles of the libraries
@@ -19,7 +19,7 @@ API = "https://formulae.brew.sh/api/formula.json"
 REGISTRY = "https://ghcr.io/v2"
 AUTH = {"Authorization": "Bearer QQ=="}  # anonymous access
 INDEX = {**AUTH, "Accept": "application/vnd.oci.image.index.v1+json"}
-TAG = "arm64_sequoia"  # the oldest bottles: macOS 15 (P-033)
+TAG = "arm64_sequoia"  # the oldest bottles: macOS 15
 FLOOR = (15, 0)
 SYSTEM = ("/usr/lib/", "/System/")
 

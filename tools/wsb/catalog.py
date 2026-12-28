@@ -1,4 +1,4 @@
-"""The catalog files (docs/catalog.md of the app repository, part A)."""
+"""The catalog files (docs/catalog.md of the app repository)."""
 
 import re
 from datetime import UTC, datetime, timedelta
@@ -9,7 +9,7 @@ from .common import PLATFORMS, ROOT, Failure, read_json, write_json
 
 SCHEMA = ROOT / "schema/catalog-v1.schema.json"
 VALID_DAYS = 30
-# A catalog gets a new signature before this age, also with no new build (P-028).
+# A catalog gets a new signature before this age, also with no new build.
 REFRESH_DAYS = 6
 # An old build stays in the catalog for this time after a newer one (B.5).
 KEEP_DAYS = 365
@@ -121,7 +121,7 @@ def _keep(found, today):
 
 
 def write_licences(data):
-    """The parts of the newest builds with their licences (D-164)."""
+    """The parts of the newest builds with their licences."""
     inventory = []
     for platform in PLATFORMS:
         for package in load(data, platform)["packages"]:

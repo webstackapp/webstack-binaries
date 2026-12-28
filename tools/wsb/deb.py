@@ -1,4 +1,4 @@
-"""Linux builds from Debian packages (D-053, D-102).
+"""Linux builds from Debian packages.
 
 The packages come from Ubuntu 22.04, from Ondřej Surý's PHP repository, and from
 the repositories of PostgreSQL and MariaDB. The build takes the programs and

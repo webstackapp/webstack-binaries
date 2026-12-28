@@ -1,4 +1,4 @@
-"""Files that the app downloads from the vendor (D-047). The build only checks
+"""Files that the app downloads from the vendor. The build only checks
 the file and writes its SHA256 and its size.
 
 `libraries` in a recipe names Debian packages with libraries that the files of

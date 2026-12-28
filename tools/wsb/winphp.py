@@ -1,4 +1,4 @@
-"""Windows PHP: the official zip, unchanged (D-061), and a second zip with the
+"""Windows PHP: the official zip, unchanged, and a second zip with the
 extensions that it does not have and the CA certificates."""
 
 import re

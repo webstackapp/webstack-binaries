@@ -25,7 +25,7 @@ class Failure(Exception):
 
 def excluded(path, patterns):
     """If one of the patterns names the file or a folder above it. `*` stands
-    for all characters, also `/` (catalog.md A.5)."""
+    for all characters, also `/` (catalog.md 5)."""
     return any(re.fullmatch(".*".join(map(re.escape, p.split("*"))) + "(/.*)?", path, re.DOTALL) for p in patterns)
 
 
