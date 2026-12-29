@@ -3,6 +3,7 @@ catalog, and reports failed builds as issues."""
 
 import json
 import os
+import re
 import subprocess
 import tempfile
 import time
@@ -10,9 +11,10 @@ from pathlib import Path
 
 from . import catalog
 from .build import REPOSITORY
-from .common import PLATFORMS, ROOT, Failure, read_json, run, sha256_of
+from .common import PLATFORMS, ROOT, Failure, read_json, run, sha256_of, version_key
 
 NAME = REPOSITORY.removeprefix("https://github.com/")
+APP = "webstackapp/webstack"
 
 
 def gh(*args):
@@ -32,6 +34,18 @@ def finished(run_id):
     return {a["name"].removeprefix("item-") for p in pages for a in p["artifacts"] if a["name"].startswith("item-")}
 
 
+def app_release():
+    """The newest release of the app, or None before the first one. Drafts,
+    prereleases and other tags do not count."""
+    pages = json.loads(gh("api", "--paginate", "--slurp", f"repos/{APP}/releases?per_page=100"))
+    tags = [r["tag_name"] for p in pages for r in p if not r["draft"] and not r["prerelease"]]
+    versions = [t.removeprefix("v") for t in tags if re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", t)]
+    if not versions:
+        return None
+    version = max(versions, key=version_key)
+    return {"version": version, "page": f"https://github.com/{APP}/releases/tag/v{version}"}
+
+
 def publish(plan, data, run_id):
     """Uploads the files first: the catalog must not name a file that is not
     there."""
@@ -44,7 +58,9 @@ def publish(plan, data, run_id):
             gh("run", "download", run_id, "--repo", NAME, "--name", f"item-{entry['key']}", "--dir", folder)
             items.append(_release(entry, read_json(plan / "locks" / f"{entry['key']}.json"), Path(folder)))
         print(f"{entry['key']}: {items[-1]['tag']}", flush=True)
-    updated = catalog.update(data, items)
+    app = app_release()
+    print(f"newest app release: {app['version'] if app else 'none'}", flush=True)
+    updated = catalog.update(data, items, app=app)
     catalog.write_licences(data)
     print(f"new catalogs: {', '.join(updated) or 'none'}")
 

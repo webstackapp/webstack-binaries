@@ -33,8 +33,9 @@ def builds(catalog, package, line):
     return []
 
 
-def update(data, items, now=None):
-    """Adds the new builds. Returns the platforms with a new catalog file."""
+def update(data, items, now=None, app=None):
+    """Adds the new builds, and the newest release of the app. Returns the
+    platforms with a new catalog file."""
     now = now or datetime.now(UTC)
     for item in items:
         lock = {**item["lock"], "components": item["components"]}
@@ -48,10 +49,12 @@ def update(data, items, now=None):
             content["sysdeps"] = read_json(recipe.RECIPES / "sysdeps.json")
         if not content["packages"]:
             continue
-        same = all(old.get(k) == v for k, v in content.items())
+        same = old.get("app") == app and all(old.get(k) == v for k, v in content.items())
         if same and now - datetime.fromisoformat(old["generated"]) < timedelta(REFRESH_DAYS):
             continue
-        kept = {k: old[k] for k in ("revoked_keys", "min_app", "app") if k in old}
+        kept = {k: old[k] for k in ("revoked_keys", "min_app") if k in old}
+        if app:
+            kept["app"] = app
         catalog = {
             "schema": 1,
             "platform": platform,
