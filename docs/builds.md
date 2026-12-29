@@ -143,11 +143,16 @@ Only on `main`, in the `catalog` environment (3.6). Runs do not overlap, so
    catalog names them.
 3. Add each build to the catalog of its platform (newest first). Apply
    retention (7.1). Write the lock files and the licence inventory.
-4. For each platform with a change, or with a catalog that is 6 days old:
+4. Read the releases of the app repository, and write the newest one to the
+   field `app`. The app tells the user about it. Drafts, prereleases and tags
+   that are not `v<version>` do not count. With no release, the catalog has no
+   field `app`. After an app release, the next daily run updates the catalog. To
+   update it immediately, start `pipeline.yml` by hand.
+5. For each platform with a change, or with a catalog that is 6 days old:
    `sequence` + 1, set `generated` and `expires` (+30 days), check the file
    against the JSON Schema.
-5. Sign with minisign and check the signature.
-6. Commit to `data` in one commit, push. The job `pages` deploys `site/`.
+6. Sign with minisign and check the signature.
+7. Commit to `data` in one commit, push. The job `pages` deploys `site/`.
 
 If the deployment fails, the next run that publishes deploys again. With a
 30-day expiry, the job can fail for more than three weeks before a catalog

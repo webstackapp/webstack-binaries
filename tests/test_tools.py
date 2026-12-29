@@ -2,6 +2,7 @@
 
 import base64
 import hashlib
+import json
 import struct
 import sys
 import tempfile
@@ -13,7 +14,21 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
-from wsb import brew, build, bundle, catalog, common, conda, deb, detect, pe, recipe, test, vendor  # noqa: E402
+from wsb import (  # noqa: E402
+    brew,
+    build,
+    bundle,
+    catalog,
+    common,
+    conda,
+    deb,
+    detect,
+    pe,
+    publish,
+    recipe,
+    test,
+    vendor,
+)
 from wsb.common import PLATFORMS, Failure, read_json, version_key, write_json  # noqa: E402
 
 NOW = datetime(2026, 12, 21, 3, 0, tzinfo=UTC)
@@ -202,6 +217,29 @@ class Catalog(unittest.TestCase):
         self.assertEqual(catalog.update(self.data, [], NOW + timedelta(5)), [])
         self.assertEqual(catalog.update(self.data, [], NOW + timedelta(6)), ["linux-x64"])
         self.assertEqual(catalog.load(self.data, "linux-x64")["sequence"], 2)
+
+    def test_names_the_newest_app_release(self):
+        def release(tag, **fields):
+            return {"tag_name": tag, "draft": False, "prerelease": False, **fields}
+
+        pages = [
+            [release("v0.9.0"), release("v0.10.0"), release("v1.0.0-beta.1"), release("nightly-2")],
+            [release("v2.0.0", draft=True), release("v3.0.0", prerelease=True)],
+        ]
+        page = "https://github.com/webstackapp/webstack/releases/tag/v0.10.0"
+        for answer, app in ((pages, {"version": "0.10.0", "page": page}), ([[]], None)):
+            with self.subTest(app), mock.patch.object(publish, "gh", return_value=json.dumps(answer)):
+                self.assertEqual(publish.app_release(), app)
+
+    def test_an_app_release_makes_a_new_catalog(self):
+        app = {"version": "0.3.0", "page": "https://example.org/v0.3.0"}
+        catalog.update(self.data, [item()], NOW)
+        self.assertNotIn("app", catalog.load(self.data, "linux-x64"))
+        self.assertEqual(catalog.update(self.data, [], NOW, app), ["linux-x64"])
+        self.assertEqual(catalog.load(self.data, "linux-x64")["app"], app)
+        self.assertEqual(catalog.update(self.data, [], NOW, app), [])
+        self.assertEqual(catalog.update(self.data, [], NOW), ["linux-x64"])
+        self.assertNotIn("app", catalog.load(self.data, "linux-x64"))
 
     def test_status_follows_the_dates(self):
         for days, status in ((0, "active"), (20, "security"), (2 * 365 + 20, "eol")):
