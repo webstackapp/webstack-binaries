@@ -7,8 +7,8 @@
     {
       "name": "ca-certificates",
       "version": "2026-12-03",
-      "url": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac",
-      "sha256": "e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac",
+      "url": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:82eb52f6bfef137aa2110e1b6fd0f4cdc85f38e135d145859370693332c4c36b",
+      "sha256": "82eb52f6bfef137aa2110e1b6fd0f4cdc85f38e135d145859370693332c4c36b",
       "licence": "MPL-2.0"
     },
     {
@@ -48,9 +48,9 @@
     },
     {
       "name": "lz4",
-      "version": "1.11.1",
-      "url": "https://ghcr.io/v2/homebrew/core/lz4/blobs/sha256:69c0c38e660f81b36bbd165a77d7619d2b8b6b175bf670a4840aaaaddd86a520",
-      "sha256": "69c0c38e660f81b36bbd165a77d7619d2b8b6b175bf670a4840aaaaddd86a520",
+      "version": "1.12.0",
+      "url": "https://ghcr.io/v2/homebrew/core/lz4/blobs/sha256:e2405182df5da832736e4540e80eea06b9494a8bd6befe6729b8d9c9e7d3b701",
+      "sha256": "e2405182df5da832736e4540e80eea06b9494a8bd6befe6729b8d9c9e7d3b701",
       "licence": "BSD-2-Clause"
     },
     {
@@ -63,8 +63,8 @@
     {
       "name": "postgresql@19",
       "version": "19.0",
-      "url": "https://ghcr.io/v2/homebrew/core/postgresql/19/blobs/sha256:e2dbd200d4001d026bbe331d3f10cad986e623853d30330b1386ca3e19c8a6be",
-      "sha256": "e2dbd200d4001d026bbe331d3f10cad986e623853d30330b1386ca3e19c8a6be",
+      "url": "https://ghcr.io/v2/homebrew/core/postgresql/19/blobs/sha256:6fa84f30de988d2d2a6fbb7451fe80aeb6edeebb4bd4f0b5ee3e0b31325a707a",
+      "sha256": "6fa84f30de988d2d2a6fbb7451fe80aeb6edeebb4bd4f0b5ee3e0b31325a707a",
       "licence": "PostgreSQL"
     },
     {
@@ -113,7 +113,7 @@
       "licence": "MIT"
     },
     "lz4": {
-      "version": "1.11.1",
+      "version": "1.12.0",
       "licence": "BSD-2-Clause"
     },
     "openssl@4": {

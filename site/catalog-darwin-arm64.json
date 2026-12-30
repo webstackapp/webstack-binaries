@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "platform": "darwin-arm64",
-  "sequence": 15,
-  "generated": "2026-12-29T11:12:11Z",
-  "expires": "2027-01-28T11:12:11Z",
+  "sequence": 16,
+  "generated": "2026-12-30T10:58:21Z",
+  "expires": "2027-01-29T10:58:21Z",
   "packages": [
     {
       "id": "apache",
@@ -7867,6 +7867,59 @@
           "eol": "2031-11-19",
           "status": "active",
           "builds": [
+            {
+              "version": "19.0",
+              "revision": 2,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-19.0-2/postgresql-19.0-2-darwin-arm64.tar.zst",
+                  "mirrors": [],
+                  "size": 20104862,
+                  "unpacked_size": 75963775,
+                  "sha256": "c5b0fd034272ce19e05bd16778c7b2a748efcbaedbf73325049577f43283e535",
+                  "format": "tar.zst",
+                  "strip": 0,
+                  "target": "."
+                }
+              ],
+              "layout": {
+                "server": "Cellar/postgresql@19/19.0/bin/postgres",
+                "init": "Cellar/postgresql@19/19.0/bin/initdb",
+                "client": "Cellar/postgresql@19/19.0/bin/psql",
+                "dump": "Cellar/postgresql@19/19.0/bin/pg_dump",
+                "restore": "Cellar/postgresql@19/19.0/bin/pg_restore",
+                "stop": {
+                  "method": "command",
+                  "command": [
+                    "Cellar/postgresql@19/19.0/bin/pg_ctl",
+                    "stop",
+                    "-D",
+                    "{data}",
+                    "-m",
+                    "fast",
+                    "-W"
+                  ]
+                }
+              },
+              "licences": [
+                "Apache-2.0",
+                "BSD-2-Clause",
+                "BSD-3-Clause",
+                "GPL-3.0-or-later",
+                "LGPL-2.1-or-later",
+                "MIT",
+                "PostgreSQL",
+                "Unicode-3.0"
+              ],
+              "notices": "LICENSES",
+              "source": {
+                "lock": "locks/darwin-arm64/postgresql-19.json",
+                "sources_url": "https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-19.0-2/sources-postgresql-19.0-2-darwin-arm64.tar"
+              },
+              "date": "2026-12-30"
+            },
             {
               "version": "19.0",
               "revision": 1,
