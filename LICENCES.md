@@ -180,9 +180,9 @@ Hosting: vendor.
 |---|---|---|
 | node | 16.20.2 | MIT |
 
-## php 8.5.14-2, darwin-arm64
+## php 8.5.14-4, darwin-arm64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.5.14-2/sources-php-8.5.14-2-darwin-arm64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.5.14-4/sources-php-8.5.14-4-darwin-arm64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
@@ -192,9 +192,9 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | ca-certificates | 2026-12-03 | MPL-2.0 |
 | capstone | 5.0.9 | BSD-3-Clause |
 | curl | 8.24.0 | curl |
-| dav1d | 1.5.5 | BSD-2-Clause |
-| fontconfig | 2.18.4 | MIT |
-| freetds | 1.6.5 | LGPL-2.0-or-later |
+| dav1d | 1.6.0 | BSD-2-Clause |
+| fontconfig | 2.19.0 | MIT |
+| freetds | 1.6.7 | LGPL-2.0-or-later |
 | freetype | 2.15.0 | FTL |
 | gd | 2.3.3_6 | GD |
 | gettext | 1.0 | LGPL-2.1-or-later |
@@ -206,30 +206,30 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | libavif | 1.4.2 | BSD-2-Clause |
 | libnghttp2 | 1.72.0 | MIT |
 | libnghttp3 | 1.20.0 | MIT |
-| libngtcp2 | 1.27.0 | MIT |
+| libngtcp2 | 1.27.1 | MIT |
 | libpng | 1.6.59 | libpng-2.0 |
 | libpq | 19.0 | PostgreSQL |
 | libpsl | 0.23.3 | MIT |
-| libsodium | 1.0.22 | ISC |
+| libsodium | 1.0.23 | ISC |
 | libssh2 | 1.11.1_7 | BSD-3-Clause |
 | libtiff | 4.7.2 | libtiff |
 | libtool | 2.6.2 | LGPL-2.0-or-later |
 | libvmaf | 3.2.1 | BSD-2-Clause-Patent |
 | libzip | 1.12.1 | BSD-3-Clause |
-| lz4 | 1.11.1 | BSD-2-Clause |
-| msgpack@8.5 | 3.0.1 | BSD-3-Clause |
+| lz4 | 1.12.0 | BSD-2-Clause |
+| msgpack@8.5 | 3.0.2 | BSD-3-Clause |
 | net-snmp | 5.9.5.2_2 | MIT-CMU AND MIT AND BSD-3-Clause |
 | oniguruma | 6.9.10 | BSD-2-Clause |
 | openldap | 2.7.2 | OLDAP-2.8 |
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | pcre2 | 10.50 | BSD-3-Clause |
 | php@8.5 | 8.5.14 | PHP-3.01 AND Zend-2.0 |
-| phpredis@8.5 | 6.4.0 | PHP-3.01 |
+| phpredis@8.5 | 6.4.0_1 | PHP-3.01 |
 | sqlite | 3.55.0 | blessing |
 | tidy-html5 | 5.8.0 | Zlib |
 | unixodbc | 2.3.14 | LGPL-2.1-or-later |
 | webp | 1.6.0 | BSD-3-Clause |
-| xdebug@8.5 | 3.5.3 | Xdebug-1.03 |
+| xdebug@8.5 | 3.5.3_1 | Xdebug-1.03 |
 | xz | 5.8.5 | 0BSD |
 | zstd | 1.6.0 | BSD-3-Clause |
 
@@ -285,9 +285,9 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | xz | 5.8.5 | 0BSD |
 | zstd | 1.6.0 | BSD-3-Clause |
 
-## php 8.3.38-2, darwin-arm64
+## php 8.3.38-4, darwin-arm64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.3.38-2/sources-php-8.3.38-2-darwin-arm64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.3.38-4/sources-php-8.3.38-4-darwin-arm64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
@@ -297,9 +297,9 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | brotli | 1.2.1 | MIT |
 | ca-certificates | 2026-12-03 | MPL-2.0 |
 | curl | 8.24.0 | curl |
-| dav1d | 1.5.5 | BSD-2-Clause |
-| fontconfig | 2.18.4 | MIT |
-| freetds | 1.6.5 | LGPL-2.0-or-later |
+| dav1d | 1.6.0 | BSD-2-Clause |
+| fontconfig | 2.19.0 | MIT |
+| freetds | 1.6.7 | LGPL-2.0-or-later |
 | freetype | 2.15.0 | FTL |
 | gd | 2.3.3_6 | GD |
 | gettext | 1.0 | LGPL-2.1-or-later |
@@ -311,29 +311,29 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | libavif | 1.4.2 | BSD-2-Clause |
 | libnghttp2 | 1.72.0 | MIT |
 | libnghttp3 | 1.20.0 | MIT |
-| libngtcp2 | 1.27.0 | MIT |
+| libngtcp2 | 1.27.1 | MIT |
 | libpng | 1.6.59 | libpng-2.0 |
 | libpq | 19.0 | PostgreSQL |
 | libpsl | 0.23.3 | MIT |
-| libsodium | 1.0.22 | ISC |
+| libsodium | 1.0.23 | ISC |
 | libssh2 | 1.11.1_7 | BSD-3-Clause |
 | libtiff | 4.7.2 | libtiff |
 | libtool | 2.6.2 | LGPL-2.0-or-later |
 | libvmaf | 3.2.1 | BSD-2-Clause-Patent |
 | libzip | 1.12.1 | BSD-3-Clause |
-| lz4 | 1.11.1 | BSD-2-Clause |
-| msgpack@8.3 | 3.0.1 | BSD-3-Clause |
+| lz4 | 1.12.0 | BSD-2-Clause |
+| msgpack@8.3 | 3.0.2 | BSD-3-Clause |
 | oniguruma | 6.9.10 | BSD-2-Clause |
 | openldap | 2.7.2 | OLDAP-2.8 |
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | pcre2 | 10.50 | BSD-3-Clause |
 | php@8.3 | 8.3.38 | PHP-3.01 AND Zend-2.0 |
-| phpredis@8.3 | 6.4.0 | PHP-3.01 |
+| phpredis@8.3 | 6.4.0_1 | PHP-3.01 |
 | sqlite | 3.55.0 | blessing |
 | tidy-html5 | 5.8.0 | Zlib |
 | unixodbc | 2.3.14 | LGPL-2.1-or-later |
 | webp | 1.6.0 | BSD-3-Clause |
-| xdebug@8.3 | 3.5.3 | Xdebug-1.03 |
+| xdebug@8.3 | 3.5.3_1 | Xdebug-1.03 |
 | xz | 5.8.5 | 0BSD |
 | zstd | 1.6.0 | BSD-3-Clause |
 
@@ -389,9 +389,9 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | xz | 5.8.5 | 0BSD |
 | zstd | 1.6.0 | BSD-3-Clause |
 
-## php 8.1.34-3, darwin-arm64
+## php 8.1.34-4, darwin-arm64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.1.34-3/sources-php-8.1.34-3-darwin-arm64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.1.34-4/sources-php-8.1.34-4-darwin-arm64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
@@ -401,9 +401,9 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | brotli | 1.2.1 | MIT |
 | ca-certificates | 2026-12-03 | MPL-2.0 |
 | curl | 8.24.0 | curl |
-| dav1d | 1.5.5 | BSD-2-Clause |
-| fontconfig | 2.18.4 | MIT |
-| freetds | 1.6.5 | LGPL-2.0-or-later |
+| dav1d | 1.6.0 | BSD-2-Clause |
+| fontconfig | 2.19.0 | MIT |
+| freetds | 1.6.7 | LGPL-2.0-or-later |
 | freetype | 2.15.0 | FTL |
 | gd | 2.3.3_6 | GD |
 | gettext | 1.0 | LGPL-2.1-or-later |
@@ -415,35 +415,35 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | libavif | 1.4.2 | BSD-2-Clause |
 | libnghttp2 | 1.72.0 | MIT |
 | libnghttp3 | 1.20.0 | MIT |
-| libngtcp2 | 1.27.0 | MIT |
+| libngtcp2 | 1.27.1 | MIT |
 | libpng | 1.6.59 | libpng-2.0 |
 | libpq | 19.0 | PostgreSQL |
 | libpsl | 0.23.3 | MIT |
-| libsodium | 1.0.22 | ISC |
+| libsodium | 1.0.23 | ISC |
 | libssh2 | 1.11.1_7 | BSD-3-Clause |
 | libtiff | 4.7.2 | libtiff |
 | libtool | 2.6.2 | LGPL-2.0-or-later |
 | libvmaf | 3.2.1 | BSD-2-Clause-Patent |
 | libzip | 1.12.1 | BSD-3-Clause |
-| lz4 | 1.11.1 | BSD-2-Clause |
-| msgpack@8.1 | 3.0.1 | BSD-3-Clause |
+| lz4 | 1.12.0 | BSD-2-Clause |
+| msgpack@8.1 | 3.0.2 | BSD-3-Clause |
 | oniguruma | 6.9.10 | BSD-2-Clause |
 | openldap | 2.7.2 | OLDAP-2.8 |
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | pcre2 | 10.50 | BSD-3-Clause |
 | php@8.1 | 8.1.34_7 | PHP-3.01 AND Zend-2.0 |
-| phpredis@8.1 | 6.4.0 | PHP-3.01 |
+| phpredis@8.1 | 6.4.0_1 | PHP-3.01 |
 | sqlite | 3.55.0 | blessing |
 | tidy-html5 | 5.8.0 | Zlib |
 | unixodbc | 2.3.14 | LGPL-2.1-or-later |
 | webp | 1.6.0 | BSD-3-Clause |
-| xdebug@8.1 | 3.5.3 | Xdebug-1.03 |
+| xdebug@8.1 | 3.5.3_1 | Xdebug-1.03 |
 | xz | 5.8.5 | 0BSD |
 | zstd | 1.6.0 | BSD-3-Clause |
 
-## php 8.0.30-2, darwin-arm64
+## php 8.0.30-4, darwin-arm64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.0.30-2/sources-php-8.0.30-2-darwin-arm64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.0.30-4/sources-php-8.0.30-4-darwin-arm64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
@@ -453,9 +453,9 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | brotli | 1.2.1 | MIT |
 | ca-certificates | 2026-12-03 | MPL-2.0 |
 | curl | 8.24.0 | curl |
-| dav1d | 1.5.5 | BSD-2-Clause |
-| fontconfig | 2.18.4 | MIT |
-| freetds | 1.6.5 | LGPL-2.0-or-later |
+| dav1d | 1.6.0 | BSD-2-Clause |
+| fontconfig | 2.19.0 | MIT |
+| freetds | 1.6.7 | LGPL-2.0-or-later |
 | freetype | 2.15.0 | FTL |
 | gd | 2.3.3_6 | GD |
 | gettext | 1.0 | LGPL-2.1-or-later |
@@ -467,35 +467,35 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | libavif | 1.4.2 | BSD-2-Clause |
 | libnghttp2 | 1.72.0 | MIT |
 | libnghttp3 | 1.20.0 | MIT |
-| libngtcp2 | 1.27.0 | MIT |
+| libngtcp2 | 1.27.1 | MIT |
 | libpng | 1.6.59 | libpng-2.0 |
 | libpq | 19.0 | PostgreSQL |
 | libpsl | 0.23.3 | MIT |
-| libsodium | 1.0.22 | ISC |
+| libsodium | 1.0.23 | ISC |
 | libssh2 | 1.11.1_7 | BSD-3-Clause |
 | libtiff | 4.7.2 | libtiff |
 | libtool | 2.6.2 | LGPL-2.0-or-later |
 | libvmaf | 3.2.1 | BSD-2-Clause-Patent |
 | libzip | 1.12.1 | BSD-3-Clause |
-| lz4 | 1.11.1 | BSD-2-Clause |
-| msgpack@8.0 | 3.0.1 | BSD-3-Clause |
+| lz4 | 1.12.0 | BSD-2-Clause |
+| msgpack@8.0 | 3.0.2 | BSD-3-Clause |
 | oniguruma | 6.9.10 | BSD-2-Clause |
 | openldap | 2.7.2 | OLDAP-2.8 |
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | pcre2 | 10.50 | BSD-3-Clause |
 | php@8.0 | 8.0.30_16 | PHP-3.01 AND Zend-2.0 |
-| phpredis@8.0 | 6.4.0 | PHP-3.01 |
+| phpredis@8.0 | 6.4.0_1 | PHP-3.01 |
 | sqlite | 3.55.0 | blessing |
 | tidy-html5 | 5.8.0 | Zlib |
 | unixodbc | 2.3.14 | LGPL-2.1-or-later |
 | webp | 1.6.0 | BSD-3-Clause |
-| xdebug@8.0 | 3.5.3 | Xdebug-1.03 |
+| xdebug@8.0 | 3.5.3_1 | Xdebug-1.03 |
 | xz | 5.8.5 | 0BSD |
 | zstd | 1.6.0 | BSD-3-Clause |
 
-## php 7.4.33-2, darwin-arm64
+## php 7.4.33-4, darwin-arm64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.4.33-2/sources-php-7.4.33-2-darwin-arm64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.4.33-4/sources-php-7.4.33-4-darwin-arm64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
@@ -505,9 +505,9 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | brotli | 1.2.1 | MIT |
 | ca-certificates | 2026-12-03 | MPL-2.0 |
 | curl | 8.24.0 | curl |
-| dav1d | 1.5.5 | BSD-2-Clause |
-| fontconfig | 2.18.4 | MIT |
-| freetds | 1.6.5 | LGPL-2.0-or-later |
+| dav1d | 1.6.0 | BSD-2-Clause |
+| fontconfig | 2.19.0 | MIT |
+| freetds | 1.6.7 | LGPL-2.0-or-later |
 | freetype | 2.15.0 | FTL |
 | gd | 2.3.3_6 | GD |
 | gettext | 1.0 | LGPL-2.1-or-later |
@@ -520,35 +520,35 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | libffi | 3.8.3 | MIT |
 | libnghttp2 | 1.72.0 | MIT |
 | libnghttp3 | 1.20.0 | MIT |
-| libngtcp2 | 1.27.0 | MIT |
+| libngtcp2 | 1.27.1 | MIT |
 | libpng | 1.6.59 | libpng-2.0 |
 | libpq | 19.0 | PostgreSQL |
 | libpsl | 0.23.3 | MIT |
-| libsodium | 1.0.22 | ISC |
+| libsodium | 1.0.23 | ISC |
 | libssh2 | 1.11.1_7 | BSD-3-Clause |
 | libtiff | 4.7.2 | libtiff |
 | libtool | 2.6.2 | LGPL-2.0-or-later |
 | libvmaf | 3.2.1 | BSD-2-Clause-Patent |
 | libzip | 1.12.1 | BSD-3-Clause |
-| lz4 | 1.11.1 | BSD-2-Clause |
-| msgpack@7.4 | 3.0.1 | BSD-3-Clause |
+| lz4 | 1.12.0 | BSD-2-Clause |
+| msgpack@7.4 | 3.0.2 | BSD-3-Clause |
 | oniguruma | 6.9.10 | BSD-2-Clause |
 | openldap | 2.7.2 | OLDAP-2.8 |
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | pcre2 | 10.50 | BSD-3-Clause |
 | php@7.4 | 7.4.33_19 | PHP-3.01 AND Zend-2.0 |
-| phpredis@7.4 | 6.4.0 | PHP-3.01 |
+| phpredis@7.4 | 6.4.0_1 | PHP-3.01 |
 | sqlite | 3.55.0 | blessing |
 | tidy-html5 | 5.8.0 | Zlib |
 | unixodbc | 2.3.14 | LGPL-2.1-or-later |
 | webp | 1.6.0 | BSD-3-Clause |
-| xdebug@7.4 | 3.1.6 | Xdebug-1.03 |
+| xdebug@7.4 | 3.1.6_1 | Xdebug-1.03 |
 | xz | 5.8.5 | 0BSD |
 | zstd | 1.6.0 | BSD-3-Clause |
 
-## php 7.3.33-1, darwin-arm64
+## php 7.3.33-2, darwin-arm64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.3.33-1/sources-php-7.3.33-1-darwin-arm64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.3.33-2/sources-php-7.3.33-2-darwin-arm64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
@@ -558,9 +558,9 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | brotli | 1.2.1 | MIT |
 | ca-certificates | 2026-12-03 | MPL-2.0 |
 | curl | 8.24.0 | curl |
-| dav1d | 1.5.5 | BSD-2-Clause |
-| fontconfig | 2.18.4 | MIT |
-| freetds | 1.6.5 | LGPL-2.0-or-later |
+| dav1d | 1.6.0 | BSD-2-Clause |
+| fontconfig | 2.19.0 | MIT |
+| freetds | 1.6.7 | LGPL-2.0-or-later |
 | freetype | 2.15.0 | FTL |
 | gd | 2.3.3_6 | GD |
 | gettext | 1.0 | LGPL-2.1-or-later |
@@ -573,11 +573,11 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | libavif | 1.4.2 | BSD-2-Clause |
 | libnghttp2 | 1.72.0 | MIT |
 | libnghttp3 | 1.20.0 | MIT |
-| libngtcp2 | 1.27.0 | MIT |
+| libngtcp2 | 1.27.1 | MIT |
 | libpng | 1.6.59 | libpng-2.0 |
 | libpq | 19.0 | PostgreSQL |
 | libpsl | 0.23.3 | MIT |
-| libsodium | 1.0.22 | ISC |
+| libsodium | 1.0.23 | ISC |
 | libssh2 | 1.11.1_7 | BSD-3-Clause |
 | libtiff | 4.7.2 | libtiff |
 | libtool | 2.6.2 | LGPL-2.0-or-later |
@@ -588,24 +588,24 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | libxdmcp | 1.1.5 | MIT |
 | libxpm | 3.5.20 | MIT |
 | libzip | 1.12.1 | BSD-3-Clause |
-| lz4 | 1.11.1 | BSD-2-Clause |
-| msgpack@7.3 | 3.0.1 | BSD-3-Clause |
+| lz4 | 1.12.0 | BSD-2-Clause |
+| msgpack@7.3 | 3.0.2 | BSD-3-Clause |
 | openldap | 2.7.2 | OLDAP-2.8 |
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | pcre2 | 10.50 | BSD-3-Clause |
 | php@7.3 | 7.3.33_20 | PHP-3.01 AND Zend-2.0 |
-| phpredis@7.3 | 6.1.0 | PHP-3.01 |
+| phpredis@7.3 | 6.1.0_1 | PHP-3.01 |
 | sqlite | 3.55.0 | blessing |
 | tidy-html5 | 5.8.0 | Zlib |
 | unixodbc | 2.3.14 | LGPL-2.1-or-later |
 | webp | 1.6.0 | BSD-3-Clause |
-| xdebug@7.3 | 3.1.6 | Xdebug-1.03 |
+| xdebug@7.3 | 3.1.6_1 | Xdebug-1.03 |
 | xz | 5.8.5 | 0BSD |
 | zstd | 1.6.0 | BSD-3-Clause |
 
-## php 7.2.34-1, darwin-arm64
+## php 7.2.34-2, darwin-arm64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.2.34-1/sources-php-7.2.34-1-darwin-arm64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.2.34-2/sources-php-7.2.34-2-darwin-arm64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
@@ -615,9 +615,9 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | brotli | 1.2.1 | MIT |
 | ca-certificates | 2026-12-03 | MPL-2.0 |
 | curl | 8.24.0 | curl |
-| dav1d | 1.5.5 | BSD-2-Clause |
-| fontconfig | 2.18.4 | MIT |
-| freetds | 1.6.5 | LGPL-2.0-or-later |
+| dav1d | 1.6.0 | BSD-2-Clause |
+| fontconfig | 2.19.0 | MIT |
+| freetds | 1.6.7 | LGPL-2.0-or-later |
 | freetype | 2.15.0 | FTL |
 | gd | 2.3.3_6 | GD |
 | gettext | 1.0 | LGPL-2.1-or-later |
@@ -630,11 +630,11 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | libavif | 1.4.2 | BSD-2-Clause |
 | libnghttp2 | 1.72.0 | MIT |
 | libnghttp3 | 1.20.0 | MIT |
-| libngtcp2 | 1.27.0 | MIT |
+| libngtcp2 | 1.27.1 | MIT |
 | libpng | 1.6.59 | libpng-2.0 |
 | libpq | 19.0 | PostgreSQL |
 | libpsl | 0.23.3 | MIT |
-| libsodium | 1.0.22 | ISC |
+| libsodium | 1.0.23 | ISC |
 | libssh2 | 1.11.1_7 | BSD-3-Clause |
 | libtiff | 4.7.2 | libtiff |
 | libtool | 2.6.2 | LGPL-2.0-or-later |
@@ -645,23 +645,23 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | libxdmcp | 1.1.5 | MIT |
 | libxpm | 3.5.20 | MIT |
 | libzip | 1.12.1 | BSD-3-Clause |
-| lz4 | 1.11.1 | BSD-2-Clause |
-| msgpack@7.2 | 3.0.1 | BSD-3-Clause |
+| lz4 | 1.12.0 | BSD-2-Clause |
+| msgpack@7.2 | 3.0.2 | BSD-3-Clause |
 | openldap | 2.7.2 | OLDAP-2.8 |
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | php@7.2 | 7.2.34_21 | PHP-3.01 AND Zend-2.0 |
-| phpredis@7.2 | 6.0.2 | PHP-3.01 |
+| phpredis@7.2 | 6.0.2_1 | PHP-3.01 |
 | sqlite | 3.55.0 | blessing |
 | tidy-html5 | 5.8.0 | Zlib |
 | unixodbc | 2.3.14 | LGPL-2.1-or-later |
 | webp | 1.6.0 | BSD-3-Clause |
-| xdebug@7.2 | 3.1.6 | Xdebug-1.03 |
+| xdebug@7.2 | 3.1.6_1 | Xdebug-1.03 |
 | xz | 5.8.5 | 0BSD |
 | zstd | 1.6.0 | BSD-3-Clause |
 
-## php 7.1.33-1, darwin-arm64
+## php 7.1.33-2, darwin-arm64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.1.33-1/sources-php-7.1.33-1-darwin-arm64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.1.33-2/sources-php-7.1.33-2-darwin-arm64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
@@ -670,9 +670,9 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | brotli | 1.2.1 | MIT |
 | ca-certificates | 2026-12-03 | MPL-2.0 |
 | curl | 8.24.0 | curl |
-| dav1d | 1.5.5 | BSD-2-Clause |
-| fontconfig | 2.18.4 | MIT |
-| freetds | 1.6.5 | LGPL-2.0-or-later |
+| dav1d | 1.6.0 | BSD-2-Clause |
+| fontconfig | 2.19.0 | MIT |
+| freetds | 1.6.7 | LGPL-2.0-or-later |
 | freetype | 2.15.0 | FTL |
 | gd | 2.3.3_6 | GD |
 | gettext | 1.0 | LGPL-2.1-or-later |
@@ -685,7 +685,7 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | libavif | 1.4.2 | BSD-2-Clause |
 | libnghttp2 | 1.72.0 | MIT |
 | libnghttp3 | 1.20.0 | MIT |
-| libngtcp2 | 1.27.0 | MIT |
+| libngtcp2 | 1.27.1 | MIT |
 | libpng | 1.6.59 | libpng-2.0 |
 | libpq | 19.0 | PostgreSQL |
 | libpsl | 0.23.3 | MIT |
@@ -699,23 +699,23 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | libxdmcp | 1.1.5 | MIT |
 | libxpm | 3.5.20 | MIT |
 | libzip | 1.12.1 | BSD-3-Clause |
-| lz4 | 1.11.1 | BSD-2-Clause |
-| msgpack@7.1 | 3.0.1 | BSD-3-Clause |
+| lz4 | 1.12.0 | BSD-2-Clause |
+| msgpack@7.1 | 3.0.2 | BSD-3-Clause |
 | openldap | 2.7.2 | OLDAP-2.8 |
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | php@7.1 | 7.1.33_20 | PHP-3.01 AND Zend-2.0 |
-| phpredis@7.1 | 5.3.7 | PHP-3.01 |
+| phpredis@7.1 | 5.3.7_1 | PHP-3.01 |
 | sqlite | 3.55.0 | blessing |
 | tidy-html5 | 5.8.0 | Zlib |
 | unixodbc | 2.3.14 | LGPL-2.1-or-later |
 | webp | 1.6.0 | BSD-3-Clause |
-| xdebug@7.1 | 2.9.8 | Xdebug-1.03 |
+| xdebug@7.1 | 2.9.8_1 | Xdebug-1.03 |
 | xz | 5.8.5 | 0BSD |
 | zstd | 1.6.0 | BSD-3-Clause |
 
-## php 7.0.33-1, darwin-arm64
+## php 7.0.33-2, darwin-arm64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.0.33-1/sources-php-7.0.33-1-darwin-arm64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-7.0.33-2/sources-php-7.0.33-2-darwin-arm64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
@@ -724,9 +724,9 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | brotli | 1.2.1 | MIT |
 | ca-certificates | 2026-12-03 | MPL-2.0 |
 | curl | 8.24.0 | curl |
-| dav1d | 1.5.5 | BSD-2-Clause |
-| fontconfig | 2.18.4 | MIT |
-| freetds | 1.6.5 | LGPL-2.0-or-later |
+| dav1d | 1.6.0 | BSD-2-Clause |
+| fontconfig | 2.19.0 | MIT |
+| freetds | 1.6.7 | LGPL-2.0-or-later |
 | freetype | 2.15.0 | FTL |
 | gd | 2.3.3_6 | GD |
 | gettext | 1.0 | LGPL-2.1-or-later |
@@ -739,7 +739,7 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | libavif | 1.4.2 | BSD-2-Clause |
 | libnghttp2 | 1.72.0 | MIT |
 | libnghttp3 | 1.20.0 | MIT |
-| libngtcp2 | 1.27.0 | MIT |
+| libngtcp2 | 1.27.1 | MIT |
 | libpng | 1.6.59 | libpng-2.0 |
 | libpq | 19.0 | PostgreSQL |
 | libpsl | 0.23.3 | MIT |
@@ -753,17 +753,17 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | libxdmcp | 1.1.5 | MIT |
 | libxpm | 3.5.20 | MIT |
 | libzip | 1.12.1 | BSD-3-Clause |
-| lz4 | 1.11.1 | BSD-2-Clause |
-| msgpack@7.0 | 3.0.1 | BSD-3-Clause |
+| lz4 | 1.12.0 | BSD-2-Clause |
+| msgpack@7.0 | 3.0.2 | BSD-3-Clause |
 | openldap | 2.7.2 | OLDAP-2.8 |
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | php@7.0 | 7.0.33_22 | PHP-3.01 AND Zend-2.0 |
-| phpredis@7.0 | 5.3.7_1 | PHP-3.01 |
+| phpredis@7.0 | 5.3.7_2 | PHP-3.01 |
 | sqlite | 3.55.0 | blessing |
 | tidy-html5 | 5.8.0 | Zlib |
 | unixodbc | 2.3.14 | LGPL-2.1-or-later |
 | webp | 1.6.0 | BSD-3-Clause |
-| xdebug@7.0 | 2.9.0 | Xdebug-1.03 |
+| xdebug@7.0 | 2.9.0_1 | Xdebug-1.03 |
 | xz | 5.8.5 | 0BSD |
 | zstd | 1.6.0 | BSD-3-Clause |
 
@@ -807,16 +807,16 @@ Hosting: vendor.
 |---|---|---|
 | pnpm | 8.15.9 | MIT |
 
-## postgresql 15.20-1, darwin-arm64
+## postgresql 15.20-2, darwin-arm64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-15.20-1/sources-postgresql-15.20-1-darwin-arm64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-15.20-2/sources-postgresql-15.20-2-darwin-arm64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
 | gettext | 1.0 | LGPL-2.1-or-later |
 | icu4c@79 | 79.1 | Unicode-3.0 |
 | krb5 | 1.22.5 | MIT |
-| lz4 | 1.11.1 | BSD-2-Clause |
+| lz4 | 1.12.0 | BSD-2-Clause |
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | postgresql@15 | 15.20 | PostgreSQL |
 | readline | 8.3.6 | GPL-3.0-or-later |
@@ -837,31 +837,31 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | readline | 8.3.6 | GPL-3.0-or-later |
 | zstd | 1.6.0 | BSD-3-Clause |
 
-## postgresql 17.12-1, darwin-arm64
+## postgresql 17.12-2, darwin-arm64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-17.12-1/sources-postgresql-17.12-1-darwin-arm64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-17.12-2/sources-postgresql-17.12-2-darwin-arm64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
 | gettext | 1.0 | LGPL-2.1-or-later |
 | icu4c@79 | 79.1 | Unicode-3.0 |
 | krb5 | 1.22.5 | MIT |
-| lz4 | 1.11.1 | BSD-2-Clause |
+| lz4 | 1.12.0 | BSD-2-Clause |
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | postgresql@17 | 17.12 | PostgreSQL |
 | readline | 8.3.6 | GPL-3.0-or-later |
 | zstd | 1.6.0 | BSD-3-Clause |
 
-## postgresql 18.7-1, darwin-arm64
+## postgresql 18.7-2, darwin-arm64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-18.7-1/sources-postgresql-18.7-1-darwin-arm64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/postgresql-18.7-2/sources-postgresql-18.7-2-darwin-arm64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
 | gettext | 1.0 | LGPL-2.1-or-later |
 | icu4c@79 | 79.1 | Unicode-3.0 |
 | krb5 | 1.22.5 | MIT |
-| lz4 | 1.11.1 | BSD-2-Clause |
+| lz4 | 1.12.0 | BSD-2-Clause |
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | postgresql@18 | 18.7 | PostgreSQL |
 | readline | 8.3.6 | GPL-3.0-or-later |
