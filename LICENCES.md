@@ -233,9 +233,9 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | xz | 5.8.5 | 0BSD |
 | zstd | 1.6.0 | BSD-3-Clause |
 
-## php 8.4.29-2, darwin-arm64
+## php 8.4.29-4, darwin-arm64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.4.29-2/sources-php-8.4.29-2-darwin-arm64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.4.29-4/sources-php-8.4.29-4-darwin-arm64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
@@ -244,9 +244,9 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | brotli | 1.2.1 | MIT |
 | ca-certificates | 2026-12-03 | MPL-2.0 |
 | curl | 8.24.0 | curl |
-| dav1d | 1.5.5 | BSD-2-Clause |
-| fontconfig | 2.18.4 | MIT |
-| freetds | 1.6.5 | LGPL-2.0-or-later |
+| dav1d | 1.6.0 | BSD-2-Clause |
+| fontconfig | 2.19.0 | MIT |
+| freetds | 1.6.7 | LGPL-2.0-or-later |
 | freetype | 2.15.0 | FTL |
 | gd | 2.3.3_6 | GD |
 | gettext | 1.0 | LGPL-2.1-or-later |
@@ -258,30 +258,30 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | libavif | 1.4.2 | BSD-2-Clause |
 | libnghttp2 | 1.72.0 | MIT |
 | libnghttp3 | 1.20.0 | MIT |
-| libngtcp2 | 1.27.0 | MIT |
+| libngtcp2 | 1.27.1 | MIT |
 | libpng | 1.6.59 | libpng-2.0 |
 | libpq | 19.0 | PostgreSQL |
 | libpsl | 0.23.3 | MIT |
-| libsodium | 1.0.22 | ISC |
+| libsodium | 1.0.23 | ISC |
 | libssh2 | 1.11.1_7 | BSD-3-Clause |
 | libtiff | 4.7.2 | libtiff |
 | libtool | 2.6.2 | LGPL-2.0-or-later |
 | libvmaf | 3.2.1 | BSD-2-Clause-Patent |
 | libzip | 1.12.1 | BSD-3-Clause |
-| lz4 | 1.11.1 | BSD-2-Clause |
-| msgpack@8.4 | 3.0.1 | BSD-3-Clause |
+| lz4 | 1.12.0 | BSD-2-Clause |
+| msgpack@8.4 | 3.0.2 | BSD-3-Clause |
 | net-snmp | 5.9.5.2_2 | MIT-CMU AND MIT AND BSD-3-Clause |
 | oniguruma | 6.9.10 | BSD-2-Clause |
 | openldap | 2.7.2 | OLDAP-2.8 |
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | pcre2 | 10.50 | BSD-3-Clause |
 | php@8.4 | 8.4.29 | PHP-3.01 AND Zend-2.0 |
-| phpredis@8.4 | 6.4.0 | PHP-3.01 |
+| phpredis@8.4 | 6.4.0_1 | PHP-3.01 |
 | sqlite | 3.55.0 | blessing |
 | tidy-html5 | 5.8.0 | Zlib |
 | unixodbc | 2.3.14 | LGPL-2.1-or-later |
 | webp | 1.6.0 | BSD-3-Clause |
-| xdebug@8.4 | 3.5.3 | Xdebug-1.03 |
+| xdebug@8.4 | 3.5.3_1 | Xdebug-1.03 |
 | xz | 5.8.5 | 0BSD |
 | zstd | 1.6.0 | BSD-3-Clause |
 
@@ -337,9 +337,9 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | xz | 5.8.5 | 0BSD |
 | zstd | 1.6.0 | BSD-3-Clause |
 
-## php 8.2.37-2, darwin-arm64
+## php 8.2.37-4, darwin-arm64
 
-Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.2.37-2/sources-php-8.2.37-2-darwin-arm64.tar).
+Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binaries/releases/download/php-8.2.37-4/sources-php-8.2.37-4-darwin-arm64.tar).
 
 | Part | Version | Licence |
 |---|---|---|
@@ -349,9 +349,9 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | brotli | 1.2.1 | MIT |
 | ca-certificates | 2026-12-03 | MPL-2.0 |
 | curl | 8.24.0 | curl |
-| dav1d | 1.5.5 | BSD-2-Clause |
-| fontconfig | 2.18.4 | MIT |
-| freetds | 1.6.5 | LGPL-2.0-or-later |
+| dav1d | 1.6.0 | BSD-2-Clause |
+| fontconfig | 2.19.0 | MIT |
+| freetds | 1.6.7 | LGPL-2.0-or-later |
 | freetype | 2.15.0 | FTL |
 | gd | 2.3.3_6 | GD |
 | gettext | 1.0 | LGPL-2.1-or-later |
@@ -363,29 +363,29 @@ Hosting: rehosted. [Source code](https://github.com/webstackapp/webstack-binarie
 | libavif | 1.4.2 | BSD-2-Clause |
 | libnghttp2 | 1.72.0 | MIT |
 | libnghttp3 | 1.20.0 | MIT |
-| libngtcp2 | 1.27.0 | MIT |
+| libngtcp2 | 1.27.1 | MIT |
 | libpng | 1.6.59 | libpng-2.0 |
 | libpq | 19.0 | PostgreSQL |
 | libpsl | 0.23.3 | MIT |
-| libsodium | 1.0.22 | ISC |
+| libsodium | 1.0.23 | ISC |
 | libssh2 | 1.11.1_7 | BSD-3-Clause |
 | libtiff | 4.7.2 | libtiff |
 | libtool | 2.6.2 | LGPL-2.0-or-later |
 | libvmaf | 3.2.1 | BSD-2-Clause-Patent |
 | libzip | 1.12.1 | BSD-3-Clause |
-| lz4 | 1.11.1 | BSD-2-Clause |
-| msgpack@8.2 | 3.0.1 | BSD-3-Clause |
+| lz4 | 1.12.0 | BSD-2-Clause |
+| msgpack@8.2 | 3.0.2 | BSD-3-Clause |
 | oniguruma | 6.9.10 | BSD-2-Clause |
 | openldap | 2.7.2 | OLDAP-2.8 |
 | openssl@4 | 4.1.1 | Apache-2.0 |
 | pcre2 | 10.50 | BSD-3-Clause |
 | php@8.2 | 8.2.37 | PHP-3.01 AND Zend-2.0 |
-| phpredis@8.2 | 6.4.0 | PHP-3.01 |
+| phpredis@8.2 | 6.4.0_1 | PHP-3.01 |
 | sqlite | 3.55.0 | blessing |
 | tidy-html5 | 5.8.0 | Zlib |
 | unixodbc | 2.3.14 | LGPL-2.1-or-later |
 | webp | 1.6.0 | BSD-3-Clause |
-| xdebug@8.2 | 3.5.3 | Xdebug-1.03 |
+| xdebug@8.2 | 3.5.3_1 | Xdebug-1.03 |
 | xz | 5.8.5 | 0BSD |
 | zstd | 1.6.0 | BSD-3-Clause |
 
@@ -775,21 +775,21 @@ Hosting: vendor.
 |---|---|---|
 | pnpm | 12.31.0 | MIT |
 
-## pnpm 11.29.1-1, darwin-arm64
+## pnpm 11.29.2-1, darwin-arm64
 
 Hosting: vendor.
 
 | Part | Version | Licence |
 |---|---|---|
-| pnpm | 11.29.1 | MIT |
+| pnpm | 11.29.2 | MIT |
 
-## pnpm 10.34.10-1, darwin-arm64
+## pnpm 10.34.11-1, darwin-arm64
 
 Hosting: vendor.
 
 | Part | Version | Licence |
 |---|---|---|
-| pnpm | 10.34.10 | MIT |
+| pnpm | 10.34.11 | MIT |
 
 ## pnpm 9.15.9-1, darwin-arm64
 
@@ -1869,21 +1869,21 @@ Hosting: vendor.
 |---|---|---|
 | pnpm | 12.31.0 | MIT |
 
-## pnpm 11.29.1-1, linux-x64
+## pnpm 11.29.2-1, linux-x64
 
 Hosting: vendor.
 
 | Part | Version | Licence |
 |---|---|---|
-| pnpm | 11.29.1 | MIT |
+| pnpm | 11.29.2 | MIT |
 
-## pnpm 10.34.10-1, linux-x64
+## pnpm 10.34.11-1, linux-x64
 
 Hosting: vendor.
 
 | Part | Version | Licence |
 |---|---|---|
-| pnpm | 10.34.10 | MIT |
+| pnpm | 10.34.11 | MIT |
 
 ## pnpm 9.15.9-1, linux-x64
 
@@ -2434,21 +2434,21 @@ Hosting: vendor.
 |---|---|---|
 | pnpm | 12.31.0 | MIT |
 
-## pnpm 11.29.1-1, windows-x64
+## pnpm 11.29.2-1, windows-x64
 
 Hosting: vendor.
 
 | Part | Version | Licence |
 |---|---|---|
-| pnpm | 11.29.1 | MIT |
+| pnpm | 11.29.2 | MIT |
 
-## pnpm 10.34.10-1, windows-x64
+## pnpm 10.34.11-1, windows-x64
 
 Hosting: vendor.
 
 | Part | Version | Licence |
 |---|---|---|
-| pnpm | 10.34.10 | MIT |
+| pnpm | 10.34.11 | MIT |
 
 ## pnpm 9.15.9-1, windows-x64
 

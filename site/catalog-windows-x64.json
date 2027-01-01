@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "platform": "windows-x64",
-  "sequence": 6,
-  "generated": "2026-12-26T10:10:48Z",
-  "expires": "2027-01-25T10:10:48Z",
+  "sequence": 7,
+  "generated": "2027-01-01T11:04:42Z",
+  "expires": "2027-01-31T11:04:42Z",
   "packages": [
     {
       "id": "apache",
@@ -1825,7 +1825,7 @@
         {
           "line": "8.4",
           "eol": "2028-12-31",
-          "status": "active",
+          "status": "security",
           "builds": [
             {
               "version": "8.4.29",
@@ -3411,7 +3411,7 @@
         {
           "line": "8.2",
           "eol": "2026-12-31",
-          "status": "security",
+          "status": "eol",
           "builds": [
             {
               "version": "8.2.37",
@@ -8265,6 +8265,46 @@
           "status": "active",
           "builds": [
             {
+              "version": "11.29.2",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://registry.npmjs.org/pnpm/-/pnpm-11.29.2.tgz",
+                  "target": ".",
+                  "mirrors": [],
+                  "size": 5935326,
+                  "unpacked_size": 23757358,
+                  "sha256": "41748743a3604ad17861bb7571e730fc85c8ffa8e3bacce66525b78385522113",
+                  "format": "tar.gz",
+                  "strip": 1
+                }
+              ],
+              "layout": {
+                "commands": [
+                  {
+                    "name": "pnpm",
+                    "file": "bin/pnpm.mjs",
+                    "with": "node"
+                  },
+                  {
+                    "name": "pnpx",
+                    "file": "bin/pnpx.mjs",
+                    "with": "node"
+                  }
+                ]
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/pnpm/pnpm/blob/v11.29.2/LICENSE",
+              "source": {
+                "lock": "locks/windows-x64/pnpm-11.json"
+              },
+              "date": "2027-01-01"
+            },
+            {
               "version": "11.29.1",
               "revision": 1,
               "requires": [],
@@ -8309,6 +8349,46 @@
           "line": "10",
           "status": "active",
           "builds": [
+            {
+              "version": "10.34.11",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://registry.npmjs.org/pnpm/-/pnpm-10.34.11.tgz",
+                  "target": ".",
+                  "mirrors": [],
+                  "size": 4950614,
+                  "unpacked_size": 20177159,
+                  "sha256": "e7971f0cd4bedfe1f481d2ed9653b63c812de100422277ecc81b012af3e11797",
+                  "format": "tar.gz",
+                  "strip": 1
+                }
+              ],
+              "layout": {
+                "commands": [
+                  {
+                    "name": "pnpm",
+                    "file": "bin/pnpm.cjs",
+                    "with": "node"
+                  },
+                  {
+                    "name": "pnpx",
+                    "file": "bin/pnpx.cjs",
+                    "with": "node"
+                  }
+                ]
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/pnpm/pnpm/blob/v10.34.11/LICENSE",
+              "source": {
+                "lock": "locks/windows-x64/pnpm-10.json"
+              },
+              "date": "2027-01-01"
+            },
             {
               "version": "10.34.10",
               "revision": 1,
