@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "platform": "windows-x64",
-  "sequence": 7,
-  "generated": "2027-01-01T11:04:42Z",
-  "expires": "2027-01-31T11:04:42Z",
+  "sequence": 8,
+  "generated": "2027-01-02T10:21:28Z",
+  "expires": "2027-02-01T10:21:28Z",
   "packages": [
     {
       "id": "apache",
@@ -259,6 +259,38 @@
           "line": "1",
           "status": "active",
           "builds": [
+            {
+              "version": "1.35.2",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/axllent/mailpit/releases/download/v1.35.2/mailpit-windows-amd64.zip",
+                  "target": ".",
+                  "mirrors": [],
+                  "size": 11474706,
+                  "unpacked_size": 29967083,
+                  "sha256": "34e63e5d6735f12c5dd9d65ed96806a86bd25dcca137b6fbc69908ef5c16f7e4",
+                  "format": "zip",
+                  "strip": 0
+                }
+              ],
+              "layout": {
+                "server": "mailpit.exe",
+                "stop": {
+                  "method": "terminate"
+                }
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/axllent/mailpit/blob/v1.35.2/LICENSE",
+              "source": {
+                "lock": "locks/windows-x64/mailpit-1.json"
+              },
+              "date": "2027-01-02"
+            },
             {
               "version": "1.35.1",
               "revision": 1,

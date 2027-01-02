@@ -58,13 +58,13 @@ Hosting: vendor.
 |---|---|---|
 | composer | 2.2.34 | MIT |
 
-## mailpit 1.35.1-1, darwin-arm64
+## mailpit 1.35.2-1, darwin-arm64
 
 Hosting: vendor.
 
 | Part | Version | Licence |
 |---|---|---|
-| mailpit | 1.35.1 | MIT |
+| mailpit | 1.35.2 | MIT |
 
 ## mariadb 10.11.20-1, darwin-arm64
 
@@ -975,13 +975,13 @@ Hosting: vendor.
 |---|---|---|
 | composer | 2.2.34 | MIT |
 
-## mailpit 1.35.1-1, linux-x64
+## mailpit 1.35.2-1, linux-x64
 
 Hosting: vendor.
 
 | Part | Version | Licence |
 |---|---|---|
-| mailpit | 1.35.1 | MIT |
+| mailpit | 1.35.2 | MIT |
 
 ## mariadb 10.11.20-1, linux-x64
 
@@ -2182,13 +2182,13 @@ Hosting: vendor.
 |---|---|---|
 | composer | 2.2.34 | MIT |
 
-## mailpit 1.35.1-1, windows-x64
+## mailpit 1.35.2-1, windows-x64
 
 Hosting: vendor.
 
 | Part | Version | Licence |
 |---|---|---|
-| mailpit | 1.35.1 | MIT |
+| mailpit | 1.35.2 | MIT |
 
 ## mariadb 10.11.20-1, windows-x64
 

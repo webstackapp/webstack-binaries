@@ -108,12 +108,12 @@
   {
     "package": "mailpit",
     "platform": "darwin-arm64",
-    "version": "1.35.1-1",
+    "version": "1.35.2-1",
     "hosting": "vendor",
     "sources": null,
     "components": {
       "mailpit": {
-        "version": "1.35.1",
+        "version": "1.35.2",
         "licence": "MIT"
       }
     }
@@ -2921,12 +2921,12 @@
   {
     "package": "mailpit",
     "platform": "linux-x64",
-    "version": "1.35.1-1",
+    "version": "1.35.2-1",
     "hosting": "vendor",
     "sources": null,
     "components": {
       "mailpit": {
-        "version": "1.35.1",
+        "version": "1.35.2",
         "licence": "MIT"
       }
     }
@@ -6951,12 +6951,12 @@
   {
     "package": "mailpit",
     "platform": "windows-x64",
-    "version": "1.35.1-1",
+    "version": "1.35.2-1",
     "hosting": "vendor",
     "sources": null,
     "components": {
       "mailpit": {
-        "version": "1.35.1",
+        "version": "1.35.2",
         "licence": "MIT"
       }
     }

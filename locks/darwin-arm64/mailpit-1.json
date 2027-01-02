@@ -1,14 +1,14 @@
 {
-  "version": "1.35.1",
+  "version": "1.35.2",
   "main": [
     "mailpit"
   ],
   "inputs": [
     {
       "name": "mailpit",
-      "version": "1.35.1",
-      "url": "https://github.com/axllent/mailpit/releases/download/v1.35.1/mailpit-darwin-arm64.tar.gz",
-      "sha256": "b4a10f859ceaef30f19aa320571a4ea0c885d127e67dcede2bb4da66dd15443a"
+      "version": "1.35.2",
+      "url": "https://github.com/axllent/mailpit/releases/download/v1.35.2/mailpit-darwin-arm64.tar.gz",
+      "sha256": "e4dc4c6d85249ac3f7dd553c96133fbc4e1bc93ca049539230f0b108df2e774c"
     }
   ],
   "used": [
@@ -16,7 +16,7 @@
   ],
   "components": {
     "mailpit": {
-      "version": "1.35.1",
+      "version": "1.35.2",
       "licence": "MIT"
     }
   }

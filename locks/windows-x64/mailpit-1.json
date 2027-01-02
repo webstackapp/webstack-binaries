@@ -1,14 +1,14 @@
 {
-  "version": "1.35.1",
+  "version": "1.35.2",
   "main": [
     "mailpit"
   ],
   "inputs": [
     {
       "name": "mailpit",
-      "version": "1.35.1",
-      "url": "https://github.com/axllent/mailpit/releases/download/v1.35.1/mailpit-windows-amd64.zip",
-      "sha256": "9d2c3cff5066130b4ec441a6d4e8bc53bc291ad9eaaab640ae120f912d708d27"
+      "version": "1.35.2",
+      "url": "https://github.com/axllent/mailpit/releases/download/v1.35.2/mailpit-windows-amd64.zip",
+      "sha256": "34e63e5d6735f12c5dd9d65ed96806a86bd25dcca137b6fbc69908ef5c16f7e4"
     }
   ],
   "used": [
@@ -16,7 +16,7 @@
   ],
   "components": {
     "mailpit": {
-      "version": "1.35.1",
+      "version": "1.35.2",
       "licence": "MIT"
     }
   }

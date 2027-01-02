@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "platform": "darwin-arm64",
-  "sequence": 18,
-  "generated": "2027-01-01T11:04:42Z",
-  "expires": "2027-01-31T11:04:42Z",
+  "sequence": 19,
+  "generated": "2027-01-02T10:21:28Z",
+  "expires": "2027-02-01T10:21:28Z",
   "packages": [
     {
       "id": "apache",
@@ -303,6 +303,38 @@
           "line": "1",
           "status": "active",
           "builds": [
+            {
+              "version": "1.35.2",
+              "revision": 1,
+              "requires": [],
+              "artifacts": [
+                {
+                  "role": "main",
+                  "url": "https://github.com/axllent/mailpit/releases/download/v1.35.2/mailpit-darwin-arm64.tar.gz",
+                  "target": ".",
+                  "mirrors": [],
+                  "size": 10628086,
+                  "unpacked_size": 28277005,
+                  "sha256": "e4dc4c6d85249ac3f7dd553c96133fbc4e1bc93ca049539230f0b108df2e774c",
+                  "format": "tar.gz",
+                  "strip": 0
+                }
+              ],
+              "layout": {
+                "server": "mailpit",
+                "stop": {
+                  "method": "signal"
+                }
+              },
+              "licences": [
+                "MIT"
+              ],
+              "notices": "https://github.com/axllent/mailpit/blob/v1.35.2/LICENSE",
+              "source": {
+                "lock": "locks/darwin-arm64/mailpit-1.json"
+              },
+              "date": "2027-01-02"
+            },
             {
               "version": "1.35.1",
               "revision": 1,
